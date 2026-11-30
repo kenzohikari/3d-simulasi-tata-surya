@@ -2,16 +2,16 @@
 
 ![Three.js](https://img.shields.io/badge/Three.js-v0.165.0-0a84ff?style=flat-square&logo=threedotjs&logoColor=white)
 ![WebGL2](https://img.shields.io/badge/WebGL2-SSAA_2x_%2B_4x_MSAA_%2B_Bloom-38bdf8?style=flat-square)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-Liquid_Glass_HUD-0ea5e9?style=flat-square&logo=tailwindcss&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-iOS_Liquid_Glass_HUD-0ea5e9?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Bilingual](https://img.shields.io/badge/Language-ID%20%2F%20EN-10b981?style=flat-square)
 ![Video Recorder](https://img.shields.io/badge/Recorder-WebCodecs%20MP4-f43f5e?style=flat-square)
 
-Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasikan mekanika orbit Keplerian dari skala Tata Surya hingga struktur Galaksi Bima Sakti secara *real-time* dalam dua bahasa (**Indonesia / English**). Dilengkapi tekstur permukaan dan *shader* atmosfer prosedural, Bumi hybrid vektor dengan awan siklon & aurora, 8 planet utama, 10 planet katai, 35 satelit alami, 4 komet berekor ganda, **7 wahana antariksa ikonik**, ribuan objek sabuk asteroid & TNO dengan zona bebas tabrakan, serta peta 3D Galaksi Bima Sakti.
+Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasikan mekanika orbit Keplerian dari skala Tata Surya hingga struktur Galaksi Bima Sakti secara *real-time* dalam dua bahasa (**Indonesia / English**). Dilengkapi tekstur permukaan dan *shader* atmosfer prosedural, Bumi hybrid vektor dengan awan siklon & aurora, 8 planet utama, 10 planet katai, 35 satelit alami, 4 komet berekor ganda, **7 wahana antariksa ikonik**, ribuan objek sabuk asteroid & TNO dengan zona bebas tabrakan, **mode Perbandingan Ukuran (*Size Lineup*) interaktif**, serta peta 3D Galaksi Bima Sakti.
 
 🔗 **Live Demo:** https://kenzohikari.github.io/3d-simulasi-tata-surya/
 
 > [!TIP]
-> Pilih planet atau wahana mana saja lalu tekan **`6`** (atau klik **Atmosfer**) untuk mengintip lengkung cakrawala & atmosfer dari orbit rendah, klik ganda (*double click/tap*) pada objek atau ruang angkasa untuk *zoom* cerdas, atau tekan **`H`** untuk masuk ke **Mode Sinematik** tanpa HUD.
+> Pilih planet atau wahana mana saja lalu tekan **`6`** (atau klik **Atmosfer**) untuk mengintip lengkung cakrawala & atmosfer dari orbit rendah, tekan **`U`** untuk membuka **Mode Perbandingan Ukuran (*Size Lineup*)**, klik ganda (*double click/tap*) pada objek atau ruang angkasa untuk *zoom* cerdas, atau tekan **`H`** untuk masuk ke **Mode Sinematik** tanpa HUD.
 
 ---
 
@@ -27,7 +27,8 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 
 ## ✨ Fitur Utama
 
-* **🌐 Dukungan Dwibahasa Real-Time (`ID / EN`):** Pengalih bahasa instan antara **Bahasa Indonesia** dan **English** untuk seluruh antarmuka HUD, panel telemetri, 73 entri astrofisika objek & satelit, 15 entitas galaksi, 12 rasi bintang, narasi tur sinematik (74 pemberhentian), hingga pencarian cepat, dengan penyimpanan preferensi otomatis di `localStorage`.
+* **📏 Mode Perbandingan Ukuran / *Size Lineup* (`U`):** Menjajarkan diameter sejajar berdasar skala asli dengan rasio ukuran terhadap Bumi (*badge* otomatis): pilihan **Dengan Matahari (`19` objek, default: Matahari `109×` Bumi + 8 planet + 10 planet katai)**, **Planet & Katai (`18`)**, serta **8 Planet Saja**, lengkap dengan urutan *Besar ↔ Kecil*, navigasi `< Prev / Next >` berbasis *Spherical Log-Zoom* anti-tabrakan, geser bebas kursor/1 jari dengan efek *spring bounce* halus, pencahayaan studio 3/4 + kemunculan Matahari lembut, serta transisi masuk/keluar *seamless* kembali ke mode sebelumnya.
+* **🌐 Dukungan Dwibahasa Real-Time (`ID / EN`):** Pengalih bahasa instan antara **Bahasa Indonesia** dan **English** untuk seluruh antarmuka HUD bergaya **iOS Liquid Glass** (dengan tipografi sistem native tanpa beban CDN eksternal), panel telemetri, 73 entri astrofisika objek & satelit, 15 entitas galaksi, 12 rasi bintang, narasi tur sinematik (74 pemberhentian), hingga pencarian cepat, dengan penyimpanan preferensi otomatis di `localStorage`.
 * **🔍 Anti-Aliasing Bertingkat (`Ultra SSAA 2×`, `4× MSAA`, `GPU AA Lines` & `GLSL fwidth`):** **Default aktif `Ultra SSAA (2×)`** di desktop (`0× MSAA` + *4-tap RGSS downsample pass* gamma-akurat hingga 4K), mode hemat GPU **`4× MSAA` murni** di Desktop Chromium saat SSAA dimatikan, *fallback* `SMAAPass` otomatis untuk browser non-MSAA, garis orbit & lintasan berbasis **quad GPU *screen-space* anti-aliased**, serta *in-shader* `fwidth()`/`dFdx`/`dFdy` specular AA agar permukaan wahana, cincin Saturnus, prominensa, dan fotosfer Matahari tetap tajam bebas *shimmer* maupun *Moiré*.
 * **🎨 Tema Warna Objek Terpadu & Putar Bebas 360°:** Setiap objek Tata Surya, 5 asteroid utama (dengan Trojan tetap hijau), komet, 7 wahana, 12 rasi bintang, dan entitas Bima Sakti memiliki warna label, bingkai, sorotan saat dipilih, dan garis orbit unik yang serasi, dilengkapi **toggle Putar Objek Bebas 360°** di panel Telemetri serta penanda interaktif **Perihelion / Aphelion** adaptif *zoom*.
 * **🌍 Bumi Detail Hybrid (Vektor + Shader 3D):** Peta benua & garis pantai presisi berbasis TopoJSON (`countries-110m`, asinkron dengan *fallback* prosedural saat *offline*) lengkap dengan **toggle Batas Negara & Pantai (Vektor)** di panel Telemetri, siklus siang-malam dengan pita senja terminator, lampu kota keemasan, pantulan *sun-glint* samudra, **awan *3D spherical noise* dengan 4 cekungan siklon tropis musiman di samudra nyata**, serta **Aurora Borealis & Australis** di kutub berbasis LOD jarak kamera agar tetap ringan.
@@ -53,6 +54,7 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 | **Geser Bebas (Pan)** | Klik Kanan • `Shift`/`Spasi` + Klik Kiri • Klik Tengah • 2 Jari | `W` `A` `S` `D` / Panah + `Q` `E` (+ `Shift` 2,5×) |
 | **Zoom Dekat / Jauh** | Scroll Mouse • Cubit 2 Jari • **Double Klik / Double Tap** | `+` / `-` |
 | **Fokus & Lacak Objek** | Klik Objek 3D / Label Nama / Pil Bawah | `1` - `6` (Ubah Sudut Kamera Follow & Atmosfer) |
+| **Mode Perbandingan Ukuran (*Size Lineup*)** | Switch **Perbandingan Ukuran** • Geser Kursor/1 Jari • `<` `>` | `U` |
 | **Mode Free Cam** | Tombol **Free Cam** (geser bebas 1 jari/klik kiri) | `G` |
 | **Pusatkan Tanpa Reset Zoom** | - | `C` / `Home` |
 | **Ganti Mode Referensi** | Tombol **Heliosentris / Heliks 60° / Bima Sakti** | `M` |
@@ -60,7 +62,7 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 | **Pencarian Cepat Objek** | Tombol **Cari / Search** | `/` atau `Ctrl+K` / `Cmd+K` |
 | **Ikuti / Lepas Tata Surya** | Tombol **Ikuti Tata Surya** (Mode Bima Sakti) | `F` |
 | **Zoom Out / Tampilan Penuh** | Tombol **Zoom Out** | `R` |
-| **Lepas Fokus / Keluar Rasi** | Tombol **Release** / **Exit** | `Esc` |
+| **Lepas Fokus / Keluar Mode Inspeksi** | Tombol **Release** / **Exit** / **Keluar** | `Esc` |
 | **Mode Sinematik (Sembunyi HUD)** | Tombol **Sinematik / Cinematic** | `H` |
 | **Mulai / Hentikan Rekam Video** | Tombol **REC** -> **Mulai Rekam** | `V` |
 | **Layar Penuh (Fullscreen)** | Tombol **Layar Penuh / Fullscreen** | `L` |
@@ -73,5 +75,5 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 
 * **Three.js (`v0.165.0`)**: Rendering 3D WebGL2, *custom GLSL shaders*, `InstancedMesh`, *depth-buffer* dinamis *anti-flicker*, garis *screen-space* GPU anti-aliased, LOD berbasis jarak kamera, serta post-processing **`Ultra SSAA (2×)` RGSS (default desktop) + `4× MSAA` (SSAA OFF Chromium) + `GLSL fwidth` AA + `SMAAPass` (non-MSAA) + `UnrealBloomPass`**
 * **TopoJSON (`world-atlas@2/countries-110m`)**: Data batas negara & garis pantai Bumi dengan decoder *zero-dependency* dan *fallback* prosedural
-* **Tailwind CSS**: Tata letak antarmuka HUD responsif bergaya *Liquid Glass* (Desktop, Mobile Portrait & Landscape)
+* **Tailwind CSS**: Tata letak antarmuka HUD responsif bergaya **iOS Liquid Glass** (*UISlider*, *UISwitch*, *segmented control*, *inset cards*) dengan tipografi sistem native (*zero external font CDN*) untuk Desktop, Mobile Portrait & Landscape
 * **WebCodecs (`VideoEncoder` + `mp4-muxer`) & `MediaRecorder`**: Perekaman video MP4 langsung dari kanvas WebGL beresolusi Full HD
