@@ -71,6 +71,33 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 
 ---
 
+## 💻 Cara Menjalankan Secara Lokal
+
+Proyek ini berbentuk **single-file HTML** tanpa proses *build* atau instalasi dependensi lokal. Namun, karena memakai `<script type="module">` dan API perekam **WebCodecs**, jalankan melalui server HTTP lokal (bukan klik dua kali via `file://`) dengan salah satu cara berikut:
+
+1. **Unduh / Clone Repositori:**
+   ```bash
+   git clone https://github.com/kenzohikari/3d-simulasi-tata-surya.git
+   cd 3d-simulasi-tata-surya
+   ```
+2. **Jalankan Server HTTP Lokal** *(pilih salah satu)*:
+   - **Python 3:**
+     ```bash
+     python -m http.server 8080
+     ```
+   - **Node.js:**
+     ```bash
+     npx serve -p 8080
+     ```
+   - **VS Code:** Instal ekstensi **Live Server**, lalu klik kanan pada `index.html` -> **Open with Live Server**.
+3. **Buka di Browser:**
+   Akses `http://localhost:8080/` di browser modern yang mendukung **WebGL2** (Chrome, Edge, Brave, Firefox, atau Safari).
+
+> [!NOTE]
+> Memerlukan koneksi internet pada pemuatan pertama untuk mengambil modul **Three.js** (`cdn.jsdelivr.net`), **Tailwind CSS**, dan data batas negara TopoJSON (`world-atlas`). Jika data peta vektor tidak terjangkau, bentuk benua otomatis beralih ke generator prosedural *offline*.
+
+---
+
 ## 🛠️ Teknologi yang Digunakan
 
 * **Three.js (`v0.165.0`)**: Rendering 3D WebGL2, *custom GLSL shaders*, `InstancedMesh`, *depth-buffer* dinamis *anti-flicker*, garis *screen-space* GPU anti-aliased, LOD berbasis jarak kamera, serta post-processing **`Ultra SSAA (2×)` RGSS (default desktop) + `4× MSAA` (SSAA OFF Chromium) + `GLSL fwidth` AA + `SMAAPass` (non-MSAA) + `UnrealBloomPass`**
