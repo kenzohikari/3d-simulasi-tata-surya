@@ -2244,8 +2244,8 @@
               <span class="font-mono text-[10px] text-slate-200">Mode Free Cam (G)</span>
             </div>
             <div class="ios-card px-3 py-2 flex items-center justify-between gap-2">
-              <span class="text-slate-300">Ganti / Keluar Rasi</span>
-              <span class="font-mono text-[10px] text-slate-200">Prev / Next / Exit</span>
+              <span class="text-slate-300">Rasi &amp; Size Lineup</span>
+              <span class="font-mono text-[10px] text-slate-200">Prev / Next / Geser</span>
             </div>
           </div>
           <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -2269,12 +2269,16 @@
               <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">M</kbd>
             </div>
             <div class="ios-card px-3 py-1.5 flex items-center justify-between">
+              <span class="text-slate-300">Perbandingan Ukuran</span>
+              <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">U</kbd>
+            </div>
+            <div class="ios-card px-3 py-1.5 flex items-center justify-between">
               <span class="text-slate-300">On / Off Free Cam</span>
               <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">G</kbd>
             </div>
             <div class="ios-card px-3 py-1.5 flex items-center justify-between">
               <span class="text-slate-300">Pencarian Cepat</span>
-              <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">/</kbd>
+              <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">/ • Ctrl+K</kbd>
             </div>
             <div class="ios-card px-3 py-1.5 flex items-center justify-between">
               <span class="text-slate-300">Sudut Kamera Follow</span>
@@ -2285,7 +2289,7 @@
               <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">C / Home</kbd>
             </div>
             <div class="ios-card px-3 py-1.5 flex items-center justify-between">
-              <span class="text-slate-300">Lepas Fokus / Exit Rasi</span>
+              <span class="text-slate-300">Lepas Fokus / Keluar Mode</span>
               <kbd class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.08] text-slate-200 border border-white/[0.12]">Esc</kbd>
             </div>
             <div class="ios-card px-3 py-1.5 flex items-center justify-between">
@@ -5199,7 +5203,7 @@
             textureType: 'charon',
             seed: 911,
             radius: 0.49,
-            orbitRadius: 2.35,
+            orbitRadius: 2.45,
             eccentricity: 0.0002,
             inclination: 0.08,
             orbitSpeed: 1.05,
@@ -5227,7 +5231,7 @@
             seed: 912,
             irregular: true,
             radius: 0.09,
-            orbitRadius: 3.15,
+            orbitRadius: 3.55,
             eccentricity: 0.006,
             inclination: 0.81,
             orbitSpeed: 0.72,
@@ -5254,7 +5258,7 @@
             seed: 913,
             irregular: true,
             radius: 0.12,
-            orbitRadius: 3.75,
+            orbitRadius: 4.25,
             eccentricity: 0.002,
             inclination: 0.13,
             orbitSpeed: 0.58,
@@ -5281,7 +5285,7 @@
             seed: 914,
             irregular: true,
             radius: 0.10,
-            orbitRadius: 4.35,
+            orbitRadius: 4.95,
             eccentricity: 0.003,
             inclination: 0.39,
             orbitSpeed: 0.46,
@@ -5308,7 +5312,7 @@
             seed: 915,
             irregular: true,
             radius: 0.13,
-            orbitRadius: 5.05,
+            orbitRadius: 5.75,
             eccentricity: 0.006,
             inclination: 0.24,
             orbitSpeed: 0.38,
@@ -6909,6 +6913,8 @@
         moonSubFmt: (hostName, sub) => `Satelit ${hostName} • ${sub}`,
         periTitle: 'Klik untuk mengarahkan kamera ke titik Perihelion (terdekat Matahari)',
         aphTitle: 'Klik untuk mengarahkan kamera ke titik Aphelion (terjauh Matahari)',
+        plutoBaryLabel: 'Barisenter Pluto–Charon',
+        plutoBaryTitle: 'Klik untuk membidik pusat massa (barisenter) sistem biner Pluto–Charon',
         galLabelTitleSun: 'Klik untuk fokus & ikuti Tata Surya di Bima Sakti',
         galLabelTitleFmt: (txt) => `Klik untuk melihat info & fokus ke ${txt}`,
         constLabelTitleFmt: (txt) => `Klik untuk melihat info & arahkan kamera ke Rasi ${txt}`,
@@ -6935,18 +6941,19 @@
           ['Terbang & Geser Bebas', 'WASD / Panah + Q/E'],
           ['Akselerasi Cepat (2,5×)', 'Tahan Shift + WASD'],
           ['Geser 1 Jari / Klik Kiri', 'Mode Free Cam (G)'],
-          ['Ganti / Keluar Rasi', 'Prev / Next / Exit']
+          ['Rasi & Size Lineup', 'Prev / Next / Geser']
         ],
         helpSec2Note: 'Setelah <strong class="text-sky-200">Release (Esc)</strong>, tombol <strong class="text-sky-200">WASD / Panah</strong> langsung aktif untuk terbang bebas tanpa perlu menyalakan Free Cam. Tahan <strong class="text-sky-200">Shift</strong> atau <strong class="text-sky-200">Spasi + Klik Kiri</strong> (atau Klik Tengah) untuk menggeser kamera kapan saja.',
         helpSec3: 'Pintasan Keyboard (PC & Laptop)',
         helpShortcuts: [
           ['Jeda / Putar Waktu', 'Spasi'],
           ['Ganti Mode Referensi', 'M'],
+          ['Perbandingan Ukuran', 'U'],
           ['On / Off Free Cam', 'G'],
-          ['Pencarian Cepat', '/'],
+          ['Pencarian Cepat', '/ • Ctrl+K'],
           ['Sudut Kamera Follow', '1 – 6'],
           ['Pusatkan Tanpa Reset Zoom', 'C / Home'],
-          ['Lepas Fokus / Exit Rasi', 'Esc'],
+          ['Lepas Fokus / Keluar Mode', 'Esc'],
           ['Ikuti / Lepas Tata Surya', 'F'],
           ['Zoom Out / Reset Penuh', 'R'],
           ['Mode Sinematik (HUD)', 'H'],
@@ -7114,6 +7121,8 @@
         moonSubFmt: (hostName, sub) => `Moon of ${hostName} • ${sub}`,
         periTitle: 'Click to focus camera on Perihelion (closest point to the Sun)',
         aphTitle: 'Click to focus camera on Aphelion (farthest point from the Sun)',
+        plutoBaryLabel: 'Pluto–Charon Barycenter',
+        plutoBaryTitle: 'Click to frame the Pluto–Charon binary system barycenter',
         galLabelTitleSun: 'Click to focus & follow the Solar System in the Milky Way',
         galLabelTitleFmt: (txt) => `Click to view telemetry & focus on ${txt}`,
         constLabelTitleFmt: (txt) => `Click to view info & aim camera at ${txt}`,
@@ -7140,18 +7149,19 @@
           ['Free Flight & Pan', 'WASD / Arrows + Q/E'],
           ['Turbo Boost (2.5×)', 'Hold Shift + WASD'],
           ['1-Finger / Left-Click Pan', 'Free Cam Mode (G)'],
-          ['Cycle / Exit Constellation', 'Prev / Next / Exit']
+          ['Sky & Size Lineup', 'Prev / Next / Drag']
         ],
         helpSec2Note: 'After pressing <strong class="text-sky-200">Release (Esc)</strong>, <strong class="text-sky-200">WASD / Arrow keys</strong> stay immediately active for free flight without toggling Free Cam. Hold <strong class="text-sky-200">Shift</strong> or <strong class="text-sky-200">Space + Left Click</strong> (or Middle Click) to pan anytime.',
         helpSec3: 'Keyboard Shortcuts (PC & Laptop)',
         helpShortcuts: [
           ['Pause / Play Time', 'Space'],
           ['Switch Reference Mode', 'M'],
+          ['Size Lineup Mode', 'U'],
           ['Toggle Free Cam', 'G'],
-          ['Quick Search', '/'],
+          ['Quick Search', '/ • Ctrl+K'],
           ['Follow Camera Angles', '1 – 6'],
           ['Center Without Reset Zoom', 'C / Home'],
-          ['Release Focus / Exit Sky', 'Esc'],
+          ['Release Focus / Exit Mode', 'Esc'],
           ['Follow / Release Solar Sys.', 'F'],
           ['Zoom Out / Full Reset', 'R'],
           ['Cinematic Mode (HUD)', 'H'],
@@ -9080,6 +9090,109 @@
       kaptonPinkTex.minFilter = THREE.LinearMipmapLinearFilter;
       kaptonPinkTex.anisotropy = aniso;
 
+      // 4) Tekstur keramik putih alumina plasma-spray (Al2O3) khusus TPS Parker Solar Probe (albedo + bump + roughness satin reflektif)
+      const aColCanvas = document.createElement('canvas');
+      aColCanvas.width = 256;
+      aColCanvas.height = 256;
+      const aColCtx = aColCanvas.getContext('2d');
+      const aBumpCanvas = document.createElement('canvas');
+      aBumpCanvas.width = 256;
+      aBumpCanvas.height = 256;
+      const aBumpCtx = aBumpCanvas.getContext('2d');
+      const aRoughCanvas = document.createElement('canvas');
+      aRoughCanvas.width = 256;
+      aRoughCanvas.height = 256;
+      const aRoughCtx = aRoughCanvas.getContext('2d');
+
+      // Gradien dasar alumina putih-perak (sedikit headroom di bawah batas HDR 1.06 agar kilau specular & clearcoat tampak hidup)
+      const aGrad = aColCtx.createRadialGradient(128, 128, 10, 128, 128, 134);
+      aGrad.addColorStop(0.0, '#dce3ec');
+      aGrad.addColorStop(0.72, '#cfd8e4');
+      aGrad.addColorStop(1.0, '#bac5d4');
+      aColCtx.fillStyle = aGrad;
+      aColCtx.fillRect(0, 0, 256, 256);
+
+      aBumpCtx.fillStyle = '#848484';
+      aBumpCtx.fillRect(0, 0, 256, 256);
+      // Roughness satin reflektif (~0.22–0.28 pada bidang panel)
+      aRoughCtx.fillStyle = '#3d3d3d';
+      aRoughCtx.fillRect(0, 0, 256, 256);
+
+      // Butiran mikro semprotan plasma alumina + variasi satin lembut
+      aColCtx.filter = 'blur(1.4px)';
+      aBumpCtx.filter = 'blur(1.2px)';
+      aRoughCtx.filter = 'blur(1.6px)';
+      for (let i = 0; i < 240; i++) {
+        const px = rnd() * 256, py = rnd() * 256;
+        const pr = 6 + rnd() * 22;
+        const v = rnd();
+        const colLum = Math.round(194 + v * 34);
+        aColCtx.fillStyle = `rgba(${colLum},${colLum + 4},${Math.min(255, colLum + 10)},0.22)`;
+        aColCtx.beginPath(); aColCtx.arc(px, py, pr, 0, Math.PI * 2); aColCtx.fill();
+
+        const bLum = Math.round(108 + v * 46);
+        aBumpCtx.fillStyle = `rgba(${bLum},${bLum},${bLum},0.34)`;
+        aBumpCtx.beginPath(); aBumpCtx.arc(px, py, pr * 0.85, 0, Math.PI * 2); aBumpCtx.fill();
+
+        const rLum = Math.round(48 + v * 32);
+        aRoughCtx.fillStyle = `rgba(${rLum},${rLum},${rLum},0.35)`;
+        aRoughCtx.beginPath(); aRoughCtx.arc(px, py, pr, 0, Math.PI * 2); aRoughCtx.fill();
+      }
+      aColCtx.filter = 'none';
+      aBumpCtx.filter = 'none';
+      aRoughCtx.filter = 'none';
+
+      // Garis sambungan panel keramik heksagonal halus (selaras UV tutup atas CylinderGeometry 6 sisi)
+      const drawHexRing = (ctx, rad, strokeStyle, lw) => {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        for (let k = 0; k <= 6; k++) {
+          const ang = (k * Math.PI) / 3;
+          const vx = 128 + Math.cos(ang) * rad;
+          const vy = 128 + Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.stroke();
+      };
+      drawHexRing(aColCtx, 74, 'rgba(138, 152, 172, 0.34)', 1.6);
+      drawHexRing(aColCtx, 114, 'rgba(122, 136, 158, 0.42)', 2.0);
+      drawHexRing(aBumpCtx, 74, 'rgba(54, 54, 54, 0.65)', 1.8);
+      drawHexRing(aBumpCtx, 114, 'rgba(46, 46, 46, 0.72)', 2.2);
+      drawHexRing(aRoughCtx, 74, 'rgba(130, 130, 130, 0.65)', 2.2);
+      drawHexRing(aRoughCtx, 114, 'rgba(145, 145, 145, 0.72)', 2.6);
+
+      for (let k = 0; k < 6; k++) {
+        const ang = (k * Math.PI) / 3;
+        const x1 = 128 + Math.cos(ang) * 74;
+        const y1 = 128 + Math.sin(ang) * 74;
+        const x2 = 128 + Math.cos(ang) * 124;
+        const y2 = 128 + Math.sin(ang) * 124;
+        aColCtx.strokeStyle = 'rgba(142, 156, 176, 0.30)';
+        aColCtx.lineWidth = 1.4;
+        aColCtx.beginPath(); aColCtx.moveTo(x1, y1); aColCtx.lineTo(x2, y2); aColCtx.stroke();
+        aBumpCtx.strokeStyle = 'rgba(58, 58, 58, 0.60)';
+        aBumpCtx.lineWidth = 1.6;
+        aBumpCtx.beginPath(); aBumpCtx.moveTo(x1, y1); aBumpCtx.lineTo(x2, y2); aBumpCtx.stroke();
+        aRoughCtx.strokeStyle = 'rgba(128, 128, 128, 0.60)';
+        aRoughCtx.lineWidth = 2.0;
+        aRoughCtx.beginPath(); aRoughCtx.moveTo(x1, y1); aRoughCtx.lineTo(x2, y2); aRoughCtx.stroke();
+      }
+
+      const aluminaTex = new THREE.CanvasTexture(aColCanvas);
+      aluminaTex.colorSpace = THREE.SRGBColorSpace;
+      aluminaTex.minFilter = THREE.LinearMipmapLinearFilter;
+      aluminaTex.anisotropy = aniso;
+
+      const aluminaBumpTex = new THREE.CanvasTexture(aBumpCanvas);
+      aluminaBumpTex.minFilter = THREE.LinearMipmapLinearFilter;
+      aluminaBumpTex.anisotropy = aniso;
+
+      const aluminaRoughTex = new THREE.CanvasTexture(aRoughCanvas);
+      aluminaRoughTex.minFilter = THREE.LinearMipmapLinearFilter;
+      aluminaRoughTex.anisotropy = aniso;
+
       // Kalibrasi metalness moderat + emissive lembut + Geometric Specular AA agar bebas shimmer & tidak gelap di luar angkasa
       _scSharedMats = {
         goldFoil: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ color: 0xffa815, roughness: 0.36, metalness: 0.44, bumpMap: foilBumpTex, bumpScale: 0.011, emissive: 0x5c3605, emissiveIntensity: 0.30, side: THREE.DoubleSide }), 1.06, true),
@@ -9090,6 +9203,7 @@
         kaptonPink: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ map: kaptonPinkTex, color: 0xdcb8d4, roughness: 0.28, metalness: 0.46, bumpMap: foilBumpTex, bumpScale: 0.014, emissive: 0x2c1627, emissiveIntensity: 0.20, side: THREE.DoubleSide }), 1.06, true),
         bronzeShield: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ color: 0xc6bd92, roughness: 0.38, metalness: 0.38, bumpMap: foilBumpTex, bumpScale: 0.008, emissive: 0x2d2a1c, emissiveIntensity: 0.18, side: THREE.DoubleSide }), 1.06, true),
         whiteDish: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.48, metalness: 0.08, emissive: 0x323d4d, emissiveIntensity: 0.26, side: THREE.DoubleSide }), 1.06, true),
+        parkerAlumina: clampMaterialHdrBelowBloom(new THREE.MeshPhysicalMaterial({ map: aluminaTex, color: 0xe8eef6, roughness: 1.0, roughnessMap: aluminaRoughTex, metalness: 0.18, clearcoat: 0.72, clearcoatRoughness: 0.16, reflectivity: 0.92, envMapIntensity: 1.65, bumpMap: aluminaBumpTex, bumpScale: 0.006, emissive: 0x1a2230, emissiveIntensity: 0.07 }), 1.06, true),
         darkKrinkle: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ color: 0x2c3544, roughness: 0.62, metalness: 0.22, bumpMap: foilBumpTex, bumpScale: 0.008, emissive: 0x1e2736, emissiveIntensity: 0.34 }), 1.06, true),
         metalDark: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ color: 0x3b475a, roughness: 0.50, metalness: 0.32, emissive: 0x222d3e, emissiveIntensity: 0.30 }), 1.06, true),
         panel: clampMaterialHdrBelowBloom(new THREE.MeshStandardMaterial({ map: solarTex, roughness: 0.30, metalness: 0.32, emissive: 0x0d265c, emissiveIntensity: 0.38 }), 1.06, true),
@@ -9278,13 +9392,14 @@
         root.add(momFlap);
       } else if (type === 'parker') {
         // Parker Solar Probe (PSP.glb): perisai karbon-keramik heksagonal + 6 tiang penyangga + 4 radiator + 4 antena FIELDS + boom belakang
-        const tpsCore = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.245, 0.042, 6), M.darkKrinkle);
+        const tpsCore = new THREE.Mesh(new THREE.CylinderGeometry(0.264, 0.246, 0.042, 6), M.darkKrinkle);
         tpsCore.rotation.x = Math.PI / 2;
         tpsCore.position.z = 0.245;
         root.add(tpsCore);
-        const tpsFace = new THREE.Mesh(new THREE.CylinderGeometry(0.264, 0.264, 0.014, 6), M.whiteDish);
+        // Lapisan keramik putih alumina reflektif ber-bevel tepi agar menangkap kilau sudut cahaya Matahari & ruang angkasa
+        const tpsFace = new THREE.Mesh(new THREE.CylinderGeometry(0.248, 0.264, 0.015, 6), M.parkerAlumina);
         tpsFace.rotation.x = Math.PI / 2;
-        tpsFace.position.z = 0.272;
+        tpsFace.position.z = 0.273;
         root.add(tpsFace);
         // 6 tiang penyangga titanium antara TPS dan bus (heatShield_Mounting)
         for (let i = 0; i < 6; i++) {
@@ -9634,6 +9749,18 @@
     let earthNightUniformRef = null;
     let jupiterEntity = null;
     let saturnEntity = null;
+    let plutoEntity = null;
+    let charonEntity = null;
+    // Skala biner kompak Pluto–Charon: barisenter nyata di ruang kosong luar permukaan Pluto (1,18 > 0,96) dengan visual besar & jelas di layar
+    const PLUTO_BARY_ORBIT_R = 1.18;
+    const PLUTO_CHARON_MASS_RATIO = PLUTO_BARY_ORBIT_R / 2.45;
+    let plutoBaryMarkerGroup = null;
+    let plutoBaryFollowActive = false;
+    const _plutoBaryWorldPos = new THREE.Vector3();
+    const _plutoBaryTargetOff = new THREE.Vector3();
+    const _plutoBaryUpAxis = new THREE.Vector3();
+    const _plutoBarySideAxis = new THREE.Vector3();
+    const _plutoBaryQuat = new THREE.Quaternion();
 
     // Penanda Kontekstual Perihelion (Terdekat Matahari) & Aphelion (Terjauh Matahari)
     const apsisMarkersGroup = new THREE.Group();
@@ -9690,6 +9817,7 @@
 
       stopAutoTour();
       apsisInspectBodyId = bodyId;
+      plutoBaryFollowActive = false;
       state.isOverview = true;
       hasPrevTargetPos = false;
       setCameraNearPlane(DEFAULT_CAMERA_NEAR);
@@ -9721,6 +9849,52 @@
     aphLabelEl.style.display = 'none';
     aphLabelEl._onTap = () => focusApsisPoint(false);
     labelsLayer.appendChild(aphLabelEl);
+
+    function focusPlutoBarycenter() {
+      if (state.lineupMode || state.mode === 'galaxy' || !plutoEntity) return;
+      stopAutoTour();
+      apsisInspectBodyId = null;
+      state.selectedId = 'pluto';
+      state.isOverview = false;
+      plutoBaryFollowActive = true;
+      hasPrevTargetPos = false;
+      setCameraNearPlane(DEFAULT_CAMERA_NEAR);
+      controls.minDistance = Math.max(1.2, 1.35 * state.bodyScale);
+
+      plutoEntity.pivot.getWorldPosition(_plutoBaryWorldPos);
+      // Ambil arah kutub bidang orbit biner Pluto-Charon agar sudut 3/4 langsung memperlihatkan tarian biner penuh dalam skala besar
+      _plutoBaryUpAxis.set(0, 1, 0).applyQuaternion(plutoEntity.tiltGroup.getWorldQuaternion(_plutoBaryQuat)).normalize();
+      _plutoBarySideAxis.set(1, 0, 0).applyQuaternion(_plutoBaryQuat).normalize();
+      const viewDist = Math.max(6.2, 8.8 * state.bodyScale);
+
+      cameraTransition.active = true;
+      cameraTransition._modeSyncId = 0;
+      cameraTransition.customTarget = null;
+      cameraTransition.progress = 0;
+      cameraTransition.duration = 1.15;
+      cameraTransition.startCamPos.copy(camera.position);
+      cameraTransition.startTarget.copy(controls.target);
+      cameraTransition.desiredOffset
+        .copy(_plutoBaryUpAxis).multiplyScalar(viewDist * 0.78)
+        .addScaledVector(_plutoBarySideAxis, viewDist * 0.62);
+      cameraTransition.desiredTargetOffset.set(0, 0, 0);
+
+      const plutoReg = registry.get('pluto');
+      if (plutoReg) {
+        scheduleTelemetryDrawerUpdate(plutoReg);
+        showFollowCamBar(tName(plutoReg.data), state.cameraView);
+        updateBottomMoonsBar('pluto');
+      }
+      requestRenderFrames(75);
+    }
+
+    const plutoBaryLabelEl = document.createElement('div');
+    plutoBaryLabelEl.className = 'celestial-label is-apsis';
+    plutoBaryLabelEl.title = uiStr('plutoBaryTitle');
+    plutoBaryLabelEl.innerHTML = `<span class="label-dot" style="background:#f5d0a9"></span><span>+ ${uiStr('plutoBaryLabel')}</span>`;
+    plutoBaryLabelEl.style.display = 'none';
+    plutoBaryLabelEl._onTap = () => focusPlutoBarycenter();
+    labelsLayer.appendChild(plutoBaryLabelEl);
 
     function updateApsisMarkersForSelection() {
       const targetBodyId = apsisInspectBodyId || (!state.isOverview ? state.selectedId : null);
@@ -9975,13 +10149,19 @@
         planetPivot.add(visualScaleGroup);
         scalableGroups.push(visualScaleGroup);
 
-        // Grup Kemiringan Sumbu (Axial Tilt) + Grup Inspeksi Putar Bebas 360°
+        // Grup Kemiringan Sumbu (Axial Tilt) + Offset Biner (khusus Pluto-Charon) + Grup Inspeksi Putar Bebas 360°
         const tiltGroup = new THREE.Group();
         tiltGroup.rotation.z = THREE.MathUtils.degToRad(data.axialTilt || 0);
         visualScaleGroup.add(tiltGroup);
 
+        let binaryOffsetGroup = null;
+        if (data.id === 'pluto') {
+          binaryOffsetGroup = new THREE.Group();
+          tiltGroup.add(binaryOffsetGroup);
+        }
+
         const inspectSpinGroup = new THREE.Group();
-        tiltGroup.add(inspectSpinGroup);
+        (binaryOffsetGroup || tiltGroup).add(inspectSpinGroup);
 
         // Geometri Planet / Planet Katai / Inti Komet (Resolusi 2K khusus desktop untuk planet hero, di-cache IndexedDB)
         const isHeroPlanet = ['jupiter', 'saturn', 'earth', 'mars'].includes(data.id);
@@ -10476,6 +10656,7 @@
         const orbitLine = createOrbitLine(data.orbitRadius, data.eccentricity, data.inclination, data.omega, orbitColor, orbitOpacity, data.ascNode || 0);
         solarSystemGroup.add(orbitLine);
 
+        let cometEntityObj = null;
         if (data.isComet) {
           cometOrbitLines.push(orbitLine);
           cometGroups.push(planetPivot);
@@ -10505,16 +10686,18 @@
           dustTailMesh.frustumCulled = false;
           planetPivot.add(dustTailMesh);
 
-          cometEntities.push({
+          cometEntityObj = {
             data,
             pivot: planetPivot,
             phase: data.initialPhase !== undefined ? data.initialPhase : 0.1,
+            planetEntity: null,
             comaSprite,
             ionTailMesh,
             ionMat,
             dustTailMesh,
             dustMat,
-          });
+          };
+          cometEntities.push(cometEntityObj);
         } else if (data.isAsteroid) {
           if (data.isKuiperObj) {
             kuiperNamedOrbitLines.push(orbitLine);
@@ -10540,15 +10723,18 @@
           pivot: planetPivot,
           visualScaleGroup,
           tiltGroup,
+          binaryOffsetGroup,
           inspectGroup: inspectSpinGroup,
           mesh: planetMesh,
           cloudMesh,
           phase: data.initialPhase !== undefined ? data.initialPhase : (idx * 0.85 + 0.4),
         };
         planetEntities.push(entity);
+        if (cometEntityObj) cometEntityObj.planetEntity = entity;
         if (data.id === 'earth') earthEntity = entity;
         if (data.id === 'jupiter') jupiterEntity = entity;
         if (data.id === 'saturn') saturnEntity = entity;
+        if (data.id === 'pluto') plutoEntity = entity;
 
         const maxRadius = data.isComet
           ? data.radius * 4.2
@@ -10562,7 +10748,7 @@
           visualScaleGroup,
           inspectGroup: inspectSpinGroup,
           baseFocusRadius: maxRadius,
-          getWorldPos: (out) => planetPivot.getWorldPosition(out),
+          getWorldPos: (out) => (binaryOffsetGroup ? binaryOffsetGroup.getWorldPosition(out) : planetPivot.getWorldPosition(out)),
           labelEl,
         });
 
@@ -10857,7 +11043,7 @@
                 );
             };
             moonEclipseTrackers.push({
-              hostPivot: planetPivot,
+              hostPivot: binaryOffsetGroup || planetPivot,
               hostBaseRadius: data.radius,
               uniforms: moonEclipseUniforms,
             });
@@ -10904,7 +11090,7 @@
               ((mData.stats.rotation && mData.stats.rotation.includes('Terkunci')) ||
                (mData.stats.orbit && mData.stats.orbit.includes('Terkunci')))
             );
-            moonEntities.push({
+            const moonEntityObj = {
               data: mData,
               parentId: data.id,
               pivot: mPivot,
@@ -10912,7 +11098,9 @@
               omega: mIdx * 47,
               phase: mIdx * 1.45 + 0.3,
               tidallyLocked: isTidallyLocked,
-            });
+            };
+            moonEntities.push(moonEntityObj);
+            if (mData.id === 'charon') charonEntity = moonEntityObj;
 
             registry.set(mData.id, {
               data: mData,
@@ -10923,6 +11111,31 @@
               getWorldPos: (out) => mPivot.getWorldPosition(out),
               labelEl: mLabelEl,
             });
+          }
+
+          if (data.id === 'pluto') {
+            // Garis orbit biner Pluto mengelilingi titik barisenter bersama Charon (berlawanan fase 180°)
+            const plutoBaryOrbit = createOrbitLine(
+              PLUTO_BARY_ORBIT_R,
+              0.0002,
+              0.08,
+              180,
+              new THREE.Color(data.color).getHex(),
+              0.42
+            );
+            moonsContainer.add(plutoBaryOrbit);
+            moonOrbitLines.push(plutoBaryOrbit);
+
+            // Penanda 3D '+' Barisenter Pluto-Charon di pusat massa (0, 0, 0) (kontekstual saat fokus dekat sistem Pluto)
+            plutoBaryMarkerGroup = new THREE.Group();
+            const baryMat = new THREE.MeshBasicMaterial({ color: 0xf5d0a9, transparent: true, opacity: 0.90, depthWrite: false });
+            const bar1 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.028, 0.028), baryMat);
+            const bar2 = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.32), baryMat);
+            const baryRing = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.015, 8, 28), baryMat);
+            baryRing.rotation.x = Math.PI / 2;
+            plutoBaryMarkerGroup.add(bar1, bar2, baryRing);
+            plutoBaryMarkerGroup.visible = false;
+            moonsContainer.add(plutoBaryMarkerGroup);
           }
         }
       }
@@ -12994,6 +13207,7 @@
       state.isOverview = true;
       hasPrevTargetPos = false;
       apsisInspectBodyId = null;
+      plutoBaryFollowActive = false;
       hideFollowCamBar();
       updateBottomMoonsBar(null);
       updateApsisMarkersForSelection();
@@ -13245,6 +13459,7 @@
     }
 
     function applyCameraViewPreset(viewType) {
+      plutoBaryFollowActive = false;
       state.cameraView = viewType;
       if (followViewLabel) followViewLabel.textContent = CAM_VIEW_LABELS[viewType] || 'Sinematik';
       document.querySelectorAll('.cam-view-btn').forEach((btn) => {
@@ -14146,6 +14361,7 @@
         hideFollowCamBar();
         updateBottomMoonsBar(null);
         apsisInspectBodyId = null;
+        plutoBaryFollowActive = false;
 
         lineupState.prevMode = state.mode;
         lineupState.blend = 0;
@@ -14309,7 +14525,10 @@
       state.galaxyFollowSun = false;
       state.selectedGalaxyId = null;
       updateFollowSolarButtonUI();
-      if (!keepFocusItem) hideFollowCamBar();
+      if (!keepFocusItem) {
+        plutoBaryFollowActive = false;
+        hideFollowCamBar();
+      }
       exitConstellationMode(false);
       galaxyLabels.forEach((g) => g.el.classList.remove('is-selected'));
       stopAutoTour();
@@ -14508,6 +14727,7 @@
       if (state.selectedConstellationIdx !== -1) exitConstellationMode(false);
       if (typeof setObjectSpinMode === 'function' && state.objectSpinMode) setObjectSpinMode(false);
       apsisInspectBodyId = null;
+      plutoBaryFollowActive = false;
       state.selectedId = id;
       state.isOverview = false;
       hasPrevTargetPos = false;
@@ -14614,6 +14834,7 @@
         return;
       }
       apsisInspectBodyId = null;
+      plutoBaryFollowActive = false;
       setCameraNearPlane(DEFAULT_CAMERA_NEAR);
       cameraTransition._modeSyncId = 0;
       cameraTransition.customTarget = null;
@@ -15513,6 +15734,11 @@
       state.isPlaying = !state.isPlaying;
       if (iconPause) iconPause.classList.toggle('hidden', !state.isPlaying);
       if (iconPlay) iconPlay.classList.toggle('hidden', state.isPlaying);
+      if (state.isPlaying) {
+        if (typeof resetFrameTimingState === 'function') resetFrameTimingState();
+      } else if (typeof requestIdleGrace === 'function') {
+        requestIdleGrace();
+      }
       if (typeof syncNasaTimeControlsUI === 'function') syncNasaTimeControlsUI();
     }
 
@@ -15675,6 +15901,9 @@
       const effectiveOn = next && canSpin;
 
       if (effectiveOn) {
+        if (plutoBaryFollowActive && state.selectedId === 'pluto') {
+          selectBody('pluto');
+        }
         stopAutoTour();
         state.objectSpinMode = true;
         controls.enableRotate = false;
@@ -16407,6 +16636,7 @@
       } else {
         btnRestoreHud.classList.add('hidden');
         btnRestoreHud.classList.remove('flex');
+        if (typeof updateHudOffset === 'function') updateHudOffset();
       }
     }
 
@@ -17513,18 +17743,42 @@
       }
     }
 
-    // Sinkronisasi posisi sudut orbit 8 planet (J2000), fase Bulan & rotasi siang-malam Bumi (UTC nyata) saat mode LIVE
+    // Sinkronisasi posisi sudut orbit 8 planet + 10 planet katai + 6 asteroid/KBO + 4 komet (J2000), fase Bulan & rotasi Bumi (UTC) saat mode LIVE
     const J2000_EPOCH_MS = Date.UTC(2000, 0, 1, 12, 0, 0);
     const NEW_MOON_REF_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
     const J2000_PLANET_LON = {
-      mercury: { L0: 252.2509, rate: 4.09233445 },
-      venus:   { L0: 181.9798, rate: 1.60213034 },
-      earth:   { L0: 100.4664, rate: 0.98564736 },
-      mars:    { L0: 355.4330, rate: 0.52403295 },
-      jupiter: { L0:  34.3515, rate: 0.08309121 },
-      saturn:  { L0:  50.0774, rate: 0.03345965 },
-      uranus:  { L0: 314.0550, rate: 0.01173129 },
-      neptune: { L0: 304.3487, rate: 0.00598103 },
+      // 8 Planet Utama (bujur ekliptika rata-rata L0 & laju derajat/hari pada J2000.0)
+      mercury:        { L0: 252.2509, rate: 4.09233445 },
+      venus:          { L0: 181.9798, rate: 1.60213034 },
+      earth:          { L0: 100.4664, rate: 0.98564736 },
+      mars:           { L0: 355.4330, rate: 0.52403295 },
+      jupiter:        { L0:  34.3515, rate: 0.08309121 },
+      saturn:         { L0:  50.0774, rate: 0.03345965 },
+      uranus:         { L0: 314.0550, rate: 0.01173129 },
+      neptune:        { L0: 304.3487, rate: 0.00598103 },
+      // 10 Planet Katai (anomali rata-rata M0 pada J2000.0 & laju derajat/hari, referensi NASA JPL Horizons)
+      ceres:          { M0:  95.990,  rate: 0.2140817 },
+      orcus:          { M0: 152.000,  rate: 0.0040200 },
+      pluto:          { M0:  14.990,  rate: 0.0039753 },
+      salacia:        { M0: 108.500,  rate: 0.0035985 },
+      haumea:         { M0: 191.300,  rate: 0.0034729 },
+      quaoar:         { M0: 266.200,  rate: 0.0034224 },
+      makemake:       { M0: 141.400,  rate: 0.0032189 },
+      gonggong:       { M0:  93.000,  rate: 0.0017804 },
+      eris:           { M0: 194.800,  rate: 0.0017632 },
+      sedna:          { M0: 357.580,  rate: 0.0000865 },
+      // 6 Asteroid Utama & Objek Sabuk Kuiper
+      vesta:          { M0:  20.860,  rate: 0.2715460 },
+      pallas:         { M0: 248.600,  rate: 0.2134600 },
+      juno:           { M0:  33.000,  rate: 0.2258600 },
+      psyche:         { M0: 290.500,  rate: 0.1971700 },
+      hygiea:         { M0: 152.200,  rate: 0.1770000 },
+      arrokoth:       { M0: 293.000,  rate: 0.0033097 },
+      // 4 Komet Ikonik (Halley pasca-aphelion 2023 menuju 2061, Hale-Bopp, Encke menuju 2027, 67P menuju 2028)
+      comet_halley:   { M0:  66.400,  rate: 0.0130859 },
+      comet_halebopp: { M0:   0.391,  rate: 0.0003890 },
+      comet_encke:    { M0: 284.690,  rate: 0.2988500 },
+      comet_67p:      { M0: 219.270,  rate: 0.1530500 },
     };
 
     const liveSyncTransition = {
@@ -17549,15 +17803,16 @@
       const planetItems = [];
       let earthEndM = 0;
 
-      // 1. Hitung jalur sudut terdekat untuk ke-8 planet menuju bujur ekliptika J2000 hari ini
+      // 1. Hitung jalur sudut terdekat untuk 8 planet utama + 20 planet katai/asteroid/komet menuju posisi J2000 hari ini
       // (+90° menyelaraskan sumbu +X dengan Solstis Juni agar kemiringan sumbu Bumi 23,44° sesuai musim nyata)
       for (let i = 0; i < planetEntities.length; i++) {
         const p = planetEntities[i];
         const d = p.data;
         const j2k = J2000_PLANET_LON[d.id];
         if (!j2k) continue;
-        const lonDeg = (j2k.L0 + j2k.rate * daysSinceJ2000 + 90.0) % 360.0;
-        const targetM = THREE.MathUtils.degToRad(lonDeg - (d.omega || 0) - (d.ascNode || 0));
+        const targetM = j2k.M0 !== undefined
+          ? THREE.MathUtils.degToRad((j2k.M0 + j2k.rate * daysSinceJ2000) % 360.0)
+          : THREE.MathUtils.degToRad(((j2k.L0 + j2k.rate * daysSinceJ2000 + 90.0) % 360.0) - (d.omega || 0) - (d.ascNode || 0));
         const curM = p.phase + state.planetSimTime * d.orbitSpeed;
         const deltaM = shortestAngleDelta(curM, targetM);
         planetItems.push({ entity: p, startPhase: p.phase, deltaPhase: deltaM });
@@ -17753,17 +18008,29 @@
     }
     syncNasaTimeControlsUI();
 
+    const _clockSimDate = new Date();
+    let _lastLiveClockSec = -1;
     function updateCosmicClockUI(nowMs) {
-      if (!cosmicClockText || nowMs - lastClockUiUpdate < 100) return;
-      lastClockUiUpdate = nowMs;
+      if (!cosmicClockText) return;
+      const epochMs = BASE_EPOCH_MS + state.elapsedEarthYears * 365.25 * 86400000;
+      if (state.isLiveRate && !liveSyncTransition.active) {
+        const curSec = Math.floor(epochMs / 1000);
+        if (lastClockUiUpdate !== 0 && curSec === _lastLiveClockSec) return;
+        _lastLiveClockSec = curSec;
+        lastClockUiUpdate = nowMs;
+      } else {
+        if (nowMs - lastClockUiUpdate < 100) return;
+        lastClockUiUpdate = nowMs;
+        _lastLiveClockSec = -1;
+      }
 
-      const simDate = new Date(BASE_EPOCH_MS + state.elapsedEarthYears * 365.25 * 86400000);
-      const day = simDate.getDate();
-      const mon = uiStr('months')[simDate.getMonth()];
-      const yr = simDate.getFullYear();
-      const hh = String(simDate.getHours()).padStart(2, '0');
-      const mm = String(simDate.getMinutes()).padStart(2, '0');
-      const ss = String(simDate.getSeconds()).padStart(2, '0');
+      _clockSimDate.setTime(epochMs);
+      const day = _clockSimDate.getDate();
+      const mon = uiStr('months')[_clockSimDate.getMonth()];
+      const yr = _clockSimDate.getFullYear();
+      const hh = String(_clockSimDate.getHours()).padStart(2, '0');
+      const mm = String(_clockSimDate.getMinutes()).padStart(2, '0');
+      const ss = String(_clockSimDate.getSeconds()).padStart(2, '0');
 
       if (nasaTimeDateEl) nasaTimeDateEl.textContent = `${day} ${mon} ${yr}`;
       if (nasaTimeClockEl) nasaTimeClockEl.textContent = `${hh}:${mm}:${ss}`;
@@ -18013,13 +18280,31 @@
     let fpsFrames = 0;
     let fpsLastSample = performance.now();
 
-    // Render-on-demand saat simulasi dijeda (Pause): membekukan GPU (~0%) saat idle,
-    // dan langsung aktif kembali ketika kamera digerakkan atau kontrol UI diubah
+    // Render-on-demand saat simulasi dijeda (Pause): jeda berbasis waktu (~2,8 dtk di desktop, ~0,9 dtk di mobile)
+    // agar pause singkat di monitor refresh rate tinggi (120–180Hz+) tetap instan tanpa cold-start GPU, lalu membekukan GPU (~0%) saat idle lama
+    const IDLE_GRACE_MS = isMobileDevice ? 900 : 2800;
     let idleRenderFrames = 45;
+    let idleGraceUntilMs = performance.now() + IDLE_GRACE_MS;
     let isGpuIdle = false;
+    let _lastLiveBeltUpdateMs = 0;
+    function requestIdleGrace(ms = IDLE_GRACE_MS) {
+      const target = performance.now() + ms;
+      if (target > idleGraceUntilMs) idleGraceUntilMs = target;
+    }
     function requestRenderFrames(count = 24) {
       if (count > idleRenderFrames) idleRenderFrames = count;
+      requestIdleGrace(Math.min(IDLE_GRACE_MS, Math.max(400, count * 28)));
     }
+    function resetFrameTimingState() {
+      clock.getDelta();
+      smoothedDt = Math.min(smoothedDt, 1 / 60);
+      fpsFrames = 0;
+      fpsLastSample = performance.now();
+      requestRenderFrames(30);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) resetFrameTimingState();
+    });
 
     controls.addEventListener('start', () => requestRenderFrames(60));
     controls.addEventListener('change', () => requestRenderFrames(18));
@@ -18085,8 +18370,11 @@
         freeCamMoving ||
         lineupActiveMotion;
 
-      if (!needsContinuousRender) {
-        if (idleRenderFrames <= 0) {
+      const nowFpsMs = performance.now();
+      if (needsContinuousRender) {
+        idleGraceUntilMs = nowFpsMs + IDLE_GRACE_MS;
+      } else {
+        if (idleRenderFrames <= 0 && nowFpsMs >= idleGraceUntilMs) {
           if (!isGpuIdle) {
             isGpuIdle = true;
             if (fpsValueEl) fpsValueEl.textContent = 'IDLE';
@@ -18097,7 +18385,7 @@
           }
           return;
         }
-        idleRenderFrames--;
+        if (idleRenderFrames > 0) idleRenderFrames--;
       }
 
       if (isGpuIdle) {
@@ -18105,13 +18393,13 @@
         if (fpsUnitEl) fpsUnitEl.classList.remove('hidden');
         if (fpsSepEl) fpsSepEl.classList.remove('hidden');
         if (frametimeValueEl) frametimeValueEl.classList.remove('hidden');
+        smoothedDt = Math.min(smoothedDt, 1 / 60);
         fpsFrames = 0;
-        fpsLastSample = performance.now();
+        fpsLastSample = nowFpsMs;
       }
 
       frameCounter++;
       fpsFrames++;
-      const nowFpsMs = performance.now();
       const fpsElapsed = nowFpsMs - fpsLastSample;
       if (fpsElapsed >= 300) {
         const fps = Math.round((fpsFrames * 1000) / fpsElapsed);
@@ -18515,7 +18803,7 @@
           const mi = liveSyncTransition.moonItem;
           mi.entity.phase = mi.startPhase + mi.deltaPhase * lEase;
         }
-        if (earthEntity) {
+        if (earthEntity && !state.lineupMode) {
           const rotY = liveSyncTransition.earthStartRotY + liveSyncTransition.earthDeltaRotY * lEase;
           earthEntity.mesh.rotation.y = rotY;
           if (earthEntity.cloudMesh) {
@@ -18682,8 +18970,8 @@
           c.ionMat.uniforms.uOpacity.value = 0.24 + 0.64 * activity;
           c.ionMat.uniforms.uTime.value = clock.elapsedTime;
 
-          // Ekor Debu: lebih lebar & melengkung sedikit ke belakang lintasan orbit
-          const pastM = c.phase + state.planetSimTime * d.orbitSpeed - 0.012;
+          // Ekor Debu: lebih lebar & melengkung sedikit ke belakang lintasan orbit (sinkron dengan phase LIVE terbaru)
+          const pastM = (c.planetEntity ? c.planetEntity.phase : c.phase) + state.planetSimTime * d.orbitSpeed - 0.012;
           computeOrbitalPosition(d.orbitRadius, d.eccentricity, d.inclination, d.omega, pastM, projVec, d.ascNode || 0);
           projVec.sub(pos).normalize(); // Arah mundur mengikuti jejak lintasan
           projVec.lerp(antiSolar, 0.66).normalize();
@@ -18820,6 +19108,22 @@
         }
       }
 
+      // 3A. Sistem Biner Pluto–Charon (rasio massa nyata 10,86% : 89,14% -> barisenter di luar permukaan Pluto + saling terkunci pasang surut)
+      if (plutoEntity && plutoEntity.binaryOffsetGroup && charonEntity) {
+        if (state.lineupMode) {
+          plutoEntity.binaryOffsetGroup.position.lerp(_lineupZeroVec, lineupSmoothK);
+        } else if (lineupExit.active) {
+          _plutoBaryTargetOff.copy(charonEntity.pivot.position).multiplyScalar(-PLUTO_CHARON_MASS_RATIO);
+          plutoEntity.binaryOffsetGroup.position.lerpVectors(_lineupZeroVec, _plutoBaryTargetOff, lineupExitEase);
+        } else {
+          plutoEntity.binaryOffsetGroup.position.copy(charonEntity.pivot.position).multiplyScalar(-PLUTO_CHARON_MASS_RATIO);
+          plutoEntity.mesh.rotation.y = Math.atan2(
+            -plutoEntity.binaryOffsetGroup.position.x,
+            -plutoEntity.binaryOffsetGroup.position.z
+          );
+        }
+      }
+
       // 3B. Sinkronkan Posisi Dunia & Radius Efektif untuk Bayangan Gerhana Analitik (Satelit <-> Planet Induk)
       const totalBodyWorldScale = state.bodyScale * solarSystemGroup.scale.x;
       if (!state.lineupMode && state.layers.moons) {
@@ -18856,8 +19160,10 @@
       }
       const beltExclPending = _beltExclFlushFrames > 0;
       if (beltExclPending && !state.lineupMode && !pauseBeltsDuringTransition) _beltExclFlushFrames--;
-      // Di Chromium tetap perbarui sabuk real-time saat transisi agar Trojan L4/L5 & asteroid tidak membeku lalu teleport di akhir transisi
-      const shouldUpdateBelts = !state.lineupMode && (!beltsInitialized || (!pauseBeltsDuringTransition && (effectiveDt !== 0 || beltExclPending)));
+      // Di Chromium tetap perbarui sabuk real-time saat transisi; di mode LIVE (1 dtk = 1 dtk nyata) cukup 1x/dtk agar bebas upload 9.800 matriks 180x/dtk
+      const liveBeltDue = !state.isLiveRate || liveSyncTransition.active || (nowFpsMs - _lastLiveBeltUpdateMs >= 1000);
+      const shouldUpdateBelts = !state.lineupMode && (!beltsInitialized || (!pauseBeltsDuringTransition && ((effectiveDt !== 0 && liveBeltDue) || beltExclPending)));
+      if (shouldUpdateBelts && state.isLiveRate && liveBeltDue) _lastLiveBeltUpdateMs = nowFpsMs;
       const beltT = state.planetSimTime;
       const forceAllBelts = !beltsInitialized;
       const mobileEvenFrame = !isMobileDevice || forceAllBelts || (frameCounter & 1) === 0;
@@ -19118,7 +19424,11 @@
           ? galaxyRegistry.get(state.selectedGalaxyId)
           : registry.get(state.selectedId);
       if (activeItem && !state.isOverview) {
-        activeItem.getWorldPos(currTargetWorldPos);
+        if (plutoBaryFollowActive && state.selectedId === 'pluto' && plutoEntity) {
+          plutoEntity.pivot.getWorldPosition(currTargetWorldPos);
+        } else {
+          activeItem.getWorldPos(currTargetWorldPos);
+        }
 
         if (cameraTransition.active) {
           if (state.mode === 'galaxy' && state.galaxyFollowSun && deltaGalAng !== 0) {
@@ -19647,6 +19957,49 @@
         aphLabelEl.style.display = 'none';
       }
 
+      // Penanda 3D & Label Kontekstual Barisenter Sistem Biner Pluto-Charon (muncul hanya saat dekat / fokus sistem Pluto)
+      if (plutoEntity && plutoBaryMarkerGroup) {
+        const canBary =
+          !state.lineupMode &&
+          !lineupExit.active &&
+          !modeTransition.active &&
+          !isRecording &&
+          state.mode !== 'galaxy' &&
+          !!state.layers.dwarfPlanets &&
+          !!state.layers.moons;
+        let showBary = false;
+        if (canBary) {
+          plutoEntity.pivot.getWorldPosition(_plutoBaryWorldPos);
+          const isPlutoSysFocused =
+            state.selectedId === 'pluto' ||
+            (activeItem && activeItem.parentData && activeItem.parentData.id === 'pluto');
+          const baryCamDist = camera.position.distanceTo(_plutoBaryWorldPos);
+          showBary = isPlutoSysFocused || baryCamDist < Math.max(44, 34 * state.bodyScale);
+        }
+        plutoBaryMarkerGroup.visible = showBary;
+        if (showBary && !hideLabelsForTransition && state.layers.labels) {
+          projVec.copy(_plutoBaryWorldPos);
+          const bZ = calcLabelZIndex(projVec);
+          projVec.project(camera);
+          if (projVec.z > 1.0) {
+            plutoBaryLabelEl.style.display = 'none';
+          } else {
+            const sx = canvasRect.left + projVec.x * (canvasRect.width * 0.5) + (canvasRect.width * 0.5);
+            const sy = canvasRect.top - projVec.y * (canvasRect.height * 0.5) + (canvasRect.height * 0.5);
+            if (sx < canvasRect.left - 24 || sx > canvasRect.left + canvasRect.width + 24 || sy < canvasRect.top - 24 || sy > canvasRect.top + canvasRect.height + 24) {
+              plutoBaryLabelEl.style.display = 'none';
+            } else {
+              plutoBaryLabelEl.style.display = 'flex';
+              plutoBaryLabelEl.style.opacity = '0.92';
+              plutoBaryLabelEl.style.zIndex = String(bZ);
+              plutoBaryLabelEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, 42%)`;
+            }
+          }
+        } else {
+          plutoBaryLabelEl.style.display = 'none';
+        }
+      }
+
       // Proyeksi Label 12 Rasi Bintang (ikut crossfade mulus bersama garis & bintang rasi saat transisi antar mode)
       if (!hideLabelsForTransition && constellationLabels.length > 0) {
         const constFade = Math.max(0, 1.0 - currentGalAlpha);
@@ -19797,10 +20150,20 @@
       }
     }
 
+    function getLayoutBottom(el) {
+      if (!el) return 0;
+      let bottom = el.offsetHeight;
+      for (let node = el; node; node = node.offsetParent) {
+        bottom += node.offsetTop;
+      }
+      return Math.ceil(bottom);
+    }
+
     function updateHudOffset() {
-      const fullBottom = Math.ceil(topHudEl.getBoundingClientRect().bottom);
-      const leftBottom = topHudLeftEl ? Math.ceil(topHudLeftEl.getBoundingClientRect().bottom) : fullBottom;
-      const rightBottom = topHudActionsEl ? Math.ceil(topHudActionsEl.getBoundingClientRect().bottom) : fullBottom;
+      // Gunakan posisi layout murni (offsetTop + offsetHeight) agar 100% kebal terhadap CSS transform: translateY(-14px) saat Mode Sinematik / Fullscreen
+      const fullBottom = getLayoutBottom(topHudEl);
+      const leftBottom = topHudLeftEl ? getLayoutBottom(topHudLeftEl) : fullBottom;
+      const rightBottom = topHudActionsEl ? getLayoutBottom(topHudActionsEl) : fullBottom;
       const isDesktop = window.innerWidth >= 640;
       const isShort = window.innerHeight <= 500;
       const leftTop = isDesktop ? Math.max(isShort ? 48 : 80, leftBottom + 8) : Math.max(80, fullBottom + 10);
@@ -20098,6 +20461,11 @@
       });
       if (periLabelEl) periLabelEl.title = uiStr('periTitle');
       if (aphLabelEl) aphLabelEl.title = uiStr('aphTitle');
+      if (plutoBaryLabelEl) {
+        plutoBaryLabelEl.title = uiStr('plutoBaryTitle');
+        const bSp = plutoBaryLabelEl.querySelector('span:last-child');
+        if (bSp) bSp.textContent = `+ ${uiStr('plutoBaryLabel')}`;
+      }
 
       // Search Modal
       if (searchInput) searchInput.placeholder = uiStr('searchPlaceholder');
