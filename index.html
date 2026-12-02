@@ -7,6 +7,11 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d274f'/%3E%3Cstop offset='100%25' stop-color='%23050a16'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='55%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='url(%23bg)' stroke='%23409cff' stroke-opacity='0.55' stroke-width='1.2'/%3E%3Cg fill='none'%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.6' stroke='%237cc0ff' stroke-opacity='0.92' stroke-width='1.75' transform='rotate(-24 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.6' stroke='%2338bdf8' stroke-opacity='0.52' stroke-width='1.45' transform='rotate(34 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='6.5' fill='url(%23sun)' opacity='0.55'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23fde68a'/%3E%3Ccircle cx='26.4' cy='11.4' r='2.1' fill='%237cc0ff' stroke='%23e0f2fe' stroke-width='0.6'/%3E%3C/svg%3E" />
   <title>Simulasi Interaktif Tata Surya & Galaksi</title>
 
+  <!-- Font fallback untuk perangkat non-Apple (perangkat Apple memprioritaskan SF Pro & SF Mono native) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+
   <!-- Tailwind CSS untuk tata letak HUD responsif -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
@@ -16,8 +21,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"Segoe UI"', 'system-ui', 'sans-serif'],
-            mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"Inter"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+            mono: ['"SF Mono"', 'SFMono-Regular', 'Menlo', '"JetBrains Mono"', 'ui-monospace', 'Consolas', 'monospace'],
           },
         },
       },
@@ -1158,7 +1163,7 @@
 
     /* Mode Perbandingan Ukuran (Size Lineup) */
     .lineup-ratio-tag {
-      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: "SF Mono", SFMono-Regular, Menlo, "JetBrains Mono", ui-monospace, Consolas, monospace;
       font-size: 9.5px;
       color: rgba(186, 230, 253, 0.92);
       padding-left: 4px;
@@ -6902,9 +6907,20 @@
         rateYrs: 'THN/DTK',
         rateMos: 'BLN/DTK',
         rateDays: 'HARI/DTK',
+        rateMyr: 'JT THN/DTK',
         months: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
         cosmicTimeFmt: (myrStr, pctStr) => `Waktu Kosmik: ${myrStr} Juta Thn • ${pctStr}% Orbit`,
+        cosmicMyrShort: 'Juta Thn',
+        cosmicYrsUnit: 'Thn Kosmik',
+        cosmicEpochPresent: 'Masa Kini (LIVE)',
+        yrThousandShort: ' rb',
+        yrMillionShort: ' Jt',
+        yrBillionShort: ' Mlr',
         helicalClockUnit: 'Miliar km',
+        helicalTrillionUnit: 'Triliun km',
+        helicalLyUnit: 'Thn Cahaya',
+        helicalKlyUnit: 'rb Thn Cahaya',
+        helicalMlyUnit: 'Jt Thn Cahaya',
         earthYearsUnit: 'Thn Bumi',
         searchPlaceholder: 'Cari planet, bulan, planet katai, atau objek galaksi...',
         searchClose: 'Tutup',
@@ -7110,9 +7126,20 @@
         rateYrs: 'YRS/SEC',
         rateMos: 'MOS/SEC',
         rateDays: 'DAYS/SEC',
+        rateMyr: 'MYR/SEC',
         months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         cosmicTimeFmt: (myrStr, pctStr) => `Cosmic Time: ${myrStr} Myr • ${pctStr}% Orbit`,
+        cosmicMyrShort: 'Myr',
+        cosmicYrsUnit: 'Cosmic Yrs',
+        cosmicEpochPresent: 'Present Epoch',
+        yrThousandShort: 'k',
+        yrMillionShort: 'M',
+        yrBillionShort: 'B',
         helicalClockUnit: 'Billion km',
+        helicalTrillionUnit: 'Trillion km',
+        helicalLyUnit: 'ly',
+        helicalKlyUnit: 'kly',
+        helicalMlyUnit: 'Mly',
         earthYearsUnit: 'Earth Yrs',
         searchPlaceholder: 'Search planets, moons, dwarf planets, or galaxy objects...',
         searchClose: 'Close',
@@ -7186,6 +7213,8 @@
     // =========================================================================
     // 3. STATE APLIKASI & INISIALISASI SCENE THREE.JS
     // =========================================================================
+    // Sudut galaktosentrik aktual Tata Surya di Orion–Cygnus Spur (~233,8°): tepat di celah antara Lengan Perseus (luar) & Sagittarius–Carina (dalam)
+    const GALAXY_LIVE_ORBIT_ANGLE = 4.08;
     const state = {
       lang: (() => { try { return localStorage.getItem('solar_sim_lang') === 'en' ? 'en' : 'id'; } catch (_) { return 'id'; } })(),
       mode: 'heliocentric', // 'heliocentric' | 'helical' | 'galaxy'
@@ -7202,8 +7231,8 @@
       lineupMode: false,
       lineupPreset: 'all', // 'all' | 'planets_dwarfs' | 'major'
       lineupAscending: false,
-      galacticOrbitAngle: 0.72, // Posisi awal Tata Surya di Orion-Cygnus Spur
-      galaxyTime: 0,            // Waktu khusus shader rotasi diferensial & gelombang kepadatan
+      galacticOrbitAngle: GALAXY_LIVE_ORBIT_ANGLE, // Posisi aktual Tata Surya di Orion-Cygnus Spur
+      galaxyTime: 0,                              // Waktu khusus shader rotasi diferensial & gelombang kepadatan
       currentTiltRad: 0,
       galaxyFollowSun: false,
       selectedGalaxyId: null,
@@ -8841,6 +8870,70 @@
       return geo;
     }
 
+    // Atlas siluet 3D beresolusi ringkas (64x32 per bulan tak beraturan, max 16 slot = 128 KB RGBA)
+    // agar bayangan 12 satelit "kentang" mengikuti bentuk mesh aslinya secara real-time saat berotasi
+    const ROCK_SHADOW_ATLAS_W = 64;
+    const ROCK_SHADOW_ATLAS_SLICE_H = 32;
+    const ROCK_SHADOW_ATLAS_SLOTS = 16;
+    const _rockShadowSeedSlots = new Map();
+    let _rockShadowAtlasData = null;
+    let _rockShadowAtlasTex = null;
+    const _eclipseRotMat = new THREE.Matrix4();
+    const _eclipseTmpQuat = new THREE.Quaternion();
+
+    function getRockShadowAtlas() {
+      if (!_rockShadowAtlasTex) {
+        _rockShadowAtlasData = new Uint8Array(ROCK_SHADOW_ATLAS_W * ROCK_SHADOW_ATLAS_SLICE_H * ROCK_SHADOW_ATLAS_SLOTS * 4);
+        _rockShadowAtlasData.fill(170);
+        _rockShadowAtlasTex = new THREE.DataTexture(
+          _rockShadowAtlasData,
+          ROCK_SHADOW_ATLAS_W,
+          ROCK_SHADOW_ATLAS_SLICE_H * ROCK_SHADOW_ATLAS_SLOTS,
+          THREE.RGBAFormat,
+          THREE.UnsignedByteType
+        );
+        _rockShadowAtlasTex.wrapS = THREE.RepeatWrapping;
+        _rockShadowAtlasTex.wrapT = THREE.ClampToEdgeWrapping;
+        _rockShadowAtlasTex.magFilter = THREE.LinearFilter;
+        _rockShadowAtlasTex.minFilter = THREE.LinearFilter;
+        _rockShadowAtlasTex.generateMipmaps = false;
+        _rockShadowAtlasTex.flipY = false;
+        _rockShadowAtlasTex.needsUpdate = true;
+      }
+      return _rockShadowAtlasTex;
+    }
+
+    function registerIrregularRockSlot(seed = 1) {
+      if (_rockShadowSeedSlots.has(seed)) return _rockShadowSeedSlots.get(seed);
+      const tex = getRockShadowAtlas();
+      const slot = _rockShadowSeedSlots.size;
+      if (slot >= ROCK_SHADOW_ATLAS_SLOTS) return -1;
+      _rockShadowSeedSlots.set(seed, slot);
+
+      const noise = new ProceduralNoise(seed);
+      const rowOffset = slot * ROCK_SHADOW_ATLAS_SLICE_H;
+      for (let iy = 0; iy < ROCK_SHADOW_ATLAS_SLICE_H; iy++) {
+        const phi = ((iy + 0.5) / ROCK_SHADOW_ATLAS_SLICE_H) * Math.PI;
+        const sinP = Math.sin(phi);
+        const cosP = Math.cos(phi);
+        for (let ix = 0; ix < ROCK_SHADOW_ATLAS_W; ix++) {
+          const theta = ((ix + 0.5) / ROCK_SHADOW_ATLAS_W) * Math.PI * 2;
+          const dx = sinP * Math.cos(theta);
+          const dy = cosP;
+          const dz = sinP * Math.sin(theta);
+          const disp = 1.0 + noise.fbm3D(dx * 2.2, dy * 2.2, dz * 2.2, 3) * 0.30;
+          const b = Math.max(0, Math.min(255, Math.round((disp / 1.5) * 255)));
+          const pIdx = ((rowOffset + iy) * ROCK_SHADOW_ATLAS_W + ix) * 4;
+          _rockShadowAtlasData[pIdx] = b;
+          _rockShadowAtlasData[pIdx + 1] = b;
+          _rockShadowAtlasData[pIdx + 2] = b;
+          _rockShadowAtlasData[pIdx + 3] = 255;
+        }
+      }
+      tex.needsUpdate = true;
+      return slot;
+    }
+
     function createBilobedCometGeometry(radius, seed = 67) {
       const ws = isMobileDevice ? 40 : 52;
       const hs = isMobileDevice ? 30 : 40;
@@ -9797,8 +9890,6 @@
     const _apsisBodyPos = new THREE.Vector3();
     const _beltFocusLocal = new THREE.Vector3();
     const _beltCamLocal = new THREE.Vector3();
-    let _lastBeltExclKey = '';
-    let _beltExclFlushFrames = 0;
 
     function focusApsisPoint(isPerihelion) {
       const bodyId = apsisInspectBodyId || state.selectedId;
@@ -10552,9 +10643,6 @@
               uSunPos: globalSunPosUniform,
               uPlanetPos: { value: new THREE.Vector3() },
               uPlanetRadius: { value: data.radius },
-              uRingNormal: { value: new THREE.Vector3(0, 1, 0) },
-              uRingInner: { value: data.ring.inner },
-              uRingOuter: { value: data.ring.outer },
               uRingInnerLocal: { value: data.ring.inner },
               uRingOuterLocal: { value: data.ring.outer },
               uRingTime: globalWindTimeUniform,
@@ -10764,39 +10852,40 @@
         if (data.moons && data.moons.length > 0) {
           const MAX_ECLIPSE_MOONS = 8;
           const moonPosUniformArr = [];
-          const moonRadUniformArr = [];
+          const moonShapeUniformArr = [];
+          const moonQuatUniformArr = [];
           for (let k = 0; k < MAX_ECLIPSE_MOONS; k++) {
             moonPosUniformArr.push(new THREE.Vector3(99999, 99999, 99999));
-            moonRadUniformArr.push(0.0);
+            moonShapeUniformArr.push(new THREE.Vector4(0, 0, 0, -1));
+            moonQuatUniformArr.push(new THREE.Vector4(0, 0, 0, 1));
           }
+          const rockAtlasTex = getRockShadowAtlas();
           const hostEclipseUniforms = {
             uSunPos: globalSunPosUniform,
             uMoonPos: { value: moonPosUniformArr },
-            uMoonRad: { value: moonRadUniformArr },
+            uMoonShape: { value: moonShapeUniformArr },
+            uMoonQuat: { value: moonQuatUniformArr },
             uMoonCount: { value: Math.min(data.moons.length, MAX_ECLIPSE_MOONS) },
+            uRockAtlas: { value: rockAtlasTex },
           };
-          const isSaturnHost = data.id === 'saturn' && !!saturnShadowUniforms;
           const isEarthHost = data.id === 'earth' && !!earthNightTex && !!earthCloudTex;
           if (isEarthHost) {
             earthNightUniformRef = { value: earthNightTex };
           }
           const giantWindType = data.id === 'jupiter' ? 1.0 : data.id === 'saturn' ? 2.0 : data.id === 'uranus' ? 3.0 : data.id === 'neptune' ? 4.0 : 0.0;
 
-          // Injeksi bayangan satelit, bayangan cincin Saturnus, angin jet 4 raksasa, serta lampu kota & bayangan awan Bumi
+          // Injeksi bayangan satelit (bulat, triaxial & 12 kentang), angin jet 4 raksasa, serta lampu kota & bayangan awan Bumi
+          const hostCacheVariant = isEarthHost ? 'earth' : 'std';
+          planetMat.customProgramCacheKey = () => `host_eclipse_v2_${hostCacheVariant}`;
           planetMat.onBeforeCompile = (shader) => {
             shader.uniforms.uSunPos = hostEclipseUniforms.uSunPos;
             shader.uniforms.uMoonPos = hostEclipseUniforms.uMoonPos;
-            shader.uniforms.uMoonRad = hostEclipseUniforms.uMoonRad;
+            shader.uniforms.uMoonShape = hostEclipseUniforms.uMoonShape;
+            shader.uniforms.uMoonQuat = hostEclipseUniforms.uMoonQuat;
             shader.uniforms.uMoonCount = hostEclipseUniforms.uMoonCount;
+            shader.uniforms.uRockAtlas = hostEclipseUniforms.uRockAtlas;
             shader.uniforms.uWindTime = globalWindTimeUniform;
             shader.uniforms.uGiantType = { value: giantWindType };
-            if (isSaturnHost) {
-              shader.uniforms.uRingMap = saturnShadowUniforms.uMap;
-              shader.uniforms.uPlanetPos = saturnShadowUniforms.uPlanetPos;
-              shader.uniforms.uRingNormal = saturnShadowUniforms.uRingNormal;
-              shader.uniforms.uRingInner = saturnShadowUniforms.uRingInner;
-              shader.uniforms.uRingOuter = saturnShadowUniforms.uRingOuter;
-            }
             if (isEarthHost) {
               shader.uniforms.uNightMap = earthNightUniformRef;
               shader.uniforms.uCloudMap = { value: earthCloudTex };
@@ -10809,14 +10898,6 @@
                 '#include <project_vertex>',
                 '#include <project_vertex>\nvEclipseWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvEclipseWorldNormal = normalize(mat3(modelMatrix) * normal);'
               );
-
-            const saturnHeader = isSaturnHost
-              ? `uniform sampler2D uRingMap;
-                 uniform vec3 uPlanetPos;
-                 uniform vec3 uRingNormal;
-                 uniform float uRingInner;
-                 uniform float uRingOuter;`
-              : '';
 
             const earthHeader = isEarthHost
               ? `uniform sampler2D uNightMap;
@@ -10845,38 +10926,25 @@
                  }`
               : '';
 
-            const saturnRingBlock = isSaturnHost
-              ? `{
-                   float denom = dot(sunDir, uRingNormal);
-                   if (abs(denom) > 0.0001) {
-                     float tR = dot(uPlanetPos - vEclipseWorldPos, uRingNormal) / denom;
-                     if (tR > 0.0) {
-                       vec3 hitR = vEclipseWorldPos + sunDir * tR;
-                       float rR = length(hitR - uPlanetPos);
-                       if (rR > uRingInner && rR < uRingOuter) {
-                         float uR = (rR - uRingInner) / (uRingOuter - uRingInner);
-                         float rAlpha = texture2D(uRingMap, vec2(uR, 0.5)).a;
-                         eclipseFactor *= (1.0 - rAlpha * 0.84);
-                       }
-                     }
-                   }
-                 }`
-              : '';
-
             shader.fragmentShader = shader.fragmentShader
               .replace(
                 '#include <common>',
                 `#include <common>
                 uniform vec3 uSunPos;
                 uniform vec3 uMoonPos[8];
-                uniform float uMoonRad[8];
+                uniform vec4 uMoonShape[8];
+                uniform vec4 uMoonQuat[8];
                 uniform int uMoonCount;
+                uniform sampler2D uRockAtlas;
                 uniform float uWindTime;
                 uniform float uGiantType;
-                ${saturnHeader}
                 ${earthHeader}
                 varying vec3 vEclipseWorldPos;
-                varying vec3 vEclipseWorldNormal;`
+                varying vec3 vEclipseWorldNormal;
+                vec3 eclipseRotConj(vec3 v, vec4 q) {
+                  vec3 qv = -q.xyz;
+                  return v + 2.0 * cross(qv, cross(qv, v) + q.w * v);
+                }`
               )
               .replace(
                 '#include <map_fragment>',
@@ -10935,21 +11003,59 @@
                   vec3 toSun = uSunPos - vEclipseWorldPos;
                   float sunDist = length(toSun);
                   vec3 sunDir = toSun / max(sunDist, 0.0001);
+                  float ndotlEclipse = dot(normalize(vEclipseWorldNormal), sunDir);
+                  float sunlitMask = smoothstep(-0.02, 0.14, ndotlEclipse);
                   float eclipseFactor = 1.0;
 
-                  for (int mi = 0; mi < 8; mi++) {
-                    if (mi >= uMoonCount) break;
-                    float mRad = uMoonRad[mi];
-                    if (mRad <= 0.0001) continue;
-                    vec3 toMoon = uMoonPos[mi] - vEclipseWorldPos;
-                    float proj = dot(toMoon, sunDir);
-                    if (proj > 0.0 && proj < sunDist) {
-                      float perpDist = length(toMoon - sunDir * proj);
-                      float penumbra = smoothstep(mRad * 0.72, mRad * 1.22, perpDist);
-                      eclipseFactor = min(eclipseFactor, mix(0.08, 1.0, penumbra));
+                  if (sunlitMask > 0.001) {
+                    for (int mi = 0; mi < 8; mi++) {
+                      if (mi >= uMoonCount) break;
+                      vec4 mShape = uMoonShape[mi];
+                      float maxAxis = max(mShape.x, max(mShape.y, mShape.z));
+                      if (maxAxis <= 0.0001) continue;
+                      vec3 toMoon = uMoonPos[mi] - vEclipseWorldPos;
+                      float proj = dot(toMoon, sunDir);
+                      if (proj > 0.0 && proj < sunDist) {
+                        float coarseDist = length(toMoon - sunDir * proj);
+                        float coarseLim = mShape.w >= -0.5 ? maxAxis * 1.45 : maxAxis * 1.25;
+                        if (coarseDist < coarseLim) {
+                          float relDist = 9.9;
+                          if (mShape.w < -0.5 && abs(mShape.x - mShape.y) < 0.0001 && abs(mShape.x - mShape.z) < 0.0001) {
+                            relDist = coarseDist / mShape.x;
+                          } else {
+                            vec4 mQ = uMoonQuat[mi];
+                            vec3 invAx = 1.0 / max(mShape.xyz, vec3(0.0001));
+                            vec3 o = eclipseRotConj(-toMoon, mQ) * invAx;
+                            vec3 d = normalize(eclipseRotConj(sunDir, mQ) * invAx);
+                            vec3 pClosest = o - d * dot(o, d);
+                            float pLen = length(pClosest);
+                            if (mShape.w < -0.5) {
+                              relDist = pLen;
+                            } else {
+                              float span = sqrt(max(0.08, 1.5 - min(pLen * pLen, 1.42)));
+                              float slot = floor(mShape.w + 0.5);
+                              for (int k = 0; k < 5; k++) {
+                                float s = (float(k) - 2.0) * 0.36 * span;
+                                vec3 qp = pClosest + d * s;
+                                float qLen = length(qp);
+                                vec3 qDir = qp / max(qLen, 0.0001);
+                                float xzLen = length(qDir.xz);
+                                float theta = xzLen > 0.0001 ? atan(qDir.z, qDir.x) : 0.0;
+                                float u = fract(theta * 0.15915494);
+                                float phiN = acos(clamp(qDir.y, -0.9999, 0.9999)) * 0.31830989;
+                                float v = (slot + mix(0.015625, 0.984375, phiN)) / 16.0;
+                                float rSurf = texture2D(uRockAtlas, vec2(u, v)).r * 1.5;
+                                relDist = min(relDist, qLen / max(rSurf, 0.25));
+                              }
+                            }
+                          }
+                          float penumbra = smoothstep(0.72, 1.22, relDist);
+                          eclipseFactor = min(eclipseFactor, mix(0.08, 1.0, penumbra));
+                        }
+                      }
                     }
+                    eclipseFactor = mix(1.0, eclipseFactor, sunlitMask);
                   }
-                  ${saturnRingBlock}
                   gl_FragColor.rgb *= eclipseFactor;
                   ${earthNightCloudBlock}
                   gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(1.06));
@@ -11001,24 +11107,32 @@
               dithering: true,
             });
 
-            // Injeksi bayangan planet/planet katai induk ke permukaan satelit (Gerhana Bulan)
+            // Injeksi bayangan planet/planet katai induk (termasuk elipsoid Haumea) ke permukaan satelit (Gerhana Bulan)
+            const hostTriAx = data.triaxialScale || null;
             const moonEclipseUniforms = {
               uSunPos: globalSunPosUniform,
               uHostPos: { value: new THREE.Vector3() },
-              uHostRad: { value: data.radius },
+              uHostShape: {
+                value: hostTriAx
+                  ? new THREE.Vector3(data.radius * hostTriAx[0], data.radius * hostTriAx[1], data.radius * hostTriAx[2])
+                  : new THREE.Vector3(data.radius, data.radius, data.radius),
+              },
+              uHostQuat: { value: new THREE.Vector4(0, 0, 0, 1) },
               uIsEarthMoon: { value: mData.id === 'moon' ? 1.0 : 0.0 },
             };
+            mMat.customProgramCacheKey = () => 'moon_eclipse_v2';
             mMat.onBeforeCompile = (shader) => {
               shader.uniforms.uSunPos = moonEclipseUniforms.uSunPos;
               shader.uniforms.uHostPos = moonEclipseUniforms.uHostPos;
-              shader.uniforms.uHostRad = moonEclipseUniforms.uHostRad;
+              shader.uniforms.uHostShape = moonEclipseUniforms.uHostShape;
+              shader.uniforms.uHostQuat = moonEclipseUniforms.uHostQuat;
               shader.uniforms.uIsEarthMoon = moonEclipseUniforms.uIsEarthMoon;
 
               shader.vertexShader = shader.vertexShader
-                .replace('#include <common>', '#include <common>\nvarying vec3 vMoonWorldPos;')
+                .replace('#include <common>', '#include <common>\nvarying vec3 vMoonWorldPos;\nvarying vec3 vMoonWorldNormal;')
                 .replace(
                   '#include <project_vertex>',
-                  '#include <project_vertex>\nvMoonWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+                  '#include <project_vertex>\nvMoonWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvMoonWorldNormal = normalize(mat3(modelMatrix) * normal);'
                 );
 
               shader.fragmentShader = shader.fragmentShader
@@ -11027,9 +11141,15 @@
                   `#include <common>
                   uniform vec3 uSunPos;
                   uniform vec3 uHostPos;
-                  uniform float uHostRad;
+                  uniform vec3 uHostShape;
+                  uniform vec4 uHostQuat;
                   uniform float uIsEarthMoon;
-                  varying vec3 vMoonWorldPos;`
+                  varying vec3 vMoonWorldPos;
+                  varying vec3 vMoonWorldNormal;
+                  vec3 eclipseRotConj(vec3 v, vec4 q) {
+                    vec3 qv = -q.xyz;
+                    return v + 2.0 * cross(qv, cross(qv, v) + q.w * v);
+                  }`
                 )
                 .replace(
                   '#include <tonemapping_fragment>',
@@ -11037,13 +11157,28 @@
                     vec3 toSun = uSunPos - vMoonWorldPos;
                     float sunDist = length(toSun);
                     vec3 sunDir = toSun / max(sunDist, 0.0001);
-                    vec3 toHost = uHostPos - vMoonWorldPos;
-                    float proj = dot(toHost, sunDir);
-                    if (proj > 0.0 && proj < sunDist) {
-                      float perpDist = length(toHost - sunDir * proj);
-                      float pen = smoothstep(uHostRad * 0.86, uHostRad * 1.12, perpDist);
-                      vec3 umbraTint = mix(vec3(0.05, 0.05, 0.06), vec3(0.24, 0.07, 0.04), uIsEarthMoon);
-                      gl_FragColor.rgb *= mix(umbraTint, vec3(1.0), pen);
+                    float moonSunlit = smoothstep(-0.02, 0.14, dot(normalize(vMoonWorldNormal), sunDir));
+                    if (moonSunlit > 0.001) {
+                      vec3 toHost = uHostPos - vMoonWorldPos;
+                      float proj = dot(toHost, sunDir);
+                      if (proj > 0.0 && proj < sunDist) {
+                        float perpDist = length(toHost - sunDir * proj);
+                        float maxHostAx = max(uHostShape.x, max(uHostShape.y, uHostShape.z));
+                        if (perpDist < maxHostAx * 1.15) {
+                          float relDist = 9.9;
+                          if (abs(uHostShape.x - uHostShape.y) < 0.0001 && abs(uHostShape.x - uHostShape.z) < 0.0001) {
+                            relDist = perpDist / max(uHostShape.x, 0.0001);
+                          } else {
+                            vec3 invH = 1.0 / max(uHostShape, vec3(0.0001));
+                            vec3 oH = eclipseRotConj(-toHost, uHostQuat) * invH;
+                            vec3 dH = normalize(eclipseRotConj(sunDir, uHostQuat) * invH);
+                            relDist = length(oH - dH * dot(oH, dH));
+                          }
+                          float pen = smoothstep(0.86, 1.12, relDist);
+                          vec3 umbraTint = mix(vec3(0.05, 0.05, 0.06), vec3(0.24, 0.07, 0.04), uIsEarthMoon);
+                          gl_FragColor.rgb *= mix(vec3(1.0), mix(umbraTint, vec3(1.0), pen), moonSunlit);
+                        }
+                      }
                     }
                     gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(1.06));
                   }
@@ -11052,12 +11187,11 @@
             };
             moonEclipseTrackers.push({
               hostPivot: binaryOffsetGroup || planetPivot,
+              hostMesh: planetMesh,
               hostBaseRadius: data.radius,
+              hostTriaxialScale: hostTriAx,
               uniforms: moonEclipseUniforms,
             });
-            if (mIdx < MAX_ECLIPSE_MOONS) {
-              hostMoonRefs.push({ pivot: mPivot, baseRadius: mData.radius });
-            }
             const mInspectGroup = new THREE.Group();
             mPivot.add(mInspectGroup);
 
@@ -11068,6 +11202,17 @@
             mMesh.userData.bodyId = mData.id;
             mInspectGroup.add(mMesh);
             clickableMeshes.push(mMesh);
+            if (mIdx < MAX_ECLIPSE_MOONS) {
+              const moonTriAx = mData.triaxialScale || (mData.irregular ? [1.16, 0.86, 1.0] : null);
+              const rockSlot = mData.irregular ? registerIrregularRockSlot(mData.seed) : -1;
+              hostMoonRefs.push({
+                pivot: mPivot,
+                mesh: mMesh,
+                baseRadius: mData.radius,
+                triaxialScale: moonTriAx,
+                rockSlot,
+              });
+            }
 
             if (mData.atmosphereColor) {
               const mHalo = createAtmosphereHalo(mData.radius, mData.atmosphereColor, 0.52);
@@ -11156,6 +11301,7 @@
     let trojanInstanced;
     let kuiperBeltInstanced;
     let scatteredDiscInstanced;
+    let beltsInitialized = false;
 
     const MAIN_BELT_COUNT = isMobileDevice ? 1700 : 3200;
     const TROJAN_PER_CAMP = isMobileDevice ? 320 : 600;
@@ -11163,65 +11309,125 @@
     const KUIPER_COUNT = isMobileDevice ? 2000 : 3800;
     const SCATTERED_COUNT = isMobileDevice ? 900 : 1600;
 
-    // Buffer TypedArrays berkecepatan tinggi
-    const beltSemiMajor = new Float32Array(MAIN_BELT_COUNT);
-    const beltEcc = new Float32Array(MAIN_BELT_COUNT);
-    const beltInc = new Float32Array(MAIN_BELT_COUNT);
-    const beltPhase = new Float32Array(MAIN_BELT_COUNT);
-    const beltSpeed = new Float32Array(MAIN_BELT_COUNT);
-    const beltScale = new Float32Array(MAIN_BELT_COUNT);
+    // Uniforms bersama untuk keempat sabuk asteroid/TNO (animasi Keplerian & zona eksklusi 100% di GPU Vertex Shader)
+    const beltShaderUniforms = {
+      uBeltTime: { value: 0 },
+      uSpinTime: { value: 0 },
+      uJupAngle: { value: 0 },
+      uJupR: { value: 0 },
+      uJupY: { value: 0 },
+      uHasFocusExcl: { value: 0 },
+      uFocusPos: { value: new THREE.Vector3() },
+      uFocusExclRange: { value: new THREE.Vector4(0, 0, 1, 1) },
+      uHasCamExcl: { value: 0 },
+      uCamLocalPos: { value: new THREE.Vector3() },
+      uCamExclRange: { value: new THREE.Vector4(0, 0, 1, 1) },
+    };
 
-    const trojanCamp = new Int8Array(TOTAL_TROJANS);
-    const trojanAngleSpread = new Float32Array(TOTAL_TROJANS);
-    const trojanRadialSpread = new Float32Array(TOTAL_TROJANS);
-    const trojanIncSpread = new Float32Array(TOTAL_TROJANS);
-    const trojanLibFreq = new Float32Array(TOTAL_TROJANS);
-    const trojanLibPhase = new Float32Array(TOTAL_TROJANS);
-    const trojanScale = new Float32Array(TOTAL_TROJANS);
-
-    const kuiperSemiMajor = new Float32Array(KUIPER_COUNT);
-    const kuiperEcc = new Float32Array(KUIPER_COUNT);
-    const kuiperInc = new Float32Array(KUIPER_COUNT);
-    const kuiperOmega = new Float32Array(KUIPER_COUNT);
-    const kuiperPhase = new Float32Array(KUIPER_COUNT);
-    const kuiperSpeed = new Float32Array(KUIPER_COUNT);
-    const kuiperScale = new Float32Array(KUIPER_COUNT);
-
-    const scatteredSemiMajor = new Float32Array(SCATTERED_COUNT);
-    const scatteredEcc = new Float32Array(SCATTERED_COUNT);
-    const scatteredInc = new Float32Array(SCATTERED_COUNT);
-    const scatteredOmega = new Float32Array(SCATTERED_COUNT);
-    const scatteredPhase = new Float32Array(SCATTERED_COUNT);
-    const scatteredSpeed = new Float32Array(SCATTERED_COUNT);
-    const scatteredScale = new Float32Array(SCATTERED_COUNT);
-
-    // Helper menulis matriks transformasi langsung ke array InstancedMesh untuk performa 60fps
-    function setInstanceTransformFast(arr, idx, x, y, z, s, cosR, sinR) {
-      const o = idx * 16;
-      arr[o] = s * cosR;
-      arr[o + 1] = 0;
-      arr[o + 2] = -s * sinR;
-      arr[o + 3] = 0;
-      arr[o + 4] = 0;
-      arr[o + 5] = s;
-      arr[o + 6] = 0;
-      arr[o + 7] = 0;
-      arr[o + 8] = s * sinR;
-      arr[o + 9] = 0;
-      arr[o + 10] = s * cosR;
-      arr[o + 11] = 0;
-      arr[o + 12] = x;
-      arr[o + 13] = y;
-      arr[o + 14] = z;
-      arr[o + 15] = 1;
-    }
+    const _beltIdentityMat = new THREE.Matrix4();
 
     function buildSmallBodyPopulations() {
       // Geometri terindeks dengan smooth normals: jauh lebih mulus dari IcosahedronGeometry flat-shaded & tetap ringan di GPU
       const rockGeo = createIrregularRockGeometry(1.0, 777, isMobileDevice ? 12 : 16, isMobileDevice ? 9 : 12);
-      const createSmallBodyMaterial = (roughness, metalness) => {
+      const createSmallBodyMaterial = (roughness, metalness, beltMode) => {
         const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness, metalness });
+        mat.customProgramCacheKey = () => `belt_gpu_v1_${beltMode}`;
         mat.onBeforeCompile = (shader) => {
+          Object.assign(shader.uniforms, beltShaderUniforms);
+          shader.vertexShader = shader.vertexShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+#define BELT_MODE ${beltMode}
+attribute vec4 aBeltA;
+attribute vec4 aBeltB;
+uniform float uBeltTime;
+uniform float uSpinTime;
+uniform float uJupAngle;
+uniform float uJupR;
+uniform float uJupY;
+uniform float uHasFocusExcl;
+uniform vec3 uFocusPos;
+uniform vec4 uFocusExclRange;
+uniform float uHasCamExcl;
+uniform vec3 uCamLocalPos;
+uniform vec4 uCamExclRange;`
+            )
+            .replace(
+              '#include <beginnormal_vertex>',
+              `#include <beginnormal_vertex>
+vec3 _beltPos = vec3(0.0);
+float _beltScale = aBeltB.z;
+float _beltRot = 0.0;
+#if BELT_MODE == 0
+  float _bAng = aBeltA.w + uBeltTime * aBeltB.x;
+  float _bR = aBeltA.x * (1.0 - aBeltA.y * cos(_bAng));
+  _beltPos = vec3(cos(_bAng) * _bR, sin(_bAng * 2.0 + aBeltA.w) * _bR * aBeltA.z, -sin(_bAng) * _bR);
+  _beltRot = uBeltTime * 1.1 + aBeltB.w;
+#elif BELT_MODE == 1
+  float _bLibArg = uBeltTime * aBeltB.x + aBeltB.y;
+  float _bTheta = uJupAngle + aBeltA.x + aBeltA.y + sin(_bLibArg) * 0.085;
+  float _bRad = uJupR + aBeltA.z + cos(_bLibArg) * 1.4;
+  _beltPos = vec3(cos(_bTheta) * _bRad, uJupY + sin(_bTheta * 3.0 + aBeltB.y) * _bRad * aBeltA.w, -sin(_bTheta) * _bRad);
+  _beltRot = uBeltTime * 0.8 + aBeltB.w;
+#elif BELT_MODE == 2
+  float _bM = aBeltB.x + uBeltTime * aBeltB.y;
+  float _bR = aBeltA.x * (1.0 - aBeltA.y * cos(_bM));
+  float _bTheta = _bM + 2.0 * aBeltA.y * sin(_bM) + aBeltA.w;
+  _beltPos = vec3(cos(_bTheta) * _bR, sin(_bM + aBeltA.w) * _bR * aBeltA.z, -sin(_bTheta) * _bR);
+  _beltRot = uBeltTime * 0.5 + aBeltB.w;
+#else
+  float _bM = aBeltB.x + uBeltTime * aBeltB.y;
+  float _bE = _bM + aBeltA.y * sin(_bM) * (1.0 + aBeltA.y * cos(_bM));
+  float _bB = aBeltA.x * sqrt(max(0.0, 1.0 - aBeltA.y * aBeltA.y));
+  float _bXOrb = aBeltA.x * (cos(_bE) - aBeltA.y);
+  float _bZOrb = -_bB * sin(_bE);
+  float _bCosO = cos(aBeltA.w);
+  float _bSinO = sin(aBeltA.w);
+  float _bX1 = _bXOrb * _bCosO + _bZOrb * _bSinO;
+  float _bZ1 = -_bXOrb * _bSinO + _bZOrb * _bCosO;
+  _beltPos = vec3(_bX1, -_bZ1 * sin(aBeltA.z), _bZ1 * cos(aBeltA.z));
+  _beltRot = uSpinTime * 0.45 + aBeltB.w;
+#endif
+float _bMul = 1.0;
+if (uHasFocusExcl > 0.5) {
+  vec3 _fD = _beltPos - uFocusPos;
+  float _fD2 = dot(_fD, _fD);
+  if (_fD2 < uFocusExclRange.z) {
+    if (_fD2 <= uFocusExclRange.y) {
+      _bMul = 0.0;
+    } else {
+      float _fT = clamp((sqrt(_fD2) - uFocusExclRange.x) * uFocusExclRange.w, 0.0, 1.0);
+      _bMul = _fT * _fT * (3.0 - 2.0 * _fT);
+    }
+  }
+}
+if (_bMul > 0.0 && uHasCamExcl > 0.5) {
+  vec3 _cD = _beltPos - uCamLocalPos;
+  float _cD2 = dot(_cD, _cD);
+  if (_cD2 < uCamExclRange.z) {
+    if (_cD2 <= uCamExclRange.y) {
+      _bMul = 0.0;
+    } else {
+      float _cT = clamp((sqrt(_cD2) - uCamExclRange.x) * uCamExclRange.w, 0.0, 1.0);
+      _bMul = min(_bMul, _cT * _cT * (3.0 - 2.0 * _cT));
+    }
+  }
+}
+_beltScale *= _bMul;
+float _bCR = cos(_beltRot);
+float _bSR = sin(_beltRot);
+objectNormal = vec3(objectNormal.x * _bCR + objectNormal.z * _bSR, objectNormal.y, -objectNormal.x * _bSR + objectNormal.z * _bCR);`
+            )
+            .replace(
+              '#include <begin_vertex>',
+              `#include <begin_vertex>
+transformed = vec3(
+  (transformed.x * _bCR + transformed.z * _bSR) * _beltScale + _beltPos.x,
+  transformed.y * _beltScale + _beltPos.y,
+  (-transformed.x * _bSR + transformed.z * _bCR) * _beltScale + _beltPos.z
+);`
+            );
           shader.fragmentShader = shader.fragmentShader.replace(
             '#include <tonemapping_fragment>',
             'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(1.02));\n#include <tonemapping_fragment>'
@@ -11230,132 +11436,141 @@
         return mat;
       };
 
+      const createBeltPopulation = (count, roughness, metalness, beltMode, colors, fillInstance) => {
+        const geo = new THREE.BufferGeometry();
+        if (rockGeo.getIndex()) geo.setIndex(rockGeo.getIndex());
+        geo.setAttribute('position', rockGeo.getAttribute('position'));
+        geo.setAttribute('normal', rockGeo.getAttribute('normal'));
+        if (rockGeo.getAttribute('uv')) geo.setAttribute('uv', rockGeo.getAttribute('uv'));
+
+        const attrA = new Float32Array(count * 4);
+        const attrB = new Float32Array(count * 4);
+        const mesh = new THREE.InstancedMesh(geo, createSmallBodyMaterial(roughness, metalness, beltMode), count);
+        mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+        mesh.frustumCulled = false;
+
+        for (let i = 0; i < count; i++) {
+          fillInstance(i, attrA, attrB, i * 4);
+          mesh.setMatrixAt(i, _beltIdentityMat);
+          mesh.setColorAt(i, colors[i % colors.length]);
+        }
+        geo.setAttribute('aBeltA', new THREE.InstancedBufferAttribute(attrA, 4));
+        geo.setAttribute('aBeltB', new THREE.InstancedBufferAttribute(attrB, 4));
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        solarSystemGroup.add(mesh);
+        return mesh;
+      };
+
       // 1. SABUK ASTEROID UTAMA (3.200 objek)
-      mainBeltInstanced = new THREE.InstancedMesh(
-        rockGeo,
-        createSmallBodyMaterial(0.92, 0.08),
-        MAIN_BELT_COUNT
+      mainBeltInstanced = createBeltPopulation(
+        MAIN_BELT_COUNT,
+        0.92,
+        0.08,
+        0,
+        [
+          new THREE.Color(0x8c857b),
+          new THREE.Color(0xa89f91),
+          new THREE.Color(0x736d65),
+          new THREE.Color(0xb8afa2),
+        ],
+        (i, aArr, bArr, o) => {
+          const r = 63.0 + Math.random() * 19.5;
+          aArr[o] = r;
+          aArr[o + 1] = Math.random() * 0.14;
+          aArr[o + 2] = (Math.random() - 0.5) * 0.18;
+          aArr[o + 3] = Math.random() * Math.PI * 2;
+          bArr[o] = 0.098 * Math.pow(72.0 / r, 1.5);
+          bArr[o + 1] = 0;
+          bArr[o + 2] = 0.06 + Math.pow(Math.random(), 3.2) * 0.18;
+          bArr[o + 3] = i;
+        }
       );
-      mainBeltInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      mainBeltInstanced.frustumCulled = false;
-
-      const beltColors = [
-        new THREE.Color(0x8c857b),
-        new THREE.Color(0xa89f91),
-        new THREE.Color(0x736d65),
-        new THREE.Color(0xb8afa2),
-      ];
-
-      for (let i = 0; i < MAIN_BELT_COUNT; i++) {
-        const r = 63.0 + Math.random() * 19.5;
-        beltSemiMajor[i] = r;
-        beltEcc[i] = Math.random() * 0.14;
-        beltInc[i] = (Math.random() - 0.5) * 0.18;
-        beltPhase[i] = Math.random() * Math.PI * 2;
-        beltSpeed[i] = 0.098 * Math.pow(72.0 / r, 1.5);
-        beltScale[i] = 0.06 + Math.pow(Math.random(), 3.2) * 0.18;
-        mainBeltInstanced.setColorAt(i, beltColors[i % beltColors.length]);
-      }
-      if (mainBeltInstanced.instanceColor) mainBeltInstanced.instanceColor.needsUpdate = true;
-      solarSystemGroup.add(mainBeltInstanced);
 
       // 2. TROJAN JUPITER L4 & L5 (1.200 objek)
-      trojanInstanced = new THREE.InstancedMesh(
-        rockGeo,
-        createSmallBodyMaterial(0.9, 0.06),
-        TOTAL_TROJANS
+      trojanInstanced = createBeltPopulation(
+        TOTAL_TROJANS,
+        0.9,
+        0.06,
+        1,
+        [
+          new THREE.Color(0x9ca38f),
+          new THREE.Color(0x878e7b),
+          new THREE.Color(0xb0b59e),
+          new THREE.Color(0x787d6e),
+        ],
+        (i, aArr, bArr, o) => {
+          const campSign = i < TROJAN_PER_CAMP ? 1 : -1;
+          aArr[o] = campSign * (Math.PI / 3);
+          aArr[o + 1] = ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 0.62;
+          aArr[o + 2] = ((Math.random() + Math.random()) / 2 - 0.5) * 11.0;
+          aArr[o + 3] = (Math.random() - 0.5) * 0.24;
+          bArr[o] = 0.25 + Math.random() * 0.45;
+          bArr[o + 1] = Math.random() * Math.PI * 2;
+          bArr[o + 2] = 0.08 + Math.pow(Math.random(), 2.8) * 0.18;
+          bArr[o + 3] = i;
+        }
       );
-      trojanInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      trojanInstanced.frustumCulled = false;
-
-      const trojanColors = [
-        new THREE.Color(0x9ca38f),
-        new THREE.Color(0x878e7b),
-        new THREE.Color(0xb0b59e),
-        new THREE.Color(0x787d6e),
-      ];
-
-      for (let i = 0; i < TOTAL_TROJANS; i++) {
-        trojanCamp[i] = i < TROJAN_PER_CAMP ? 1 : -1;
-        trojanAngleSpread[i] = ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 0.62;
-        trojanRadialSpread[i] = ((Math.random() + Math.random()) / 2 - 0.5) * 11.0;
-        trojanIncSpread[i] = (Math.random() - 0.5) * 0.24;
-        trojanLibFreq[i] = 0.25 + Math.random() * 0.45;
-        trojanLibPhase[i] = Math.random() * Math.PI * 2;
-        trojanScale[i] = 0.08 + Math.pow(Math.random(), 2.8) * 0.18;
-        trojanInstanced.setColorAt(i, trojanColors[i % trojanColors.length]);
-      }
-      if (trojanInstanced.instanceColor) trojanInstanced.instanceColor.needsUpdate = true;
-      solarSystemGroup.add(trojanInstanced);
 
       // 3. SABUK KUIPER (KUIPER BELT, 30–50 AU -> 3.800 objek es/tholin)
-      kuiperBeltInstanced = new THREE.InstancedMesh(
-        rockGeo,
-        createSmallBodyMaterial(0.78, 0.05),
-        KUIPER_COUNT
+      kuiperBeltInstanced = createBeltPopulation(
+        KUIPER_COUNT,
+        0.78,
+        0.05,
+        2,
+        [
+          new THREE.Color(0xdbeafe), // Putih kebiruan es
+          new THREE.Color(0xcbd5e1), // Abu-abu es terang
+          new THREE.Color(0xd6c7c2), // Abu-abu kemerahan tholin ringan
+          new THREE.Color(0xbfdbfe), // Biru es pucat
+          new THREE.Color(0xe2d5d0), // Krem kemerahan pucat
+        ],
+        (i, aArr, bArr, o) => {
+          const r = 236.0 + Math.random() * 102.0;
+          const isHot = Math.random() < 0.45;
+          aArr[o] = r;
+          aArr[o + 1] = Math.random() * 0.14;
+          aArr[o + 2] = (Math.random() - 0.5) * (isHot ? 0.46 : 0.12);
+          aArr[o + 3] = Math.random() * Math.PI * 2;
+          bArr[o] = Math.random() * Math.PI * 2;
+          bArr[o + 1] = 0.0135 * Math.pow(275.0 / r, 1.5);
+          bArr[o + 2] = 0.11 + Math.pow(Math.random(), 2.8) * 0.27;
+          bArr[o + 3] = i;
+        }
       );
-      kuiperBeltInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      kuiperBeltInstanced.frustumCulled = false;
-
-      // Palet warna putih kebiruan pucat hingga abu-abu kemerahan (es + tholin)
-      const kuiperColors = [
-        new THREE.Color(0xdbeafe), // Putih kebiruan es
-        new THREE.Color(0xcbd5e1), // Abu-abu es terang
-        new THREE.Color(0xd6c7c2), // Abu-abu kemerahan tholin ringan
-        new THREE.Color(0xbfdbfe), // Biru es pucat
-        new THREE.Color(0xe2d5d0), // Krem kemerahan pucat
-      ];
-
-      for (let i = 0; i < KUIPER_COUNT; i++) {
-        // Konsentrasi tinggi di sabuk utama (242 - 336)
-        const r = 236.0 + Math.random() * 102.0;
-        kuiperSemiMajor[i] = r;
-        kuiperEcc[i] = Math.random() * 0.14;
-        // Sebaran inklinasi campuran: populasi "cold classical" datar + populasi "hot classical" miring
-        const isHot = Math.random() < 0.45;
-        kuiperInc[i] = (Math.random() - 0.5) * (isHot ? 0.46 : 0.12);
-        kuiperOmega[i] = Math.random() * Math.PI * 2;
-        kuiperPhase[i] = Math.random() * Math.PI * 2;
-        kuiperSpeed[i] = 0.0135 * Math.pow(275.0 / r, 1.5);
-        kuiperScale[i] = 0.11 + Math.pow(Math.random(), 2.8) * 0.27;
-        kuiperBeltInstanced.setColorAt(i, kuiperColors[i % kuiperColors.length]);
-      }
-      if (kuiperBeltInstanced.instanceColor) kuiperBeltInstanced.instanceColor.needsUpdate = true;
-      solarSystemGroup.add(kuiperBeltInstanced);
 
       // 4. PIRINGAN TERSEBAR (SCATTERED DISC, 35–110 AU -> 1.600 objek eksentrik inklinasi tinggi)
-      scatteredDiscInstanced = new THREE.InstancedMesh(
-        rockGeo,
-        createSmallBodyMaterial(0.72, 0.08),
-        SCATTERED_COUNT
+      scatteredDiscInstanced = createBeltPopulation(
+        SCATTERED_COUNT,
+        0.72,
+        0.08,
+        3,
+        [
+          new THREE.Color(0x67e8f9), // Sian es
+          new THREE.Color(0xa5f3fc), // Sian pucat
+          new THREE.Color(0x94a3b8), // Perak redup
+          new THREE.Color(0x7dd3fc), // Biru langit es
+        ],
+        (i, aArr, bArr, o) => {
+          const a = 315.0 + Math.random() * 175.0;
+          aArr[o] = a;
+          aArr[o + 1] = 0.18 + Math.random() * 0.34;
+          aArr[o + 2] = (Math.random() - 0.5) * 0.76;
+          aArr[o + 3] = Math.random() * Math.PI * 2;
+          bArr[o] = Math.random() * Math.PI * 2;
+          bArr[o + 1] = 0.0085 * Math.pow(390.0 / a, 1.5);
+          bArr[o + 2] = 0.12 + Math.pow(Math.random(), 2.6) * 0.30;
+          bArr[o + 3] = i;
+        }
       );
-      scatteredDiscInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      scatteredDiscInstanced.frustumCulled = false;
 
-      // Warna sian es / perak redup agar mudah dibedakan dari Sabuk Kuiper klasik
-      const scatteredColors = [
-        new THREE.Color(0x67e8f9), // Sian es
-        new THREE.Color(0xa5f3fc), // Sian pucat
-        new THREE.Color(0x94a3b8), // Perak redup
-        new THREE.Color(0x7dd3fc), // Biru langit es
-      ];
-
-      for (let i = 0; i < SCATTERED_COUNT; i++) {
-        // Orbit sangat eksentrik dengan perihelion di sekitar 250-320 dan aphelion hingga ~640
-        const a = 315.0 + Math.random() * 175.0;
-        const e = 0.18 + Math.random() * 0.34;
-        scatteredSemiMajor[i] = a;
-        scatteredEcc[i] = e;
-        // Inklinasi tinggi khas objek Piringan Tersebar (hingga ~44°)
-        scatteredInc[i] = (Math.random() - 0.5) * 0.76;
-        scatteredOmega[i] = Math.random() * Math.PI * 2;
-        scatteredPhase[i] = Math.random() * Math.PI * 2;
-        scatteredSpeed[i] = 0.0085 * Math.pow(390.0 / a, 1.5);
-        scatteredScale[i] = 0.12 + Math.pow(Math.random(), 2.6) * 0.30;
-        scatteredDiscInstanced.setColorAt(i, scatteredColors[i % scatteredColors.length]);
+      if (jupiterEntity) {
+        const jupPos = jupiterEntity.pivot.position;
+        beltShaderUniforms.uJupAngle.value = Math.atan2(-jupPos.z, jupPos.x);
+        beltShaderUniforms.uJupR.value = Math.hypot(jupPos.x, jupPos.z);
+        beltShaderUniforms.uJupY.value = jupPos.y;
       }
-      if (scatteredDiscInstanced.instanceColor) scatteredDiscInstanced.instanceColor.needsUpdate = true;
-      solarSystemGroup.add(scatteredDiscInstanced);
+      beltsInitialized = true;
     }
 
 
@@ -11831,7 +12046,7 @@
 
     function updateHelicalMotion(effectiveDt) {
       if (state.mode === 'galaxy') {
-        if (state.showHelicalTrails && effectiveDt !== 0) {
+        if (state.showHelicalTrails && (effectiveDt !== 0 || liveSyncTransition.active)) {
           computeAnalyticHelicalTrails();
         }
         return;
@@ -11868,7 +12083,7 @@
       }
 
       // 2. Perbarui Jejak Heliks 3D secara analitik (100% mulus di kecepatan waktu berapapun)
-      if (state.showHelicalTrails && effectiveDt !== 0) {
+      if (state.showHelicalTrails && (effectiveDt !== 0 || liveSyncTransition.active)) {
         computeAnalyticHelicalTrails();
       }
     }
@@ -14666,12 +14881,13 @@
         cameraTransition.duration = modeTransition.duration;
         cameraTransition.startCamPos.copy(camera.position);
         cameraTransition.startTarget.copy(controls.target);
-        cameraTransition.desiredOffset.set(0, 720, 1180);
+        cameraTransition.desiredOffset.set(-696, 720, -953);
 
         updateTelemetryDrawer(MILKY_WAY_TELEMETRY);
       }
+      if (typeof syncNasaTimeControlsUI === 'function') syncNasaTimeControlsUI();
       lastClockUiUpdate = 0;
-      if (!modeTransition.active) updateCosmicClockUI(performance.now());
+      if (typeof updateCosmicClockUI === 'function') updateCosmicClockUI(performance.now());
     }
 
     // =========================================================================
@@ -14871,7 +15087,7 @@
         cameraTransition.duration = 1.45;
         cameraTransition.startCamPos.copy(camera.position);
         cameraTransition.startTarget.copy(controls.target);
-        cameraTransition.desiredOffset.set(0, 720, 1180);
+        cameraTransition.desiredOffset.set(-696, 720, -953);
         updateTelemetryDrawer(MILKY_WAY_TELEMETRY);
         return;
       }
@@ -15785,6 +16001,9 @@
       state.helicalSpeedScale = parseFloat(e.target.value);
       helicalSpeedValue.textContent = `${state.helicalSpeedScale.toFixed(1)}x`;
       if (state.mode === 'helical' || state.mode === 'galaxy') preseedHelicalTrails();
+      if (typeof syncNasaTimeControlsUI === 'function') syncNasaTimeControlsUI();
+      lastClockUiUpdate = 0;
+      if (typeof updateCosmicClockUI === 'function') updateCosmicClockUI(performance.now());
     });
 
     const helicalWidthSlider = document.getElementById('helical-width-slider');
@@ -17697,8 +17916,8 @@
     }
 
     function formatSignedNum(val, digits = 1) {
-      const sign = val < -0.0001 ? '-' : '+';
       const raw = Math.abs(val).toFixed(digits);
+      const sign = (val < 0 && Number(raw) !== 0) ? '-' : '+';
       return `${sign}${isEn() ? raw : raw.replace('.', ',')}`;
     }
 
@@ -17709,6 +17928,10 @@
       const dir = eff < 0 ? '◀ ' : '';
       const absS = Math.abs(eff);
       const sep = isEn() ? '.' : ',';
+      if (state.mode === 'galaxy') {
+        const myrPerSec = ((GALAXY_ORBIT_BASE_SPEED * state.helicalSpeedScale * absS) / (Math.PI * 2)) * 230.0;
+        return `${dir}${myrPerSec.toFixed(1).replace('.', sep)} ${uiStr('rateMyr')}`;
+      }
       // 0.5x efektif (default 0.0x) ≈ 5,8 hari/dtk; 1.0x efektif (+0.5x) ≈ 11,6 hari/dtk
       const daysPerSec = absS * (365.25 / ((Math.PI * 2) / EARTH_ORBIT_SPEED));
       if (daysPerSec >= 300) {
@@ -17815,6 +18038,14 @@
       earthDeltaRotY: 0,
       earthCloudDelta: 0,
       moonItem: null,
+      galStartOrbitAngle: GALAXY_LIVE_ORBIT_ANGLE,
+      galDeltaOrbitAngle: 0,
+      galStartTime: 0,
+      galDeltaTime: 0,
+      galStartMyr: 0,
+      galDeltaMyr: 0,
+      galStartEarthYears: 0,
+      galDeltaEarthYears: 0,
     };
     const _liveEndEarthPos = new THREE.Vector3();
 
@@ -17846,6 +18077,15 @@
 
       liveSyncTransition.planetItems = planetItems;
       liveSyncTransition.moonItem = null;
+      // Selaraskan posisi Tata Surya di orbit galaksi Bima Sakti (Orion Spur) & waktu galaksi ke t = 0 sekarang
+      liveSyncTransition.galStartOrbitAngle = state.galacticOrbitAngle;
+      liveSyncTransition.galDeltaOrbitAngle = shortestAngleDelta(state.galacticOrbitAngle, GALAXY_LIVE_ORBIT_ANGLE);
+      liveSyncTransition.galStartTime = state.galaxyTime;
+      liveSyncTransition.galDeltaTime = -state.galaxyTime;
+      liveSyncTransition.galStartMyr = state.elapsedCosmicMyr;
+      liveSyncTransition.galDeltaMyr = -state.elapsedCosmicMyr;
+      liveSyncTransition.galStartEarthYears = state.elapsedEarthYears;
+      liveSyncTransition.galDeltaEarthYears = -state.elapsedEarthYears;
 
       // 2. Hitung sudut rotasi siang-malam Bumi (UTC nyata) pada posisi akhir orbit Bumi
       if (earthEntity) {
@@ -17904,8 +18144,7 @@
         if (speedValue) speedValue.textContent = `${clamped.toFixed(1)}x`;
       } else {
         BASE_EPOCH_MS = Date.now();
-        state.elapsedEarthYears = 0;
-        state.elapsedCosmicMyr = 0;
+        syncBaseEpochYearFracs(BASE_EPOCH_MS);
         state.timeScale = 0.0;
         if (speedSlider) {
           speedSlider.value = '0';
@@ -18035,6 +18274,39 @@
 
     const _clockSimDate = new Date();
     let _lastLiveClockSec = -1;
+    let EARTH_EPOCH_YEAR_FRAC0 = 0;
+    let EARTH_LOCAL_YEAR_FRAC0 = 0;
+    let EARTH_BASE_LOCAL_YEAR = new Date().getFullYear();
+    let EARTH_LOCAL_YEAR_START_MS = 0;
+
+    function syncBaseEpochYearFracs(baseMs = BASE_EPOCH_MS) {
+      const d0 = new Date(baseMs);
+      const j0Utc = Date.UTC(d0.getUTCFullYear(), 0, 1);
+      EARTH_EPOCH_YEAR_FRAC0 = (((baseMs - j0Utc) / (365.25 * 86400000)) % 1 + 1) % 1;
+      EARTH_BASE_LOCAL_YEAR = d0.getFullYear();
+      EARTH_LOCAL_YEAR_START_MS = new Date(EARTH_BASE_LOCAL_YEAR, 0, 1).getTime();
+      EARTH_LOCAL_YEAR_FRAC0 = (((baseMs - EARTH_LOCAL_YEAR_START_MS) / (365.25 * 86400000)) % 1 + 1) % 1;
+    }
+    syncBaseEpochYearFracs(BASE_EPOCH_MS);
+
+    function formatCompactYearNum(years) {
+      const absY = Math.abs(years);
+      if (absY >= 1e9) return `${formatSignedNum(years / 1e9, 2)}${uiStr('yrBillionShort')}`;
+      if (absY >= 1e6) return `${formatSignedNum(years / 1e6, 1)}${uiStr('yrMillionShort')}`;
+      return `${formatSignedNum(years / 1e3, 1)}${uiStr('yrThousandShort')}`;
+    }
+
+    function formatHelicalDistance(billionKm) {
+      const absB = Math.abs(billionKm);
+      if (absB < 1000) return `${formatSignedNum(billionKm)} ${uiStr('helicalClockUnit')}`;
+      if (absB < 9460.73) return `${formatSignedNum(billionKm / 1000, 2)} ${uiStr('helicalTrillionUnit')}`;
+      const ly = billionKm / 9460.73;
+      const absLy = Math.abs(ly);
+      if (absLy < 1000) return `${formatSignedNum(ly, 1)} ${uiStr('helicalLyUnit')}`;
+      if (absLy < 1e6) return `${formatSignedNum(ly / 1000, 1)} ${uiStr('helicalKlyUnit')}`;
+      return `${formatSignedNum(ly / 1e6, 2)} ${uiStr('helicalMlyUnit')}`;
+    }
+
     function updateCosmicClockUI(nowMs) {
       if (!cosmicClockText) return;
       const epochMs = BASE_EPOCH_MS + state.elapsedEarthYears * 365.25 * 86400000;
@@ -18044,35 +18316,65 @@
         _lastLiveClockSec = curSec;
         lastClockUiUpdate = nowMs;
       } else {
-        if (nowMs - lastClockUiUpdate < 100) return;
+        if (lastClockUiUpdate !== 0 && nowMs - lastClockUiUpdate < 100) return;
         lastClockUiUpdate = nowMs;
         _lastLiveClockSec = -1;
       }
 
-      _clockSimDate.setTime(epochMs);
-      const day = _clockSimDate.getDate();
-      const mon = uiStr('months')[_clockSimDate.getMonth()];
-      const yr = _clockSimDate.getFullYear();
+      if (state.mode === 'galaxy') {
+        const myr = state.elapsedCosmicMyr;
+        const rawPct = (((myr / 230.0) * 100) % 100 + 100) % 100;
+        const pct = rawPct >= 99.95 ? 0 : rawPct;
+        const pctStr = isEn() ? pct.toFixed(1) : pct.toFixed(1).replace('.', ',');
+        const cosmicYrs = myr / 230.0;
+        const cosmicYrsStr = Math.abs(cosmicYrs) < 0.005
+          ? (isEn() ? '0.00' : '0,00')
+          : formatSignedNum(cosmicYrs, 2);
+
+        if (nasaTimeDateEl) {
+          nasaTimeDateEl.textContent = (state.isLiveRate && !liveSyncTransition.active)
+            ? uiStr('cosmicEpochPresent')
+            : `${formatSignedNum(myr)} ${uiStr('cosmicMyrShort')}`;
+        }
+        if (nasaTimeClockEl) {
+          nasaTimeClockEl.textContent = `${cosmicYrsStr} ${uiStr('cosmicYrsUnit')}`;
+        }
+        cosmicClockText.textContent = uiStr('cosmicTimeFmt')(formatSignedNum(myr), pctStr);
+        return;
+      }
+
+      const yearsElapsed = state.elapsedEarthYears;
+      const useCompactEpoch = Math.abs(yearsElapsed) > 200000;
+      let dateBadgeStr = '';
+      if (!useCompactEpoch) {
+        _clockSimDate.setTime(epochMs);
+        dateBadgeStr = `${_clockSimDate.getDate()} ${uiStr('months')[_clockSimDate.getMonth()]} ${_clockSimDate.getFullYear()}`;
+      } else {
+        // Hindari batas rentang Date JS (±275.760 tahun): hitung hari/bulan/jam lokal dari pecahan tahun aman
+        const fracYr = (((EARTH_LOCAL_YEAR_FRAC0 + yearsElapsed) % 1) + 1) % 1;
+        _clockSimDate.setTime(EARTH_LOCAL_YEAR_START_MS + fracYr * 365.25 * 86400000);
+        dateBadgeStr = `${_clockSimDate.getDate()} ${uiStr('months')[_clockSimDate.getMonth()]} • ${formatCompactYearNum(yearsElapsed)}`;
+      }
       const hh = String(_clockSimDate.getHours()).padStart(2, '0');
       const mm = String(_clockSimDate.getMinutes()).padStart(2, '0');
       const ss = String(_clockSimDate.getSeconds()).padStart(2, '0');
 
-      if (nasaTimeDateEl) nasaTimeDateEl.textContent = `${day} ${mon} ${yr}`;
+      if (nasaTimeDateEl) nasaTimeDateEl.textContent = dateBadgeStr;
       if (nasaTimeClockEl) nasaTimeClockEl.textContent = `${hh}:${mm}:${ss}`;
 
-      if (state.mode === 'galaxy') {
-        const myr = state.elapsedCosmicMyr;
-        const pct = (((myr / 230.0) * 100) % 100 + 100) % 100;
-        const pctStr = isEn() ? pct.toFixed(1) : pct.toFixed(1).replace('.', ',');
-        cosmicClockText.textContent = uiStr('cosmicTimeFmt')(formatSignedNum(myr), pctStr);
-      } else if (state.isLiveRate) {
-        cosmicClockText.textContent = `LIVE • ${day} ${mon} ${yr} ${hh}:${mm}:${ss}`;
+      if (state.isLiveRate && !liveSyncTransition.active) {
+        cosmicClockText.textContent = `LIVE • ${dateBadgeStr} ${hh}:${mm}:${ss}`;
       } else if (state.mode === 'helical') {
         // 230 km/detik ≈ 7,258 miliar km per tahun Bumi
-        const billionKm = state.elapsedEarthYears * 7.258 * state.helicalSpeedScale;
-        cosmicClockText.textContent = `${day} ${mon} ${yr} • ${formatSignedNum(billionKm)} ${uiStr('helicalClockUnit')}`;
+        const billionKm = yearsElapsed * 7.258 * state.helicalSpeedScale;
+        const dm = `${_clockSimDate.getDate()} ${uiStr('months')[_clockSimDate.getMonth()]}`;
+        const dockPrefix = useCompactEpoch ? dm : dateBadgeStr;
+        cosmicClockText.textContent = `${dockPrefix} • ${formatHelicalDistance(billionKm)}`;
+      } else if (useCompactEpoch) {
+        const dm = `${_clockSimDate.getDate()} ${uiStr('months')[_clockSimDate.getMonth()]}`;
+        cosmicClockText.textContent = `${dm} • ${formatCompactYearNum(yearsElapsed)} ${uiStr('earthYearsUnit')}`;
       } else {
-        cosmicClockText.textContent = `${day} ${mon} ${yr} • ${formatSignedNum(state.elapsedEarthYears)} ${uiStr('earthYearsUnit')}`;
+        cosmicClockText.textContent = `${dateBadgeStr} • ${formatSignedNum(yearsElapsed)} ${uiStr('earthYearsUnit')}`;
       }
     }
 
@@ -18252,10 +18554,7 @@
     const tempVec = new THREE.Vector3();
     const projVec = new THREE.Vector3();
     const axisY = new THREE.Vector3(0, 1, 0);
-    const saturnQuat = new THREE.Quaternion();
     let smoothedDt = 1 / 60;
-    let frameCounter = 0;
-    let beltsInitialized = false;
 
     // Periode rotasi sideris nyata (jam, NASA JPL) — arah retrograde sudah ditangani oleh kemiringan sumbu (axialTilt > 90°)
     const REAL_ROTATION_HOURS = {
@@ -18311,7 +18610,11 @@
     let idleRenderFrames = 45;
     let idleGraceUntilMs = performance.now() + IDLE_GRACE_MS;
     let isGpuIdle = false;
-    let _lastLiveBeltUpdateMs = 0;
+    const _apsisLblCache = [
+      { op: '', z: -1, x: NaN, y: NaN },
+      { op: '', z: -1, x: NaN, y: NaN },
+    ];
+    const _baryLblCache = { op: '', z: -1, x: NaN, y: NaN };
     function requestIdleGrace(ms = IDLE_GRACE_MS) {
       const target = performance.now() + ms;
       if (target > idleGraceUntilMs) idleGraceUntilMs = target;
@@ -18349,6 +18652,121 @@
       return Math.max(25, Math.min(8975, rawZ));
     }
 
+    // Ray–Sphere Occlusion analitik zero-allocation agar label di belakang bola planet/Matahari/bulan otomatis tertutup
+    const _labelOccluders = [];
+    let _activeLabelOccluderCount = 0;
+    const _occTmpVec = new THREE.Vector3();
+    const _occCamFwd = new THREE.Vector3();
+
+    function tryPushLabelOccluder(id, obj3d, worldR) {
+      if (!obj3d || worldR <= 0) return;
+      _occTmpVec.setFromMatrixPosition(obj3d.matrixWorld);
+      const dx = _occTmpVec.x - camera.position.x;
+      const dy = _occTmpVec.y - camera.position.y;
+      const dz = _occTmpVec.z - camera.position.z;
+      if (dx * _occCamFwd.x + dy * _occCamFwd.y + dz * _occCamFwd.z <= -worldR) return;
+      const distSq = dx * dx + dy * dy + dz * dz;
+      const r2 = worldR * worldR;
+      // Lewati bola kecil jauh (< ~1% ukuran pandang layar) & kamera di dalam bola
+      if (distSq <= r2 || r2 <= distSq * 0.0001) return;
+      let slot = _labelOccluders[_activeLabelOccluderCount];
+      if (!slot) {
+        slot = { id: '', x: 0, y: 0, z: 0, r: 0, r2: 0 };
+        _labelOccluders.push(slot);
+      }
+      slot.id = id;
+      slot.x = _occTmpVec.x;
+      slot.y = _occTmpVec.y;
+      slot.z = _occTmpVec.z;
+      slot.r = worldR;
+      slot.r2 = r2;
+      _activeLabelOccluderCount++;
+    }
+
+    function collectLabelOccluders() {
+      _activeLabelOccluderCount = 0;
+      if (state.lineupMode || state.mode === 'galaxy') return;
+      solarSystemGroup.updateMatrixWorld();
+      camera.getWorldDirection(_occCamFwd);
+      const solarSc = solarSystemGroup.scale.x;
+
+      const sunReg = registry.get('sun');
+      if (sunReg && sunReg.data && sunMesh && sunMesh.visible) {
+        const sunSc = sunTiltGroup ? sunTiltGroup.scale.x : 1.0;
+        tryPushLabelOccluder('sun', sunMesh, (sunReg.data.radius || 0) * sunSc * solarSc);
+      }
+
+      for (let i = 0; i < planetEntities.length; i++) {
+        const p = planetEntities[i];
+        const d = p.data;
+        if (!d || !(d.radius > 0)) continue;
+        const isMajor = !d.isSun && !d.isDwarf && !d.isComet && !d.isAsteroid && !d.isVirtualMarker;
+        if (isMajor && !state.layers.planets) continue;
+        if (d.isDwarf && !state.layers.dwarfPlanets) continue;
+        if ((d.isAsteroid || d.isKuiperObj) && !state.layers.asteroids) continue;
+        if (d.isComet && !state.layers.comets) continue;
+
+        const shapeFactor = Array.isArray(d.triaxialScale)
+          ? Math.min(...d.triaxialScale)
+          : ((d.isAsteroid || d.isKuiperObj || d.isComet) ? 0.85 : 1.0);
+        const bodySc = (lineupExit.active && p.visualScaleGroup) ? p.visualScaleGroup.scale.x : state.bodyScale;
+        tryPushLabelOccluder(d.id, p.binaryOffsetGroup || p.pivot, d.radius * shapeFactor * bodySc * solarSc);
+      }
+
+      if (state.layers.moons) {
+        for (let i = 0; i < moonEntities.length; i++) {
+          const m = moonEntities[i];
+          const md = m.data;
+          if (!md || !(md.radius > 0)) continue;
+          const pReg = registry.get(m.parentId);
+          const parentIsDwarf = !!(pReg && pReg.data && pReg.data.isDwarf);
+          if (parentIsDwarf ? !state.layers.dwarfPlanets : !state.layers.planets) continue;
+
+          const mShape = Array.isArray(md.triaxialScale) ? Math.min(...md.triaxialScale) : 1.0;
+          tryPushLabelOccluder(md.id, m.pivot, md.radius * mShape * state.bodyScale * solarSc);
+        }
+      }
+    }
+
+    function calcLabelOcclusionFactor(worldPos, skipId) {
+      if (_activeLabelOccluderCount <= 0) return 1.0;
+      const cx = camera.position.x;
+      const cy = camera.position.y;
+      const cz = camera.position.z;
+      const vx = worldPos.x - cx;
+      const vy = worldPos.y - cy;
+      const vz = worldPos.z - cz;
+      const d2 = vx * vx + vy * vy + vz * vz;
+      if (d2 < 1e-6) return 1.0;
+      const d = Math.sqrt(d2);
+      const invD = 1.0 / d;
+      const ux = vx * invD;
+      const uy = vy * invD;
+      const uz = vz * invD;
+      let minVis = 1.0;
+
+      for (let i = 0; i < _activeLabelOccluderCount; i++) {
+        const o = _labelOccluders[i];
+        if (skipId && o.id === skipId) continue;
+        const lx = o.x - cx;
+        const ly = o.y - cy;
+        const lz = o.z - cz;
+        const tCa = lx * ux + ly * uy + lz * uz;
+        if (tCa <= 0) continue;
+        const l2 = lx * lx + ly * ly + lz * lz;
+        const h2 = l2 - tCa * tCa;
+        if (h2 >= o.r2) continue;
+        const tEnter = tCa - Math.sqrt(Math.max(0, o.r2 - h2));
+        if (d <= tEnter + o.r * 0.02) continue;
+        const hNorm = Math.sqrt(Math.max(0, h2)) / o.r;
+        if (hNorm <= 0.955) return 0.0;
+        const edgeT = (hNorm - 0.955) / 0.045;
+        const edgeVis = edgeT * edgeT * (3.0 - 2.0 * edgeT);
+        if (edgeVis < minVis) minVis = edgeVis;
+      }
+      return minVis;
+    }
+
     const _sunCoronaCamLocal = new THREE.Vector3();
     const _sunCoronaAxisZ = new THREE.Vector3(0, 0, 1);
     // 4 Cekungan Samudra Tropis Nyata (statis zero-allocation agar tidak pernah memicu GC stutter di animate())
@@ -18358,11 +18776,6 @@
       [ 97.5,-11.5,  72.0,-21.5, -1.0, 0.14, 22.5, 0.28, 3.7],  // Hindia Selatan (Siklon, puncak Des-Mar)
       [178.0,-12.5, 165.0,-22.5, -1.0, 0.16, 25.5, 0.74, 5.2],  // Pasifik Selatan (Siklon, puncak Jan-Mar)
     ];
-    const EARTH_EPOCH_YEAR_FRAC0 = (() => {
-      const d0 = new Date(BASE_EPOCH_MS);
-      const j0 = Date.UTC(d0.getUTCFullYear(), 0, 1);
-      return ((BASE_EPOCH_MS - j0) / (365.25 * 86400000)) % 1;
-    })();
     const _labelParentPosCache = new Map();
     const _labelParentVecPool = [];
     let _labelsHiddenForTransition = false;
@@ -18423,10 +18836,9 @@
         fpsLastSample = nowFpsMs;
       }
 
-      frameCounter++;
       fpsFrames++;
       const fpsElapsed = nowFpsMs - fpsLastSample;
-      if (fpsElapsed >= 300) {
+      if (fpsElapsed >= 500) {
         const fps = Math.round((fpsFrames * 1000) / fpsElapsed);
         const frameMs = (fpsElapsed / Math.max(1, fpsFrames)).toFixed(1);
         if (fpsValueEl) fpsValueEl.textContent = String(fps);
@@ -18464,26 +18876,61 @@
       globalWindTimeUniform.value += effectiveDt;
       const galOrbitMult = THREE.MathUtils.lerp(1.0, getGalaxyPlanetOrbitMult(), currentGalAlpha);
       state.planetSimTime += effectiveDt * galOrbitMult;
-      if (effectiveDt !== 0) {
-        if (state.mode === 'galaxy') {
-          state.elapsedCosmicMyr += (GALAXY_ORBIT_BASE_SPEED * state.helicalSpeedScale * effectiveDt / (Math.PI * 2)) * 230.0;
+      if (effectiveDt !== 0 && !liveSyncTransition.active) {
+        if (state.mode === 'galaxy' && !state.isLiveRate) {
+          const dMyr = (GALAXY_ORBIT_BASE_SPEED * state.helicalSpeedScale * effectiveDt / (Math.PI * 2)) * 230.0;
+          state.elapsedCosmicMyr += dMyr;
+          state.elapsedEarthYears = state.elapsedCosmicMyr * 1e6;
         } else {
-          state.elapsedEarthYears += (effectiveDt * EARTH_ORBIT_SPEED) / (Math.PI * 2);
+          const dYrs = (effectiveDt * EARTH_ORBIT_SPEED) / (Math.PI * 2);
+          state.elapsedEarthYears += dYrs;
+          state.elapsedCosmicMyr = state.elapsedEarthYears / 1e6;
         }
       }
-      if (!modeTransition.active) updateCosmicClockUI(performance.now());
+
+      // 0B. Transisi mulus (quintic smootherstep) ke Mode LIVE: sinkronkan 28 objek Tata Surya, rotasi UTC Bumi, Bulan & posisi Galaksi (Orion Spur, t = 0)
+      let liveEarthSyncedThisFrame = false;
+      if (liveSyncTransition.active) {
+        liveSyncTransition.progress = Math.min(1, liveSyncTransition.progress + dt / liveSyncTransition.duration);
+        const lt = liveSyncTransition.progress;
+        const lEase = lt * lt * lt * (lt * (lt * 6 - 15) + 10);
+        for (let i = 0; i < liveSyncTransition.planetItems.length; i++) {
+          const item = liveSyncTransition.planetItems[i];
+          item.entity.phase = item.startPhase + item.deltaPhase * lEase;
+        }
+        if (liveSyncTransition.moonItem) {
+          const mi = liveSyncTransition.moonItem;
+          mi.entity.phase = mi.startPhase + mi.deltaPhase * lEase;
+        }
+        if (earthEntity && !state.lineupMode) {
+          const rotY = liveSyncTransition.earthStartRotY + liveSyncTransition.earthDeltaRotY * lEase;
+          earthEntity.mesh.rotation.y = rotY;
+          if (earthEntity.cloudMesh) {
+            earthEntity.cloudMesh.rotation.y = rotY + liveSyncTransition.earthCloudDelta;
+            globalEarthCloudDeltaUniform.value = liveSyncTransition.earthCloudDelta;
+          }
+          liveEarthSyncedThisFrame = true;
+        }
+        state.galacticOrbitAngle = liveSyncTransition.galStartOrbitAngle + liveSyncTransition.galDeltaOrbitAngle * lEase;
+        state.galaxyTime = liveSyncTransition.galStartTime + liveSyncTransition.galDeltaTime * lEase;
+        state.elapsedCosmicMyr = liveSyncTransition.galStartMyr + liveSyncTransition.galDeltaMyr * lEase;
+        state.elapsedEarthYears = liveSyncTransition.galStartEarthYears + liveSyncTransition.galDeltaEarthYears * lEase;
+      }
+      if (!modeTransition.active) updateCosmicClockUI(nowFpsMs);
 
       // Transisi mulus & posisi/orientasi Tata Surya sesuai mode aktif
       let deltaGalAng = 0;
       const galaxyVisibleNow = state.mode === 'galaxy' || (modeTransition.active && modeTransition.fromMode === 'galaxy');
 
       if (galaxyVisibleNow) {
-        state.galaxyTime += effectiveDt * state.helicalSpeedScale;
+        if (!liveSyncTransition.active) {
+          state.galaxyTime += effectiveDt * state.helicalSpeedScale;
+          deltaGalAng = GALAXY_ORBIT_BASE_SPEED * state.helicalSpeedScale * effectiveDt;
+          state.galacticOrbitAngle -= deltaGalAng;
+        }
         if (galaxyUniforms) galaxyUniforms.uTime.value = state.galaxyTime;
         if (galaxyDiskGlowUniforms) galaxyDiskGlowUniforms.uTime.value = state.galaxyTime;
         milkyWayDisk.rotation.y = GALAXY_PATTERN_SPEED * state.galaxyTime;
-        deltaGalAng = GALAXY_ORBIT_BASE_SPEED * state.helicalSpeedScale * effectiveDt;
-        state.galacticOrbitAngle -= deltaGalAng;
 
         // Animasi Orbit 3D 42 Gugus Bola di Halo Bima Sakti (termasuk Omega Centauri retrograde)
         for (let i = 0; i < globularEntities.length; i++) {
@@ -18531,7 +18978,10 @@
         const ease = evalModeEase(t);
 
         const targetScale = getModeTargetSolarTransform(modeTransition.toMode, _targetSolarPos, _targetSolarQuat);
-        solarSystemGroup.position.lerpVectors(modeTransition.startPos, _targetSolarPos, ease);
+        const solarPosEase = modeTransition.toMode === 'galaxy'
+          ? Math.pow(ease, 1.35)
+          : (modeTransition.fromMode === 'galaxy' ? 1 - Math.pow(1 - ease, 1.35) : ease);
+        solarSystemGroup.position.lerpVectors(modeTransition.startPos, _targetSolarPos, solarPosEase);
         solarSystemGroup.quaternion.slerpQuaternions(modeTransition.startQuat, _targetSolarQuat, ease);
         // Interpolasi skala eksponensial/logaritmik ("Powers of Ten") agar zoom Tata Surya <-> Galaksi terasa konstan
         const safeStartScale = Math.max(modeTransition.startScale, 0.001);
@@ -18662,7 +19112,8 @@
         if (lineupExit.restoreSolar) {
           const targetMode = lineupExit.targetMode;
           const targetScale = getModeTargetSolarTransform(targetMode, _targetSolarPos, _targetSolarQuat);
-          solarSystemGroup.position.lerpVectors(lineupExit.startSolarPos, _targetSolarPos, xEase);
+          const exitPosEase = targetMode === 'galaxy' ? Math.pow(xEase, 1.35) : xEase;
+          solarSystemGroup.position.lerpVectors(lineupExit.startSolarPos, _targetSolarPos, exitPosEase);
           solarSystemGroup.quaternion.slerpQuaternions(lineupExit.startSolarQuat, _targetSolarQuat, xEase);
           const safeStartS = Math.max(0.001, lineupExit.startSolarScale);
           const safeTargetS = Math.max(0.001, targetScale);
@@ -18815,32 +19266,17 @@
         sunCoronaSprite.material.uniforms.uTime.value += dt;
       }
 
-      // 1B. Transisi mulus (quintic smootherstep) saat menyelaraskan posisi planet, rotasi Bumi & fase Bulan ke mode LIVE
-      if (liveSyncTransition.active) {
-        liveSyncTransition.progress = Math.min(1, liveSyncTransition.progress + dt / liveSyncTransition.duration);
-        const lt = liveSyncTransition.progress;
-        const lEase = lt * lt * lt * (lt * (lt * 6 - 15) + 10);
-        for (let i = 0; i < liveSyncTransition.planetItems.length; i++) {
-          const item = liveSyncTransition.planetItems[i];
-          item.entity.phase = item.startPhase + item.deltaPhase * lEase;
-        }
-        if (liveSyncTransition.moonItem) {
-          const mi = liveSyncTransition.moonItem;
-          mi.entity.phase = mi.startPhase + mi.deltaPhase * lEase;
-        }
-        if (earthEntity && !state.lineupMode) {
-          const rotY = liveSyncTransition.earthStartRotY + liveSyncTransition.earthDeltaRotY * lEase;
-          earthEntity.mesh.rotation.y = rotY;
-          if (earthEntity.cloudMesh) {
-            earthEntity.cloudMesh.rotation.y = rotY + liveSyncTransition.earthCloudDelta;
-            globalEarthCloudDeltaUniform.value = liveSyncTransition.earthCloudDelta;
-          }
-        }
-        if (liveSyncTransition.progress >= 1) {
-          liveSyncTransition.active = false;
-          if ((state.mode === 'helical' || state.mode === 'galaxy') && typeof preseedHelicalTrails === 'function') {
-            preseedHelicalTrails();
-          }
+      // Finalisasi transisi Mode LIVE saat progress mencapai 100%
+      if (liveSyncTransition.active && liveSyncTransition.progress >= 1) {
+        liveSyncTransition.active = false;
+        state.galacticOrbitAngle = GALAXY_LIVE_ORBIT_ANGLE;
+        state.galaxyTime = 0;
+        state.elapsedCosmicMyr = 0;
+        state.elapsedEarthYears = 0;
+        lastClockUiUpdate = 0;
+        updateCosmicClockUI(nowFpsMs);
+        if ((state.mode === 'helical' || state.mode === 'galaxy') && typeof preseedHelicalTrails === 'function') {
+          preseedHelicalTrails();
         }
       }
 
@@ -18880,7 +19316,7 @@
           computeOrbitalPosition(d.orbitRadius, d.eccentricity, d.inclination, d.omega, M, p.pivot.position, d.ascNode || 0);
         }
 
-        if (liveSyncTransition.active && d.id === 'earth') continue;
+        if (liveEarthSyncedThisFrame && d.id === 'earth') continue;
 
         let rotDelta = (d.rotationSpeed || 0.2) * effectiveDt;
         if (state.lineupMode && state.isPlaying && effectiveDt === 0) {
@@ -19103,15 +19539,11 @@
         if (resettingInspectGroups.size > 0) requestRenderFrames(4);
       }
 
-      // Perbarui Uniform Bayangan Cincin Analitik Saturnus
+      // Perbarui Uniform Bayangan Bola Saturnus ke Cincinnya
       if (saturnEntity && saturnShadowUniforms) {
         saturnEntity.pivot.getWorldPosition(saturnShadowUniforms.uPlanetPos.value);
         const totalSatScale = saturnEntity.visualScaleGroup.scale.x * solarSystemGroup.scale.x;
         saturnShadowUniforms.uPlanetRadius.value = saturnEntity.data.radius * totalSatScale;
-        saturnShadowUniforms.uRingInner.value = saturnEntity.data.ring.inner * totalSatScale;
-        saturnShadowUniforms.uRingOuter.value = saturnEntity.data.ring.outer * totalSatScale;
-        (saturnEntity.inspectGroup || saturnEntity.tiltGroup).getWorldQuaternion(saturnQuat);
-        saturnShadowUniforms.uRingNormal.value.set(0, 1, 0).applyQuaternion(saturnQuat).normalize();
       }
 
       // 3. Perbarui Posisi & Rotasi Semua 34 Satelit Alami (skip saat Size Lineup karena seluruh satelit disembunyikan)
@@ -19149,23 +19581,45 @@
         }
       }
 
-      // 3B. Sinkronkan Posisi Dunia & Radius Efektif untuk Bayangan Gerhana Analitik (Satelit <-> Planet Induk)
+      // 3B. Sinkronkan Posisi Dunia, Skala Triaxial & Orientasi Spin untuk Bayangan Gerhana Analitik (Satelit <-> Planet Induk)
+      // Update matriks dunia solarSystemGroup 1x terpusat agar ~70 pembacaan matriks dunia tidak mengulang ancestor walk tiap panggilan
       const totalBodyWorldScale = state.bodyScale * solarSystemGroup.scale.x;
       if (!state.lineupMode && state.layers.moons) {
+        solarSystemGroup.updateMatrixWorld();
         for (let i = 0; i < hostEclipseTrackers.length; i++) {
           const tr = hostEclipseTrackers[i];
           const posArr = tr.uniforms.uMoonPos.value;
-          const radArr = tr.uniforms.uMoonRad.value;
+          const shapeArr = tr.uniforms.uMoonShape.value;
+          const quatArr = tr.uniforms.uMoonQuat.value;
           tr.uniforms.uMoonCount.value = tr.moons.length;
           for (let j = 0; j < tr.moons.length; j++) {
-            tr.moons[j].pivot.getWorldPosition(posArr[j]);
-            radArr[j] = tr.moons[j].baseRadius * totalBodyWorldScale;
+            const mRef = tr.moons[j];
+            posArr[j].setFromMatrixPosition(mRef.pivot.matrixWorld);
+            const rScaled = mRef.baseRadius * totalBodyWorldScale;
+            const ax = mRef.triaxialScale;
+            if (ax) {
+              shapeArr[j].set(rScaled * ax[0], rScaled * ax[1], rScaled * ax[2], mRef.rockSlot);
+              _eclipseRotMat.extractRotation(mRef.mesh.matrixWorld);
+              _eclipseTmpQuat.setFromRotationMatrix(_eclipseRotMat);
+              quatArr[j].set(_eclipseTmpQuat.x, _eclipseTmpQuat.y, _eclipseTmpQuat.z, _eclipseTmpQuat.w);
+            } else {
+              shapeArr[j].set(rScaled, rScaled, rScaled, -1);
+            }
           }
         }
         for (let i = 0; i < moonEclipseTrackers.length; i++) {
           const mt = moonEclipseTrackers[i];
-          mt.hostPivot.getWorldPosition(mt.uniforms.uHostPos.value);
-          mt.uniforms.uHostRad.value = mt.hostBaseRadius * totalBodyWorldScale;
+          mt.uniforms.uHostPos.value.setFromMatrixPosition(mt.hostPivot.matrixWorld);
+          const hScaled = mt.hostBaseRadius * totalBodyWorldScale;
+          const hAx = mt.hostTriaxialScale;
+          if (hAx) {
+            mt.uniforms.uHostShape.value.set(hScaled * hAx[0], hScaled * hAx[1], hScaled * hAx[2]);
+            _eclipseRotMat.extractRotation(mt.hostMesh.matrixWorld);
+            _eclipseTmpQuat.setFromRotationMatrix(_eclipseRotMat);
+            mt.uniforms.uHostQuat.value.set(_eclipseTmpQuat.x, _eclipseTmpQuat.y, _eclipseTmpQuat.z, _eclipseTmpQuat.w);
+          } else {
+            mt.uniforms.uHostShape.value.set(hScaled, hScaled, hScaled);
+          }
         }
       } else {
         for (let i = 0; i < hostEclipseTrackers.length; i++) {
@@ -19173,52 +19627,43 @@
         }
       }
 
-      // 4–6. Perbarui Populasi Sabuk & Asteroid (aktif di semua mode termasuk Mode Bima Sakti, sinkron dengan state.planetSimTime)
-      // Zona bebas tabrakan ringan di sekitar objek fokus (+ cincin/satelitnya) & lensa kamera agar batu acak tidak pernah menembus objek
-      const beltExclKey = `${state.mode}|${state.isOverview ? 'ov' : (state.selectedId || '')}|${state.bodyScale.toFixed(2)}`;
-      const beltExclChanged = beltExclKey !== _lastBeltExclKey;
-      const pauseBeltsDuringTransition = isFirefox && modeTransition.active;
-      if (beltExclChanged && !pauseBeltsDuringTransition) {
-        _lastBeltExclKey = beltExclKey;
-        // Sebar pembaruan zona eksklusi ke 2 frame bergantian (ganjil/genap) agar klik pindah planet 0% lonjakan 9.800 objek sekaligus
-        _beltExclFlushFrames = 2;
+      // 4–6. Sinkronkan Uniform Sabuk Asteroid, Trojan, Sabuk Kuiper & Piringan Tersebar ke GPU (0 loop CPU & 0 upload buffer/frame)
+      beltShaderUniforms.uBeltTime.value = state.planetSimTime;
+      beltShaderUniforms.uSpinTime.value = state.simTime;
+
+      const inPureGalaxyMode = state.mode === 'galaxy' && !modeTransition.active && !lineupExit.active;
+      if (jupiterEntity && !inPureGalaxyMode) {
+        const jupPos = jupiterEntity.pivot.position;
+        const jupAngle = Math.atan2(-jupPos.z, jupPos.x);
+        const jupR = Math.hypot(jupPos.x, jupPos.z);
+        beltShaderUniforms.uJupAngle.value = jupAngle;
+        beltShaderUniforms.uJupR.value = jupR;
+        beltShaderUniforms.uJupY.value = jupPos.y;
+
+        const l4Reg = registry.get('trojan_l4');
+        const l5Reg = registry.get('trojan_l5');
+        const l4Angle = jupAngle + Math.PI / 3;
+        const l5Angle = jupAngle - Math.PI / 3;
+        if (l4Reg) l4Reg.mesh.position.set(Math.cos(l4Angle) * jupR, jupPos.y, -Math.sin(l4Angle) * jupR);
+        if (l5Reg) l5Reg.mesh.position.set(Math.cos(l5Angle) * jupR, jupPos.y, -Math.sin(l5Angle) * jupR);
       }
-      const beltExclPending = _beltExclFlushFrames > 0;
-      if (beltExclPending && !state.lineupMode && !pauseBeltsDuringTransition) _beltExclFlushFrames--;
-      // Di Chromium tetap perbarui sabuk real-time saat transisi; di mode LIVE (1 dtk = 1 dtk nyata) cukup 1x/dtk agar bebas upload 9.800 matriks 180x/dtk
-      const liveBeltDue = !state.isLiveRate || liveSyncTransition.active || (nowFpsMs - _lastLiveBeltUpdateMs >= 1000);
-      const shouldUpdateBelts = !state.lineupMode && (!beltsInitialized || (!pauseBeltsDuringTransition && ((effectiveDt !== 0 && liveBeltDue) || beltExclPending)));
-      if (shouldUpdateBelts && state.isLiveRate && liveBeltDue) _lastLiveBeltUpdateMs = nowFpsMs;
-      const beltT = state.planetSimTime;
-      const forceAllBelts = !beltsInitialized;
-      const mobileEvenFrame = !isMobileDevice || forceAllBelts || (frameCounter & 1) === 0;
-      const mobileOddFrame = !isMobileDevice || forceAllBelts || (frameCounter & 1) === 1;
-      const desktopEvenFrame = forceAllBelts || !beltExclPending || (frameCounter & 1) === 0;
-      const desktopOddFrame = forceAllBelts || !beltExclPending || (frameCounter & 1) === 1;
 
-      let hasFocusExcl = false;
-      let fx = 0, fy = 0, fz = 0, fIn = 0, fIn2 = 0, fOut2 = 0, fInvSpan = 1;
-      let hasCamExcl = false;
-      let cx = 0, cy = 0, cz = 0, cIn = 0, cIn2 = 0, cOut2 = 0, cInvSpan = 1;
-
-      if (shouldUpdateBelts && state.mode !== 'galaxy') {
+      if (!state.lineupMode && state.mode !== 'galaxy') {
         const invSolSc = 1 / Math.max(0.05, solarSystemGroup.scale.x);
         _beltCamLocal.copy(camera.position);
         solarSystemGroup.worldToLocal(_beltCamLocal);
-        cx = _beltCamLocal.x; cy = _beltCamLocal.y; cz = _beltCamLocal.z;
-        cIn = 1.45 * invSolSc;
+        const cIn = 1.45 * invSolSc;
         const cOut = 2.85 * invSolSc;
-        cIn2 = cIn * cIn;
-        cOut2 = cOut * cOut;
-        cInvSpan = 1 / Math.max(1e-4, cOut - cIn);
-        hasCamExcl = true;
+        beltShaderUniforms.uCamLocalPos.value.copy(_beltCamLocal);
+        beltShaderUniforms.uCamExclRange.value.set(cIn, cIn * cIn, cOut * cOut, 1 / Math.max(1e-4, cOut - cIn));
+        beltShaderUniforms.uHasCamExcl.value = 1;
 
+        let hasFocusExcl = 0;
         if (!state.isOverview && state.selectedId) {
           const fReg = registry.get(state.selectedId);
           if (fReg && fReg.data && !fReg.data.isSun && !fReg.data.isVirtualMarker) {
             fReg.getWorldPos(_beltFocusLocal);
             solarSystemGroup.worldToLocal(_beltFocusLocal);
-            fx = _beltFocusLocal.x; fy = _beltFocusLocal.y; fz = _beltFocusLocal.z;
             const fSphereR = getBodyVisualSphereRadius(fReg);
             const fRingR = fReg.data.ring ? fReg.data.ring.outer * state.bodyScale : 0;
             let maxMoonR = 0;
@@ -19229,131 +19674,18 @@
               }
             }
             const safeMoonR = maxMoonR > 0 ? Math.min(maxMoonR + 1.15, 8.5 * state.bodyScale) : 0;
-            fIn = Math.max(fSphereR * 2.15, fRingR + 1.15, safeMoonR, 2.35 * state.bodyScale);
+            const fIn = Math.max(fSphereR * 2.15, fRingR + 1.15, safeMoonR, 2.35 * state.bodyScale);
             const fOut = fIn * 1.55;
-            fIn2 = fIn * fIn;
-            fOut2 = fOut * fOut;
-            fInvSpan = 1 / Math.max(1e-4, fOut - fIn);
-            hasFocusExcl = true;
+            beltShaderUniforms.uFocusPos.value.copy(_beltFocusLocal);
+            beltShaderUniforms.uFocusExclRange.value.set(fIn, fIn * fIn, fOut * fOut, 1 / Math.max(1e-4, fOut - fIn));
+            hasFocusExcl = 1;
           }
         }
+        beltShaderUniforms.uHasFocusExcl.value = hasFocusExcl;
+      } else {
+        beltShaderUniforms.uHasCamExcl.value = 0;
+        beltShaderUniforms.uHasFocusExcl.value = 0;
       }
-
-      const calcBeltSafeScale = (baseScale, x, y, z) => {
-        let mul = 1.0;
-        if (hasFocusExcl) {
-          const dx = x - fx, dy = y - fy, dz = z - fz;
-          const d2 = dx * dx + dy * dy + dz * dz;
-          if (d2 < fOut2) {
-            if (d2 <= fIn2) return 0;
-            const t = (Math.sqrt(d2) - fIn) * fInvSpan;
-            mul = t * t * (3 - 2 * t);
-          }
-        }
-        if (hasCamExcl) {
-          const cdx = x - cx, cdy = y - cy, cdz = z - cz;
-          const cd2 = cdx * cdx + cdy * cdy + cdz * cdz;
-          if (cd2 < cOut2) {
-            if (cd2 <= cIn2) return 0;
-            const ct = (Math.sqrt(cd2) - cIn) * cInvSpan;
-            const cm = ct * ct * (3 - 2 * ct);
-            if (cm < mul) mul = cm;
-          }
-        }
-        return baseScale * mul;
-      };
-
-      if (shouldUpdateBelts && mobileEvenFrame && desktopEvenFrame && mainBeltInstanced && mainBeltInstanced.visible) {
-        const arr = mainBeltInstanced.instanceMatrix.array;
-        for (let i = 0; i < MAIN_BELT_COUNT; i++) {
-          const angle = beltPhase[i] + beltT * beltSpeed[i];
-          const r = beltSemiMajor[i] * (1 - beltEcc[i] * Math.cos(angle));
-          const x = Math.cos(angle) * r;
-          const z = -Math.sin(angle) * r;
-          const y = Math.sin(angle * 2 + beltPhase[i]) * r * beltInc[i];
-          const rot = beltT * 1.1 + i;
-          setInstanceTransformFast(arr, i, x, y, z, calcBeltSafeScale(beltScale[i], x, y, z), Math.cos(rot), Math.sin(rot));
-        }
-        mainBeltInstanced.instanceMatrix.needsUpdate = true;
-      }
-
-      // 5. Perbarui Trojan Jupiter (L4 +60° di depan & L5 -60° di belakang orbit CCW Jupiter)
-      if (jupiterEntity && shouldUpdateBelts) {
-        const jupPos = jupiterEntity.pivot.position;
-        const jupAngle = Math.atan2(-jupPos.z, jupPos.x);
-        const jupR = Math.hypot(jupPos.x, jupPos.z);
-
-        const l4Reg = registry.get('trojan_l4');
-        const l5Reg = registry.get('trojan_l5');
-        const l4Angle = jupAngle + Math.PI / 3;
-        const l5Angle = jupAngle - Math.PI / 3;
-
-        if (l4Reg) l4Reg.mesh.position.set(Math.cos(l4Angle) * jupR, jupPos.y, -Math.sin(l4Angle) * jupR);
-        if (l5Reg) l5Reg.mesh.position.set(Math.cos(l5Angle) * jupR, jupPos.y, -Math.sin(l5Angle) * jupR);
-
-        if (mobileOddFrame && desktopOddFrame && trojanInstanced && trojanInstanced.visible) {
-          const arr = trojanInstanced.instanceMatrix.array;
-          for (let i = 0; i < TOTAL_TROJANS; i++) {
-            const campSign = trojanCamp[i];
-            const baseL = jupAngle + campSign * (Math.PI / 3);
-            const libration = Math.sin(beltT * trojanLibFreq[i] + trojanLibPhase[i]) * 0.085;
-            const theta = baseL + trojanAngleSpread[i] + libration;
-            const rad = jupR + trojanRadialSpread[i] + Math.cos(beltT * trojanLibFreq[i] + trojanLibPhase[i]) * 1.4;
-            const tx = Math.cos(theta) * rad;
-            const ty = jupPos.y + Math.sin(theta * 3 + trojanLibPhase[i]) * rad * trojanIncSpread[i];
-            const tz = -Math.sin(theta) * rad;
-            const rot = beltT * 0.8 + i;
-            setInstanceTransformFast(arr, i, tx, ty, tz, calcBeltSafeScale(trojanScale[i], tx, ty, tz), Math.cos(rot), Math.sin(rot));
-          }
-          trojanInstanced.instanceMatrix.needsUpdate = true;
-        }
-      }
-
-      // 6. Perbarui Sabuk Kuiper & Piringan Tersebar (orbit CCW prograde, bergantian tiap frame agar tetap ringan di 60 FPS)
-      if (shouldUpdateBelts && (forceAllBelts || (frameCounter & 1) === 0) && kuiperBeltInstanced && kuiperBeltInstanced.visible) {
-        const arr = kuiperBeltInstanced.instanceMatrix.array;
-        for (let i = 0; i < KUIPER_COUNT; i++) {
-          const M = kuiperPhase[i] + beltT * kuiperSpeed[i];
-          const a = kuiperSemiMajor[i];
-          const e = kuiperEcc[i];
-          const r = a * (1 - e * Math.cos(M));
-          const theta = M + 2 * e * Math.sin(M) + kuiperOmega[i];
-          const x = Math.cos(theta) * r;
-          const z = -Math.sin(theta) * r;
-          const y = Math.sin(M + kuiperOmega[i]) * r * kuiperInc[i];
-          const rot = beltT * 0.5 + i;
-          setInstanceTransformFast(arr, i, x, y, z, calcBeltSafeScale(kuiperScale[i], x, y, z), Math.cos(rot), Math.sin(rot));
-        }
-        kuiperBeltInstanced.instanceMatrix.needsUpdate = true;
-      }
-
-      if (shouldUpdateBelts && (forceAllBelts || (frameCounter & 1) === 1) && scatteredDiscInstanced && scatteredDiscInstanced.visible) {
-        const arr = scatteredDiscInstanced.instanceMatrix.array;
-        for (let i = 0; i < SCATTERED_COUNT; i++) {
-          const M = scatteredPhase[i] + beltT * scatteredSpeed[i];
-          const a = scatteredSemiMajor[i];
-          const e = scatteredEcc[i];
-          // Aproksimasi Kepler orde-2 cepat untuk orbit eksentrik (CCW)
-          const E = M + e * Math.sin(M) * (1 + e * Math.cos(M));
-          const b = a * Math.sqrt(1 - e * e);
-          const xOrb = a * (Math.cos(E) - e);
-          const zOrb = -b * Math.sin(E);
-
-          const cosO = Math.cos(scatteredOmega[i]);
-          const sinO = Math.sin(scatteredOmega[i]);
-          const x1 = xOrb * cosO + zOrb * sinO;
-          const z1 = -xOrb * sinO + zOrb * cosO;
-          const inc = scatteredInc[i];
-          const y2 = -z1 * Math.sin(inc);
-          const z2 = z1 * Math.cos(inc);
-
-          const rot = state.simTime * 0.45 + i;
-          setInstanceTransformFast(arr, i, x1, y2, z2, calcBeltSafeScale(scatteredScale[i], x1, y2, z2), Math.cos(rot), Math.sin(rot));
-        }
-        scatteredDiscInstanced.instanceMatrix.needsUpdate = true;
-      }
-
-      beltsInitialized = true;
 
       // 6B. Perbarui Jejak Heliks 3D & Arus Bintang (real-time juga saat transisi mode & keluar Size Lineup agar bebas snap)
       if (state.lineupMode) {
@@ -19542,7 +19874,7 @@
               : (state.mode !== 'galaxy' && sunMesh ? sunMesh.getWorldPosition(currTargetWorldPos) : currTargetWorldPos.set(0, 0, 0)));
         controls.target.lerpVectors(cameraTransition.startTarget, targetDest, ease);
 
-        // Spherical Log-Zoom untuk perpindahan antar mode, Next/Prev & Keluar Size Lineup (jarak logaritmik mulus bebas lonjakan akhir)
+        // Spherical Log-Zoom untuk perpindahan antar mode, Next/Prev & Keluar Size Lineup (orbit Yaw-Pitch alami bebas efek kutub + fallback SLERP di dekat kutub)
         let usedSphericalLogZoom = false;
         if ((isModeLocked && !cameraTransition.customTarget) || isLineupExitLocked || (state.lineupMode && cameraTransition.customTarget)) {
           _camSlerpStartOff.subVectors(cameraTransition.startCamPos, cameraTransition.startTarget);
@@ -19558,8 +19890,21 @@
               ? cameraTransition.lineupArcExtra * Math.sin(Math.PI * ease)
               : 0;
             const logDist = startDist * Math.pow(endDist / startDist, ease) + arcBump;
+            const nearPole = Math.abs(_camSlerpU0.y) > 0.985 || Math.abs(_camSlerpU1.y) > 0.985;
             if (theta <= 1e-4) {
               camera.position.copy(controls.target).addScaledVector(_camSlerpU1, logDist);
+              usedSphericalLogZoom = true;
+            } else if (!nearPole) {
+              const az0 = Math.atan2(_camSlerpU0.x, _camSlerpU0.z);
+              const az1 = Math.atan2(_camSlerpU1.x, _camSlerpU1.z);
+              const dAz = shortestAngleDelta(az0, az1);
+              const el0 = Math.asin(THREE.MathUtils.clamp(_camSlerpU0.y, -1, 1));
+              const el1 = Math.asin(THREE.MathUtils.clamp(_camSlerpU1.y, -1, 1));
+              const az = az0 + dAz * ease;
+              const el = el0 + (el1 - el0) * ease;
+              const cosEl = Math.cos(el);
+              _camSlerpDir.set(cosEl * Math.sin(az), Math.sin(el), cosEl * Math.cos(az));
+              camera.position.copy(controls.target).addScaledVector(_camSlerpDir, logDist);
               usedSphericalLogZoom = true;
             } else if (theta < Math.PI - 0.02) {
               const sinT = Math.sin(theta);
@@ -19737,6 +20082,12 @@
         }
       }
 
+      if (!hideLabelsForTransition && state.layers.labels && !state.lineupMode && state.mode !== 'galaxy') {
+        collectLabelOccluders();
+      } else {
+        _activeLabelOccluderCount = 0;
+      }
+
       if (!hideLabelsForTransition && state.layers.labels && state.lineupMode) {
         const halfW = canvasRect.width * 0.5;
         const halfH = canvasRect.height * 0.5;
@@ -19802,17 +20153,18 @@
         const halfW = canvasRect.width * 0.5;
         const halfH = canvasRect.height * 0.5;
         const galLabelFade = THREE.MathUtils.smoothstep(currentGalAlpha, 0.35, 0.95);
+        const galOpStr = galLabelFade.toFixed(2);
         for (let i = 0; i < galaxyLabels.length; i++) {
           const g = galaxyLabels[i];
           if ((!state.showSatGalaxies && SATELLITE_GALAXY_IDS.has(g.id)) || galLabelFade <= 0.01) {
-            g.el.style.display = 'none';
+            if (g.el.style.display !== 'none') g.el.style.display = 'none';
             continue;
           }
           g.obj.getWorldPosition(projVec);
           const gZ = calcLabelZIndex(projVec);
           projVec.project(camera);
           if (projVec.z > 1.0) {
-            g.el.style.display = 'none';
+            if (g.el.style.display !== 'none') g.el.style.display = 'none';
             continue;
           }
           const screenX = canvasRect.left + projVec.x * halfW + halfW;
@@ -19823,12 +20175,18 @@
             screenY < canvasRect.top - 30 ||
             screenY > canvasRect.top + canvasRect.height + 30
           ) {
-            g.el.style.display = 'none';
+            if (g.el.style.display !== 'none') g.el.style.display = 'none';
           } else {
-            g.el.style.display = 'flex';
-            g.el.style.opacity = galLabelFade.toFixed(2);
+            if (g.el.style.display !== 'flex') g.el.style.display = 'flex';
+            if (g._op !== galOpStr) { g.el.style.opacity = galOpStr; g._op = galOpStr; }
             if (g._z !== gZ) { g.el.style.zIndex = String(gZ); g._z = gZ; }
-            g.el.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0) translate(-50%, -135%)`;
+            const rx = Math.round(screenX * 2) * 0.5;
+            const ry = Math.round(screenY * 2) * 0.5;
+            if (g._x !== rx || g._y !== ry) {
+              g.el.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -135%)`;
+              g._x = rx;
+              g._y = ry;
+            }
           }
         }
       } else if (!hideLabelsForTransition && state.layers.labels) {
@@ -19917,6 +20275,11 @@
             ? (sunTiltGroup ? sunTiltGroup.scale.x : 1.0)
             : (lineupExit.active && reg.visualScaleGroup ? reg.visualScaleGroup.scale.x : state.bodyScale);
           projVec.y += reg.data.radius ? reg.data.radius * scaleFactor * 1.25 : 1.5;
+          const occAlpha = solarLabelFade > 0.01 ? calcLabelOcclusionFactor(projVec, item.id) : 0;
+          if (occAlpha <= 0.02) {
+            if (item._vis !== false) { item.el.style.display = 'none'; item._vis = false; }
+            continue;
+          }
           const labelZ = fastCamFlight ? item._z : calcLabelZIndex(projVec);
           projVec.project(camera);
 
@@ -19927,9 +20290,10 @@
 
           const screenX = canvasRect.left + projVec.x * halfW + halfW;
           const screenY = canvasRect.top - projVec.y * halfH + halfH;
+          const effSolarFade = solarLabelFade * occAlpha;
 
           if (
-            solarLabelFade <= 0.01 ||
+            effSolarFade <= 0.01 ||
             screenX < canvasRect.left - 20 ||
             screenX > canvasRect.left + canvasRect.width + 20 ||
             screenY < canvasRect.top - 20 ||
@@ -19938,7 +20302,7 @@
             if (item._vis !== false) { item.el.style.display = 'none'; item._vis = false; }
           } else {
             if (item._vis !== true) { item.el.style.display = 'flex'; item._vis = true; }
-            const opStr = solarLabelFade.toFixed(2);
+            const opStr = effSolarFade.toFixed(2);
             if (item._op !== opStr) { item.el.style.opacity = opStr; item._op = opStr; }
             if (!fastCamFlight && item._z !== labelZ) { item.el.style.zIndex = String(labelZ); item._z = labelZ; }
             const rx = Math.round(screenX * 2) * 0.5;
@@ -19956,30 +20320,42 @@
       if (!hideLabelsForTransition && apsisMarkersGroup.visible && state.layers.labels && state.mode !== 'galaxy' && !isRecording) {
         const halfW = canvasRect.width * 0.5;
         const halfH = canvasRect.height * 0.5;
-        const projectApsis = (mesh, el, proxAlpha) => {
+        const projectApsis = (mesh, el, proxAlpha, cache) => {
           mesh.getWorldPosition(projVec);
+          const occAlpha = calcLabelOcclusionFactor(projVec, null);
+          if (occAlpha <= 0.02) {
+            if (el.style.display !== 'none') el.style.display = 'none';
+            return;
+          }
           const aZ = calcLabelZIndex(projVec);
           projVec.project(camera);
           if (projVec.z > 1.0) {
-            el.style.display = 'none';
+            if (el.style.display !== 'none') el.style.display = 'none';
             return;
           }
           const sx = canvasRect.left + projVec.x * halfW + halfW;
           const sy = canvasRect.top - projVec.y * halfH + halfH;
           if (sx < canvasRect.left - 24 || sx > canvasRect.left + canvasRect.width + 24 || sy < canvasRect.top - 24 || sy > canvasRect.top + canvasRect.height + 24) {
-            el.style.display = 'none';
+            if (el.style.display !== 'none') el.style.display = 'none';
           } else {
-            el.style.display = 'flex';
-            el.style.opacity = (0.42 + 0.58 * proxAlpha).toFixed(2);
-            el.style.zIndex = String(aZ);
-            el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -145%)`;
+            if (el.style.display !== 'flex') el.style.display = 'flex';
+            const opStr = ((0.42 + 0.58 * proxAlpha) * occAlpha).toFixed(2);
+            if (cache.op !== opStr) { el.style.opacity = opStr; cache.op = opStr; }
+            if (cache.z !== aZ) { el.style.zIndex = String(aZ); cache.z = aZ; }
+            const rx = Math.round(sx * 2) * 0.5;
+            const ry = Math.round(sy * 2) * 0.5;
+            if (cache.x !== rx || cache.y !== ry) {
+              el.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -145%)`;
+              cache.x = rx;
+              cache.y = ry;
+            }
           }
         };
-        projectApsis(periMarkerMesh, periLabelEl, periProxAlpha);
-        projectApsis(aphMarkerMesh, aphLabelEl, aphProxAlpha);
+        projectApsis(periMarkerMesh, periLabelEl, periProxAlpha, _apsisLblCache[0]);
+        projectApsis(aphMarkerMesh, aphLabelEl, aphProxAlpha, _apsisLblCache[1]);
       } else {
-        periLabelEl.style.display = 'none';
-        aphLabelEl.style.display = 'none';
+        if (periLabelEl.style.display !== 'none') periLabelEl.style.display = 'none';
+        if (aphLabelEl.style.display !== 'none') aphLabelEl.style.display = 'none';
       }
 
       // Penanda 3D & Label Kontekstual Barisenter Sistem Biner Pluto-Charon (muncul hanya saat dekat / fokus sistem Pluto)
@@ -20004,24 +20380,36 @@
         plutoBaryMarkerGroup.visible = showBary;
         if (showBary && !hideLabelsForTransition && state.layers.labels) {
           projVec.copy(_plutoBaryWorldPos);
-          const bZ = calcLabelZIndex(projVec);
-          projVec.project(camera);
-          if (projVec.z > 1.0) {
-            plutoBaryLabelEl.style.display = 'none';
+          const occAlpha = calcLabelOcclusionFactor(projVec, null);
+          if (occAlpha <= 0.02) {
+            if (plutoBaryLabelEl.style.display !== 'none') plutoBaryLabelEl.style.display = 'none';
           } else {
-            const sx = canvasRect.left + projVec.x * (canvasRect.width * 0.5) + (canvasRect.width * 0.5);
-            const sy = canvasRect.top - projVec.y * (canvasRect.height * 0.5) + (canvasRect.height * 0.5);
-            if (sx < canvasRect.left - 24 || sx > canvasRect.left + canvasRect.width + 24 || sy < canvasRect.top - 24 || sy > canvasRect.top + canvasRect.height + 24) {
-              plutoBaryLabelEl.style.display = 'none';
+            const bZ = calcLabelZIndex(projVec);
+            projVec.project(camera);
+            if (projVec.z > 1.0) {
+              if (plutoBaryLabelEl.style.display !== 'none') plutoBaryLabelEl.style.display = 'none';
             } else {
-              plutoBaryLabelEl.style.display = 'flex';
-              plutoBaryLabelEl.style.opacity = '0.92';
-              plutoBaryLabelEl.style.zIndex = String(bZ);
-              plutoBaryLabelEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, 42%)`;
+              const sx = canvasRect.left + projVec.x * (canvasRect.width * 0.5) + (canvasRect.width * 0.5);
+              const sy = canvasRect.top - projVec.y * (canvasRect.height * 0.5) + (canvasRect.height * 0.5);
+              if (sx < canvasRect.left - 24 || sx > canvasRect.left + canvasRect.width + 24 || sy < canvasRect.top - 24 || sy > canvasRect.top + canvasRect.height + 24) {
+                if (plutoBaryLabelEl.style.display !== 'none') plutoBaryLabelEl.style.display = 'none';
+              } else {
+                if (plutoBaryLabelEl.style.display !== 'flex') plutoBaryLabelEl.style.display = 'flex';
+                const bOpStr = (0.92 * occAlpha).toFixed(2);
+                if (_baryLblCache.op !== bOpStr) { plutoBaryLabelEl.style.opacity = bOpStr; _baryLblCache.op = bOpStr; }
+                if (_baryLblCache.z !== bZ) { plutoBaryLabelEl.style.zIndex = String(bZ); _baryLblCache.z = bZ; }
+                const rx = Math.round(sx * 2) * 0.5;
+                const ry = Math.round(sy * 2) * 0.5;
+                if (_baryLblCache.x !== rx || _baryLblCache.y !== ry) {
+                  plutoBaryLabelEl.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, 42%)`;
+                  _baryLblCache.x = rx;
+                  _baryLblCache.y = ry;
+                }
+              }
             }
           }
         } else {
-          plutoBaryLabelEl.style.display = 'none';
+          if (plutoBaryLabelEl.style.display !== 'none') plutoBaryLabelEl.style.display = 'none';
         }
       }
 
@@ -20031,18 +20419,24 @@
         const showConstLabels = !state.lineupMode && !isRecording && state.layers.constellations && state.layers.labels && constFade > 0.02;
         if (!showConstLabels) {
           for (let i = 0; i < constellationLabels.length; i++) {
-            constellationLabels[i].el.style.display = 'none';
+            const cel = constellationLabels[i].el;
+            if (cel.style.display !== 'none') cel.style.display = 'none';
           }
         } else {
           const halfW = canvasRect.width * 0.5;
           const halfH = canvasRect.height * 0.5;
-          const constOp = THREE.MathUtils.smoothstep(constFade, 0.25, 0.95).toFixed(2);
+          const baseConstOp = THREE.MathUtils.smoothstep(constFade, 0.25, 0.95);
           for (let i = 0; i < constellationLabels.length; i++) {
             const c = constellationLabels[i];
             c.obj.getWorldPosition(projVec);
+            const occAlpha = calcLabelOcclusionFactor(projVec, c.id);
+            if (occAlpha <= 0.02) {
+              if (c.el.style.display !== 'none') c.el.style.display = 'none';
+              continue;
+            }
             projVec.project(camera);
             if (projVec.z > 1.0) {
-              c.el.style.display = 'none';
+              if (c.el.style.display !== 'none') c.el.style.display = 'none';
               continue;
             }
             const sx = canvasRect.left + projVec.x * halfW + halfW;
@@ -20053,12 +20447,21 @@
               sy < canvasRect.top + 12 ||
               sy > canvasRect.top + canvasRect.height - 12
             ) {
-              c.el.style.display = 'none';
+              if (c.el.style.display !== 'none') c.el.style.display = 'none';
             } else {
-              c.el.style.display = 'flex';
-              c.el.style.opacity = constOp;
-              c.el.style.zIndex = '1';
-              c.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+              if (c.el.style.display !== 'flex') {
+                c.el.style.display = 'flex';
+                c.el.style.zIndex = '1';
+              }
+              const constOp = (baseConstOp * occAlpha).toFixed(2);
+              if (c._op !== constOp) { c.el.style.opacity = constOp; c._op = constOp; }
+              const rx = Math.round(sx * 2) * 0.5;
+              const ry = Math.round(sy * 2) * 0.5;
+              if (c._x !== rx || c._y !== ry) {
+                c.el.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+                c._x = rx;
+                c._y = ry;
+              }
             }
           }
         }
@@ -20444,6 +20847,7 @@
       if (btnNasaForward) btnNasaForward.title = uiStr('nasaForwardTitle');
       if (nasaShuttleWrap) nasaShuttleWrap.title = uiStr('nasaShuttleTitle');
       if (cosmicClockBadge) cosmicClockBadge.title = uiStr('cosmicClockTitle');
+      if (typeof syncNasaTimeControlsUI === 'function') syncNasaTimeControlsUI();
 
       // Category Tabs
       const catMap = {
