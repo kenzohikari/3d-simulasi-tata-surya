@@ -1,86 +1,88 @@
-# 🌌 Simulasi Interaktif Tata Surya & Galaksi 3D
+# 🌌 Interactive 3D Solar System & Milky Way Simulation
+
+🌐 **Language:** **English** | [Bahasa Indonesia](README.id.md)
 
 ![Three.js](https://img.shields.io/badge/Three.js-v0.165.0-0a84ff?style=flat-square&logo=threedotjs&logoColor=white)
 ![WebGL2](https://img.shields.io/badge/WebGL2-SSAA_2x_%2B_4x_MSAA_%2B_Bloom-38bdf8?style=flat-square)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-iOS_Liquid_Glass_HUD-0ea5e9?style=flat-square&logo=tailwindcss&logoColor=white)
-![Bilingual](https://img.shields.io/badge/Language-ID%20%2F%20EN-10b981?style=flat-square)
+![Bilingual](https://img.shields.io/badge/Language-EN%20%2F%20ID-10b981?style=flat-square)
 ![Video Recorder](https://img.shields.io/badge/Recorder-WebCodecs%20MP4-f43f5e?style=flat-square)
 
-Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasikan mekanika orbit Keplerian dari skala Tata Surya hingga struktur Galaksi Bima Sakti secara *real-time* dalam dua bahasa (**Indonesia / English**). Dilengkapi tekstur permukaan dan *shader* atmosfer prosedural, Bumi hybrid vektor dengan awan siklon & aurora, 8 planet utama, 10 planet katai, 35 satelit alami, 4 komet berekor ganda, **7 wahana antariksa ikonik**, ribuan objek sabuk asteroid & TNO dengan zona bebas tabrakan, **mode Perbandingan Ukuran (*Size Lineup*) interaktif**, serta peta 3D Galaksi Bima Sakti.
+An interactive WebGL (**Three.js**) astronomy simulation that visualizes Keplerian orbital mechanics from the Solar System scale up to the Milky Way Galaxy in real time, with full bilingual support (**English / Indonesian**). Features procedural surface textures and atmospheric shaders, a hybrid vector Earth with cyclone clouds and auroras, 8 major planets, 10 dwarf planets, 35 natural satellites, 4 double-tailed comets, **7 iconic spacecraft**, thousands of Asteroid Belt and TNO bodies with collision-free clearance zones, an **interactive Size Lineup comparison mode**, and a 3D Milky Way Galaxy map.
 
 🔗 **Live Demo:** https://kenzohikari.github.io/3d-simulasi-tata-surya/
 
 > [!TIP]
-> Pilih planet atau wahana mana saja lalu tekan **`6`** (atau klik **Atmosfer**) untuk mengintip lengkung cakrawala & atmosfer dari orbit rendah, tekan **`U`** untuk membuka **Mode Perbandingan Ukuran (*Size Lineup*)**, klik ganda (*double click/tap*) pada objek atau ruang angkasa untuk *zoom* cerdas, atau tekan **`H`** untuk masuk ke **Mode Sinematik** tanpa HUD.
+> Select any planet or spacecraft and press **`6`** (or click **Atmosphere**) to view the horizon curvature and atmospheric glow from low orbit, press **`U`** to open the **Size Lineup** comparison mode, double-click/double-tap on any body or deep space for smart zoom, or press **`H`** to enter HUD-free **Cinematic Mode**.
 
 ---
 
-## 🚀 Tiga Mode Referensi Kosmik (`M`)
+## 🚀 Three Cosmic Reference Modes (`M`)
 
-1. **☀️ Mode Heliosentris (Ekliptika 0°):** Tampilan klasik berpusat pada Matahari dengan bidang ekliptika datar untuk mengamati resonansi orbit, inklinasi, rotasi sideris maupun *retrograde*, gerhana, penanda Perihelion/Aphelion, dan sistem satelit tiap planet.
-2. **🌀 Mode Heliks Galaktik (Kemiringan 60,2°):** Memvisualisasikan pergerakan Tata Surya yang melaju ~230 km/detik melintasi ruang antarbintang, menarik seluruh 8 planet dalam lintasan pusaran heliks silindris 3D berwarna (bebas ujung lancip/*cusp-free* pada `Helical Speed ≥ 1,0×`), arus bintang antarbintang, opsi osilasi vertikal galaktik (*Galactic Wave*), serta bola rasi bintang yang ikut miring `60,2°` sejajar bidang ekliptika. Saat mengunci objek, pindah **Heliosentris ↔ Heliks** tetap mempertahankan fokus kamera pada objek tersebut.
-3. **🌌 Mode Peta Galaksi Bima Sakti (SBbc):** Simulasi 75.000 bintang yang berotasi diferensial seperti pusaran air dengan gelombang kepadatan 4 lengan spiral utama (*Perseus, Scutum-Centaurus, Sagittarius-Carina, Norma*), *Orion-Cygnus Spur*, lubang hitam supermasif *Sagittarius A\**, gugus bola *Omega Centauri*, serta 7 galaksi satelit (*LMC, SMC, Sagitarius, Sculptor, Draco, Ursa Minor, Fornax*) dengan kontrol tampil/sembunyi terpisah.
+1. **☀️ Heliocentric Mode (0° Ecliptic):** Classic Sun-centered view with a flat ecliptic plane for inspecting orbital resonances, inclinations, sidereal vs. retrograde rotation, eclipses, Perihelion/Aphelion markers, and planetary moon systems.
+2. **🌀 Galactic Helical Mode (60.2° Tilt):** Visualizes the Solar System traveling at ~230 km/s through interstellar space, pulling all 8 planets along color-coded 3D cylindrical helical paths (cusp-free at `Helical Speed ≥ 1.0×`), interstellar star streams, an optional vertical galactic oscillation (*Galactic Wave*), and a celestial constellation sphere tilted `60.2°` alongside the ecliptic. When locking onto a target, switching **Heliocentric ↔ Helical** preserves camera focus on that object.
+3. **🌌 Milky Way Galaxy Map Mode (SBbc):** Simulates 75,000 stars in differential rotation with density-wave shading across 4 main spiral arms (*Perseus, Scutum-Centaurus, Sagittarius-Carina, Norma*), the *Orion-Cygnus Spur*, the supermassive black hole *Sagittarius A\**, the *Omega Centauri* globular cluster, and 7 satellite dwarf galaxies (*LMC, SMC, Sagittarius dSph, Sculptor, Draco, Ursa Minor, Fornax*) with independent visibility toggles.
 
-> Transisi antar mode menggunakan **Spherical Log-Zoom**, kurva *sine-Hermite* yang sinkron dengan skala eksponensial, serta redaman kecepatan otomatis saat `Time Speed` tinggi agar perpindahan tetap mulus tanpa sentakan.
-
----
-
-## ✨ Fitur Utama
-
-* **📏 Mode Perbandingan Ukuran / *Size Lineup* (`U`):** Menjajarkan diameter sejajar berdasar skala asli dengan rasio ukuran terhadap Bumi (*badge* otomatis): pilihan **Dengan Matahari (`19` objek, default: Matahari `109×` Bumi + 8 planet + 10 planet katai)**, **Planet & Katai (`18`)**, serta **8 Planet Saja**, lengkap dengan urutan *Besar ↔ Kecil*, navigasi `< Prev / Next >` berbasis *Spherical Log-Zoom* anti-tabrakan, geser bebas kursor/1 jari dengan efek *spring bounce* halus, pencahayaan studio 3/4 + kemunculan Matahari lembut, serta transisi masuk/keluar *seamless* kembali ke mode sebelumnya.
-* **🌐 Dukungan Dwibahasa Real-Time (`ID / EN`):** Pengalih bahasa instan antara **Bahasa Indonesia** dan **English** untuk seluruh antarmuka HUD bergaya **iOS Liquid Glass** (dengan tipografi sistem native tanpa beban CDN eksternal), panel telemetri, 73 entri astrofisika objek & satelit, 15 entitas galaksi, 12 rasi bintang, narasi tur sinematik (74 pemberhentian), hingga pencarian cepat, dengan penyimpanan preferensi otomatis di `localStorage`.
-* **🔍 Anti-Aliasing Bertingkat (`Ultra SSAA 2×`, `4× MSAA`, `GPU AA Lines` & `GLSL fwidth`):** **Default aktif `Ultra SSAA (2×)`** di desktop (`0× MSAA` + *4-tap RGSS downsample pass* gamma-akurat hingga 4K), mode hemat GPU **`4× MSAA` murni** di Desktop Chromium saat SSAA dimatikan, *fallback* `SMAAPass` otomatis untuk browser non-MSAA, garis orbit & lintasan berbasis **quad GPU *screen-space* anti-aliased**, serta *in-shader* `fwidth()`/`dFdx`/`dFdy` specular AA agar permukaan wahana, cincin Saturnus, prominensa, dan fotosfer Matahari tetap tajam bebas *shimmer* maupun *Moiré*.
-* **🎨 Tema Warna Objek Terpadu & Putar Bebas 360°:** Setiap objek Tata Surya, 5 asteroid utama (dengan Trojan tetap hijau), komet, 7 wahana, 12 rasi bintang, dan entitas Bima Sakti memiliki warna label, bingkai, sorotan saat dipilih, dan garis orbit unik yang serasi, dilengkapi **toggle Putar Objek Bebas 360°** di panel Telemetri serta penanda interaktif **Perihelion / Aphelion** adaptif *zoom*.
-* **🌍 Bumi Detail Hybrid (Vektor + Shader 3D):** Peta benua & garis pantai presisi berbasis TopoJSON (`countries-110m`, asinkron dengan *fallback* prosedural saat *offline*) lengkap dengan **toggle Batas Negara & Pantai (Vektor)** di panel Telemetri, siklus siang-malam dengan pita senja terminator, lampu kota keemasan, pantulan *sun-glint* samudra, **awan *3D spherical noise* dengan 4 cekungan siklon tropis musiman di samudra nyata**, serta **Aurora Borealis & Australis** di kutub berbasis LOD jarak kamera agar tetap ringan.
-* **☀️ Matahari & 7 Planet Utama Lainnya:** *Shader* plasma konvektif beranimasi dengan kemiringan sumbu 7,25° pada Matahari dan korona bola analitik bebas *flicker*, fitur geologi Merkurius (*Caloris Basin*, dataran *Borealis*, tebing *Rupes*, & kawah bercahaya), pita angin jet zonal beranimasi pada 4 planet raksasa (*Jupiter, Saturnus, Uranus, Neptunus*), *Great Red Spot*, *Great Dark Spot*, siklon kutub Jupiter, heksagon kutub utara Saturnus, serta rotasi diferensial Keplerian pada cincin Saturnus.
-* **🌕 35 Satelit Alami & Bayangan Gerhana Analitik:** Mencakup Bulan (*lunar maria* & sinar kawah Tycho/Copernicus), Phobos, Deimos, 4 satelit Galilea, 7 satelit utama Saturnus (termasuk Titan beratmosfer dan Iapetus dua warna), 5 satelit Uranus, 3 satelit Neptunus (termasuk Triton *retrograde*), serta satelit planet katai dengan diferensiasi fitur permukaan es (busur tektonik, *coronae* Miranda, rekonstruksi triaksial Hiʻiaka), bidang orbit ekuatorial, penguncian pasang surut (*tidal locking*), dan bayangan gerhana *real-time*.
-* **❄️ 10 Planet Katai & Sistem Cincinnya:** Ceres, Orcus (*Anti-Pluto* + Vanth), Pluto (dengan 5 satelit: Charon, Styx, Nix, Kerberos, Hydra), Salacia (+ Actaea), Haumea (elipsoid triaksial berotasi 3,9 jam + cincin & 2 satelit), Quaoar (sistem cincin ganda di luar batas Roche + Weywot), Makemake (+ MK2), Gonggong (+ Xiangliu), Eris (inklinasi 44° + Dysnomia), dan Sedna.
-* **☄️ 4 Komet Ikonik Berekor Ganda Dinamis:** *1P/Halley* (orbit *retrograde* 162,3°), *C/1995 O1 (Hale-Bopp)* (orbit polar 89,4°), *2P/Encke*, dan *67P/Churyumov-Gerasimenko* (inti berlobus ganda) dengan koma bercahaya serta ekor ion biru dan ekor debu yang memanjang otomatis saat mendekati perihelion.
-* **🛰️ 7 Wahana Antariksa Ikonik (3D Prosedural):** *James Webb Space Telescope (JWST)* dengan pelindung surya Kapton 5 lapis & 18 cermin heksagonal emas di L2, *Parker Solar Probe* dengan perisai termal heksagonal & antena FIELDS menembus korona, *Juno* pada orbit polar Jupiter, *Cassini* + wahana *Huygens* pada orbit miring mengitari cincin Saturnus, serta *Voyager 1* (~173 SA), *Voyager 2* (~144,5 SA), dan *New Horizons* pada lintasan pelarian hiperbolik menuju ruang antarbintang.
-* **🪨 Populasi Sabuk & TNO (`InstancedMesh` Halus):** Simulasi ribuan objek Sabuk Asteroid Utama (termasuk 4 Vesta, 2 Pallas, 3 Juno, 16 Psyche, 10 Hygiea), Trojan Jupiter (L4 & L5), Sabuk Kuiper (termasuk objek kontak-biner Arrokoth), dan *Scattered Disc* dengan geometri terindeks *smooth normals* serta **zona bebas tabrakan** di sekitar objek fokus & lensa kamera.
-* **✨ 12 Rasi Bintang Bola Langit:** Proyeksi koordinat langit nyata (RA/Dec) untuk *Orion, Ursa Major, Cassiopeia, Crux, Scorpius, Cygnus, Leo, Taurus, Canis Major, Lyra, Aquila,* dan *Gemini* yang ikut berotasi `60,2°` di mode Heliks, lengkap dengan warna khas tiap rasi yang dapat diklik untuk inspeksi astronomi beserta navigasi `Prev / Next / Exit`.
-* **⏱️ Sinkronisasi LIVE Real-Time Seamless, Tur Sinematik & Pencarian Cepat:** Tombol **LIVE (`REAL RATE`)** meluncurkan ke-8 planet (bujur J2000), fase Bulan, dan rotasi siang-malam Bumi (UTC) ke posisi langit saat ini secara mulus, disertai tur kamera otomatis lintas bab, pencarian cepat semua objek langit, **6 *preset* sudut kamera pelacakan** (termasuk **Atmosfer** orbit rendah), dan *arc jog-shuttle* waktu.
-* **🎬 Perekam Klip Video Full HD (`V`):** Rekam kanvas 3D langsung tanpa HUD maupun garis orbit dalam format **Layar Penuh**, **16:9 Full HD (`1920×1080`)**, atau **9:16 Vertikal / Reels (`1080×1920`)** pada pilihan **30 FPS** atau **60 FPS**.
+> Mode transitions use **Spherical Log-Zoom** and a *sine-Hermite* easing curve synced to exponential scale shifts, with automatic speed damping during high `Time Speed` for smooth, jerk-free camera motion.
 
 ---
 
-## 🎮 Kontrol Navigasi & Pintasan Keyboard
+## ✨ Key Features
 
-> Semua pintasan keyboard langsung aktif kembali secara otomatis setelah menggeser *slider* di panel kontrol tanpa perlu mengklik layar terlebih dahulu.
+* **📏 Interactive Size Lineup Mode (`U`):** Aligns bodies side-by-side at true relative diameters with automatic Earth-ratio badges: choose **With Sun (`19` objects, default: Sun at `109×` Earth + 8 planets + 10 dwarf planets)**, **Planets & Dwarfs (`18`)**, or **8 Planets Only**, complete with *Large ↔ Small* ordering, collision-free *Spherical Log-Zoom* `< Prev / Next >` navigation, smooth cursor/1-finger panning with soft spring bounce, 3/4 studio lighting, and seamless animated enter/exit transitions.
+* **🌐 Real-Time Bilingual Support (`EN / ID`):** Instant switching between **English** and **Bahasa Indonesia** across the **iOS Liquid Glass** HUD (using native system typography with zero external font CDNs), telemetry drawer, 73 planetary & moon astrophysics entries, 15 galactic entities, 12 constellations, guided cinematic tour narration (74 stops), and quick search, persisted automatically in `localStorage`.
+* **🔍 Multi-Tier Anti-Aliasing (`Ultra SSAA 2×`, `4× MSAA`, `GPU AA Lines` & `GLSL fwidth`):** **`Ultra SSAA (2×)` enabled by default** on desktop (`0× MSAA` + gamma-accurate 4-tap RGSS downsample pass up to 4K), pure **`4× MSAA`** GPU-saver mode on Desktop Chromium when SSAA is disabled, automatic `SMAAPass` fallback for non-MSAA environments, **screen-space AA GPU quad orbit lines**, and in-shader `fwidth()`/`dFdx`/`dFdy` specular AA to keep spacecraft geometry, Saturn's rings, solar prominences, and photosphere crisp without shimmer or Moiré.
+* **🎨 Unified Object Color Themes & 360° Free Spin:** Every Solar System planet, 5 named asteroids (plus green Trojans), comets, 7 spacecraft, 12 constellations, and Milky Way entities share a coordinated accent across labels, highlights, and orbit lines, paired with a **360° Free Object Spin toggle** in Telemetry and zoom-adaptive **Perihelion / Aphelion** markers.
+* **🌍 Hybrid Vector + 3D Shader Earth:** Accurate TopoJSON continent and coastline outlines (`countries-110m`, loaded asynchronously with a procedural offline fallback) plus a **Country Borders & Coastlines (Vector) toggle**, day-night terminator dusk band, warm city night lights, ocean sun-glint specular reflection, **3D spherical-noise clouds with 4 seasonal tropical cyclone basins over real oceans**, and distance-LOD **Aurora Borealis & Australis**.
+* **☀️ The Sun & 7 Other Major Planets:** Animated convective plasma photosphere tilted 7.25° with flicker-free analytical corona halo, Mercury surface geology (*Caloris Basin*, *Borealis* plains, *Rupes* scarps, bright-rayed craters), animated zonal jet bands across all 4 giants (*Jupiter, Saturn, Uranus, Neptune*), *Great Red Spot*, *Great Dark Spot*, Jupiter polar cyclones, Saturn's north polar hexagon, and Keplerian differential ring rotation.
+* **🌕 35 Natural Satellites & Analytical Eclipse Shadows:** Includes the Moon (*lunar maria* & Tycho/Copernicus crater rays), Phobos, Deimos, 4 Galilean moons, 7 major Saturnian moons (including atmospheric Titan and two-toned Iapetus), 5 Uranian moons, 3 Neptunian moons (including retrograde Triton), and dwarf planet moons with icy surface differentiation (tectonic arcs, Miranda's *coronae*, triaxial Hiʻiaka), equatorial orbital planes, tidal locking, and real-time eclipse shadows.
+* **❄️ 10 Dwarf Planets & Ring Systems:** Ceres, Orcus (*Anti-Pluto* + Vanth), Pluto (compact binary system around the Pluto–Charon barycenter + Styx, Nix, Kerberos, Hydra), Salacia (+ Actaea), Haumea (rapid 3.9h triaxial ellipsoid + ring & 2 moons), Quaoar (double rings beyond the Roche limit + Weywot), Makemake (+ MK2), Gonggong (+ Xiangliu), Eris (44° inclination + Dysnomia), and Sedna.
+* **☄️ 4 Iconic Double-Tailed Comets:** *1P/Halley* (162.3° retrograde orbit), *C/1995 O1 (Hale-Bopp)* (89.4° polar orbit), *2P/Encke*, and *67P/Churyumov-Gerasimenko* (bilobed nucleus) with luminous coma plus blue ion tail and dust tail that automatically lengthen near perihelion.
+* **🛰️ 7 Procedural 3D Spacecraft:** *James Webb Space Telescope (JWST)* with 5-layer Kapton sunshield & 18 gold hexagonal mirrors at L2, *Parker Solar Probe* with reflective ceramic alumina TPS shield & FIELDS antennas plunging through the solar corona, *Juno* in Jupiter's polar orbit, *Cassini* + *Huygens* probe looping Saturn's rings, plus *Voyager 1* (~173 AU), *Voyager 2* (~144.5 AU), and *New Horizons* on hyperbolic interstellar escape trajectories.
+* **🪨 Smooth `InstancedMesh` Belts & TNOs:** Thousands of objects across the Main Asteroid Belt (including 4 Vesta, 2 Pallas, 3 Juno, 16 Psyche, 10 Hygiea), Jupiter Trojans (L4 & L5), Kuiper Belt (including contact-binary Arrokoth), and Scattered Disc with smooth-normal indexed geometry and **collision-free zones** around the focused target and camera lens.
+* **✨ 12 Celestial Constellations:** Real RA/Dec sky projections for *Orion, Ursa Major, Cassiopeia, Crux, Scorpius, Cygnus, Leo, Taurus, Canis Major, Lyra, Aquila,* and *Gemini* that tilt `60.2°` with the ecliptic in Helical mode, clickable for astronomical inspection with `Prev / Next / Exit` navigation.
+* **⏱️ Seamless Real-Time LIVE Ephemeris Sync, Cinematic Tour & Quick Search:** The **LIVE (`REAL RATE`)** button smoothly interpolates planets, dwarf planets, major asteroids/comets (J2000 longitudes), lunar phase, and Earth's UTC day-night rotation to today's real-time sky, alongside a multi-chapter guided camera tour, quick search across all bodies, **6 follow camera presets** (including low-orbit **Atmosphere**), and an interactive time arc jog-shuttle.
+* **🎬 Full HD Video Clip Recorder (`V`):** Capture the 3D canvas cleanly without HUD or orbit overlays in **Fullscreen**, **16:9 Full HD (`1920×1080`)**, or **9:16 Vertical / Reels (`1080×1920`)** at **30 FPS** or **60 FPS**.
 
-| Aksi | Mouse / Layar Sentuh | Pintasan Keyboard |
+---
+
+## 🎮 Navigation Controls & Keyboard Shortcuts
+
+> All keyboard shortcuts automatically reactivate after adjusting any control slider without needing to click back onto the canvas first.
+
+| Action | Mouse / Touch | Keyboard Shortcut |
 | :--- | :--- | :--- |
-| **Putar Kamera (Orbit)** | Klik Kiri / Geser 1 Jari | - |
-| **Geser Bebas (Pan)** | Klik Kanan • `Shift`/`Spasi` + Klik Kiri • Klik Tengah • 2 Jari | `W` `A` `S` `D` / Panah + `Q` `E` (+ `Shift` 2,5×) |
-| **Zoom Dekat / Jauh** | Scroll Mouse • Cubit 2 Jari • **Double Klik / Double Tap** | `+` / `-` |
-| **Fokus & Lacak Objek** | Klik Objek 3D / Label Nama / Pil Bawah | `1` - `6` (Ubah Sudut Kamera Follow & Atmosfer) |
-| **Mode Perbandingan Ukuran (*Size Lineup*)** | Switch **Perbandingan Ukuran** • Geser Kursor/1 Jari • `<` `>` | `U` |
-| **Mode Free Cam** | Tombol **Free Cam** (geser bebas 1 jari/klik kiri) | `G` |
-| **Pusatkan Tanpa Reset Zoom** | - | `C` / `Home` |
-| **Ganti Mode Referensi** | Tombol **Heliosentris / Heliks 60° / Bima Sakti** | `M` |
-| **Jeda / Lanjutkan Waktu** | Tombol Play/Pause | `Spasi` |
-| **Pencarian Cepat Objek** | Tombol **Cari / Search** | `/` atau `Ctrl+K` / `Cmd+K` |
-| **Ikuti / Lepas Tata Surya** | Tombol **Ikuti Tata Surya** (Mode Bima Sakti) | `F` |
-| **Zoom Out / Tampilan Penuh** | Tombol **Zoom Out** | `R` |
-| **Lepas Fokus / Keluar Mode Inspeksi** | Tombol **Release** / **Exit** / **Keluar** | `Esc` |
-| **Mode Sinematik (Sembunyi HUD)** | Tombol **Sinematik / Cinematic** | `H` |
-| **Mulai / Hentikan Rekam Video** | Tombol **REC** -> **Mulai Rekam** | `V` |
-| **Layar Penuh (Fullscreen)** | Tombol **Layar Penuh / Fullscreen** | `L` |
-| **Ganti Bahasa (`ID / EN`)** | Tombol **`ID` / `EN`** di pojok kanan atas | - |
-| **Buka Panduan Kontrol** | Tombol `?` | `?` |
+| **Orbit Camera** | Left Click / 1-Finger Drag | - |
+| **Free Pan** | Right Click • `Shift`/`Space` + Left Click • Middle Click • 2-Finger Drag | `W` `A` `S` `D` / Arrows + `Q` `E` (`+ Shift` 2.5×) |
+| **Zoom In / Out** | Mouse Wheel • 2-Finger Pinch • **Double Click / Double Tap** | `+` / `-` |
+| **Focus & Track Object** | Click 3D Object / Name Label / Bottom Pill | `1` - `6` (Follow Camera Angles & Atmosphere) |
+| **Size Lineup Mode** | **Size Lineup** Switch • Drag Cursor/1-Finger • `<` `>` | `U` |
+| **Free Cam Mode** | **Free Cam** Button (1-finger/left-click free pan) | `G` |
+| **Center Without Resetting Zoom** | - | `C` / `Home` |
+| **Switch Reference Mode** | **Heliocentric / Helical 60° / Milky Way** Button | `M` |
+| **Play / Pause Time** | Play/Pause Button | `Space` |
+| **Quick Object Search** | **Search** Button | `/` or `Ctrl+K` / `Cmd+K` |
+| **Follow / Release Solar System** | **Follow Solar System** Button (Milky Way Mode) | `F` |
+| **Zoom Out / Full View** | **Zoom Out** Button | `R` |
+| **Release Focus / Exit Inspection Mode** | **Release** / **Exit** Button | `Esc` |
+| **Cinematic Mode (Hide HUD)** | **Cinematic** Button | `H` |
+| **Start / Stop Video Recording** | **REC** -> **Start Recording** | `V` |
+| **Fullscreen** | **Fullscreen** Button | `L` |
+| **Switch Language (`EN / ID`)** | **`ID` / `EN`** Button (top-right) | - |
+| **Open Controls & Shortcuts Guide** | `?` Button | `?` |
 
 ---
 
-## 💻 Cara Menjalankan Secara Lokal
+## 💻 Running Locally
 
-Proyek ini berbentuk **single-file HTML** tanpa proses *build* atau instalasi dependensi lokal. Namun, karena memakai `<script type="module">` dan API perekam **WebCodecs**, jalankan melalui server HTTP lokal (bukan klik dua kali via `file://`) dengan salah satu cara berikut:
+This project is a **single-file HTML** application with no build step or local package installation required. However, because it uses `<script type="module">` and the **WebCodecs** recording API, serve it over a local HTTP server (rather than opening directly via `file://`):
 
-1. **Unduh / Clone Repositori:**
+1. **Clone the Repository:**
    ```bash
    git clone https://github.com/kenzohikari/3d-simulasi-tata-surya.git
    cd 3d-simulasi-tata-surya
    ```
-2. **Jalankan Server HTTP Lokal** *(pilih salah satu)*:
+2. **Start a Local HTTP Server** *(pick one)*:
    - **Python 3:**
      ```bash
      python -m http.server 8080
@@ -89,18 +91,18 @@ Proyek ini berbentuk **single-file HTML** tanpa proses *build* atau instalasi de
      ```bash
      npx serve -p 8080
      ```
-   - **VS Code:** Instal ekstensi **Live Server**, lalu klik kanan pada `index.html` -> **Open with Live Server**.
-3. **Buka di Browser:**
-   Akses `http://localhost:8080/` di browser modern yang mendukung **WebGL2** (Chrome, Edge, Brave, Firefox, atau Safari).
+   - **VS Code:** Install the **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**.
+3. **Open in Browser:**
+   Visit `http://localhost:8080/` in any modern browser with **WebGL2** support (Chrome, Edge, Brave, Firefox, or Safari).
 
 > [!NOTE]
-> Memerlukan koneksi internet pada pemuatan pertama untuk mengambil modul **Three.js** (`cdn.jsdelivr.net`), **Tailwind CSS**, dan data batas negara TopoJSON (`world-atlas`). Jika data peta vektor tidak terjangkau, bentuk benua otomatis beralih ke generator prosedural *offline*.
+> An internet connection is required on first load to fetch **Three.js** (`cdn.jsdelivr.net`), **Tailwind CSS**, and TopoJSON coastline/border data (`world-atlas`). If the vector map data is unreachable, Earth continents automatically fall back to the built-in procedural generator.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
-* **Three.js (`v0.165.0`)**: Rendering 3D WebGL2, *custom GLSL shaders*, `InstancedMesh`, *depth-buffer* dinamis *anti-flicker*, garis *screen-space* GPU anti-aliased, LOD berbasis jarak kamera, serta post-processing **`Ultra SSAA (2×)` RGSS (default desktop) + `4× MSAA` (SSAA OFF Chromium) + `GLSL fwidth` AA + `SMAAPass` (non-MSAA) + `UnrealBloomPass`**
-* **TopoJSON (`world-atlas@2/countries-110m`)**: Data batas negara & garis pantai Bumi dengan decoder *zero-dependency* dan *fallback* prosedural
-* **Tailwind CSS**: Tata letak antarmuka HUD responsif bergaya **iOS Liquid Glass** (*UISlider*, *UISwitch*, *segmented control*, *inset cards*) dengan tipografi sistem native (*zero external font CDN*) untuk Desktop, Mobile Portrait & Landscape
-* **WebCodecs (`VideoEncoder` + `mp4-muxer`) & `MediaRecorder`**: Perekaman video MP4 langsung dari kanvas WebGL beresolusi Full HD
+* **Three.js (`v0.165.0`)**: WebGL2 3D rendering, custom GLSL shaders, `InstancedMesh`, anti-flicker dynamic depth buffering, screen-space GPU anti-aliased lines, distance-based LOD, and **`Ultra SSAA (2×)` RGSS (desktop default) + `4× MSAA` (SSAA OFF Chromium) + `GLSL fwidth` AA + `SMAAPass` (non-MSAA) + `UnrealBloomPass`**
+* **TopoJSON (`world-atlas@2/countries-110m`)**: Earth borders & coastlines with a zero-dependency decoder and procedural fallback
+* **Tailwind CSS**: Responsive **iOS Liquid Glass** HUD layout (*UISlider*, *UISwitch*, *segmented controls*, *inset cards*) powered by native system typography (*zero external font CDNs*) across Desktop, Mobile Portrait & Landscape
+* **WebCodecs (`VideoEncoder` + `mp4-muxer`) & `MediaRecorder`**: Full HD MP4 video recording directly from the WebGL canvas
