@@ -7818,10 +7818,16 @@
     const maxTexAnisotropy = Math.min(isMobileDevice ? 4 : 16, renderer.capabilities.getMaxAnisotropy() || 4);
     function getTexAnisotropy() { return maxTexAnisotropy; }
 
-    // Mini Environment Map Ruang Angkasa Prosedural (PMREM) sekali saat startup (0 ms runtime)
-    // Membuat cermin emas JWST, badan Parker/Voyager & asteroid logam 16 Psyche berkilau realistis
-    (function setupProceduralSpaceEnv() {
+    // Mini Environment Map Ruang Angkasa Prosedural (PMREM) sekali saat startup & saat WebGL context dipulihkan
+    // Membuat cermin emas JWST, badan Parker/Voyager/BepiColombo/MRO & asteroid logam 16 Psyche berkilau realistis
+    let isWebglContextLost = false;
+    let spaceEnvRT = null;
+    function rebuildProceduralSpaceEnv() {
       try {
+        if (spaceEnvRT) {
+          try { spaceEnvRT.dispose(); } catch (_) {}
+          spaceEnvRT = null;
+        }
         const ec = document.createElement('canvas');
         ec.width = 256;
         ec.height = 128;
@@ -7853,13 +7859,45 @@
         envTex.colorSpace = THREE.SRGBColorSpace;
         const pmrem = new THREE.PMREMGenerator(renderer);
         pmrem.compileEquirectangularShader();
-        const envRT = pmrem.fromEquirectangular(envTex);
-        scene.environment = envRT.texture;
+        spaceEnvRT = pmrem.fromEquirectangular(envTex);
+        scene.environment = spaceEnvRT.texture;
         scene.environmentIntensity = 0.42;
         envTex.dispose();
         pmrem.dispose();
       } catch (_) {}
-    })();
+    }
+    rebuildProceduralSpaceEnv();
+
+    // Pemulihan otomatis WebGL Context Lost (mencegah layar hitam permanen pasca rekaman panjang / reset driver GPU)
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      isWebglContextLost = true;
+      console.warn('WebGL context lost — menunggu pemulihan otomatis GPU...');
+      if (typeof wcRec !== 'undefined' && wcRec && !wcRec.stopping && typeof stopWcRecording === 'function') {
+        stopWcRecording();
+      }
+    }, false);
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      isWebglContextLost = false;
+      console.warn('WebGL context restored — membangun ulang RenderTarget & environment map...');
+      rebuildProceduralSpaceEnv();
+      try {
+        composer.renderTarget1.dispose();
+        composer.renderTarget2.dispose();
+        if (bloomPass) {
+          if (bloomPass.renderTargetBright) bloomPass.renderTargetBright.dispose();
+          if (Array.isArray(bloomPass.renderTargetsHorizontal)) bloomPass.renderTargetsHorizontal.forEach((rt) => rt.dispose());
+          if (Array.isArray(bloomPass.renderTargetsVertical)) bloomPass.renderTargetsVertical.forEach((rt) => rt.dispose());
+        }
+        if (smaaPass) {
+          if (smaaPass.edgesRT) smaaPass.edgesRT.dispose();
+          if (smaaPass.weightsRT) smaaPass.weightsRT.dispose();
+        }
+      } catch (_) {}
+      if (typeof _lastViewportKey !== 'undefined') _lastViewportKey = '';
+      if (typeof updateViewportSize === 'function') updateViewportSize();
+      if (typeof requestRenderFrames === 'function') requestRenderFrames(30);
+    }, false);
 
     // =========================================================================
     // 4. LATAR BELAKANG BINTANG & PITA GALAKSI BIMA SAKTI
@@ -17717,7 +17755,7 @@ transformed = vec3(
       canvasRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
 
       // Render sinkron 1 frame segera setelah setSize() agar tidak pernah ada jeda blackscreen saat Pause / keluar Fullscreen
-      if (typeof beltsInitialized !== 'undefined' && beltsInitialized) {
+      if (typeof beltsInitialized !== 'undefined' && beltsInitialized && !isWebglContextLost && !renderer.getContext().isContextLost()) {
         composer.render();
       }
       if (typeof requestRenderFrames === 'function') {
@@ -17955,6 +17993,48 @@ transformed = vec3(
       return null;
     }
 
+    // Penyimpanan blok 8 MB untuk StreamTarget mp4-muxer: mencegah lonjakan realokasi ArrayBuffer 512MB–1GB pada rekaman panjang 4–15+ menit
+    function createChunkedMp4Storage(blockSize = 8 * 1024 * 1024) {
+      let blocks = [];
+      let totalSize = 0;
+      return {
+        write(data, position) {
+          let srcOff = 0;
+          let pos = position;
+          let rem = data.byteLength;
+          while (rem > 0) {
+            const blkIdx = Math.floor(pos / blockSize);
+            const blkOff = pos - blkIdx * blockSize;
+            let blk = blocks[blkIdx];
+            if (!blk) {
+              blk = new Uint8Array(blockSize);
+              blocks[blkIdx] = blk;
+            }
+            const take = Math.min(rem, blockSize - blkOff);
+            blk.set(data.subarray(srcOff, srcOff + take), blkOff);
+            srcOff += take;
+            pos += take;
+            rem -= take;
+          }
+          if (pos > totalSize) totalSize = pos;
+        },
+        takeBuffers() {
+          const parts = [];
+          let remaining = totalSize;
+          for (let i = 0; remaining > 0; i++) {
+            const len = Math.min(blockSize, remaining);
+            const blk = blocks[i] || new Uint8Array(len);
+            const exact = len === blk.byteLength ? blk : blk.slice(0, len);
+            parts.push(exact.buffer);
+            remaining -= len;
+          }
+          blocks = [];
+          totalSize = 0;
+          return parts;
+        },
+      };
+    }
+
     function createWcEncoderWorker(muxerUrl, encoderConfig, w, h, fps) {
       if (typeof Worker === 'undefined' || location.protocol === 'file:') return Promise.resolve(null);
       return new Promise((resolve) => {
@@ -17974,20 +18054,69 @@ transformed = vec3(
         const timer = setTimeout(() => finish(null), 3500);
         try {
           const workerCode = `
+            const BLOCK_SIZE = 8 * 1024 * 1024;
+            let blocks = [];
+            let totalSize = 0;
+            let useStreamTarget = false;
             let muxer = null;
             let target = null;
             let encoder = null;
             let chunks = 0;
+            let stopping = false;
+            function writeBlock(data, position) {
+              let srcOff = 0;
+              let pos = position;
+              let rem = data.byteLength;
+              while (rem > 0) {
+                const blkIdx = Math.floor(pos / BLOCK_SIZE);
+                const blkOff = pos - blkIdx * BLOCK_SIZE;
+                let blk = blocks[blkIdx];
+                if (!blk) {
+                  blk = new Uint8Array(BLOCK_SIZE);
+                  blocks[blkIdx] = blk;
+                }
+                const take = Math.min(rem, BLOCK_SIZE - blkOff);
+                blk.set(data.subarray(srcOff, srcOff + take), blkOff);
+                srcOff += take;
+                pos += take;
+                rem -= take;
+              }
+              if (pos > totalSize) totalSize = pos;
+            }
+            function takeBuffers() {
+              const parts = [];
+              let remaining = totalSize;
+              for (let i = 0; remaining > 0; i++) {
+                const len = Math.min(BLOCK_SIZE, remaining);
+                const blk = blocks[i] || new Uint8Array(len);
+                const exact = len === blk.byteLength ? blk : blk.slice(0, len);
+                parts.push(exact.buffer);
+                remaining -= len;
+              }
+              blocks = [];
+              totalSize = 0;
+              return parts;
+            }
             self.onmessage = async (e) => {
               const msg = e.data;
               if (msg.type === 'init') {
                 try {
                   const mod = await import(msg.muxerUrl);
-                  target = new mod.ArrayBufferTarget();
+                  if (typeof mod.StreamTarget === 'function') {
+                    useStreamTarget = true;
+                    target = new mod.StreamTarget({
+                      onData: (data, position) => writeBlock(data, position),
+                      chunked: true,
+                      chunkSize: BLOCK_SIZE,
+                    });
+                  } else {
+                    useStreamTarget = false;
+                    target = new mod.ArrayBufferTarget();
+                  }
                   muxer = new mod.Muxer({
                     target,
                     video: { codec: 'avc', width: msg.w, height: msg.h, frameRate: msg.fps },
-                    fastStart: 'in-memory',
+                    fastStart: useStreamTarget ? false : 'in-memory',
                     firstTimestampBehavior: 'offset',
                   });
                   encoder = new VideoEncoder({
@@ -18004,24 +18133,35 @@ transformed = vec3(
               } else if (msg.type === 'frame') {
                 const frame = msg.frame;
                 try {
-                  if (encoder && encoder.state === 'configured') {
+                  if (!stopping && encoder && encoder.state === 'configured') {
                     encoder.encode(frame, { keyFrame: !!msg.keyFrame });
                   }
                 } finally {
                   try { frame.close(); } catch (_) {}
                 }
-                self.postMessage({ type: 'ack', queue: encoder ? encoder.encodeQueueSize : 0 });
+                if (!stopping) {
+                  self.postMessage({ type: 'ack', queue: encoder ? encoder.encodeQueueSize : 0 });
+                }
               } else if (msg.type === 'stop') {
+                stopping = true;
                 try {
                   if (encoder) {
                     if (encoder.state === 'configured') await encoder.flush();
                     if (encoder.state !== 'closed') encoder.close();
+                    encoder = null;
                   }
                   if (chunks === 0) throw new Error('Tidak ada frame yang berhasil dienkode');
                   muxer.finalize();
-                  const buf = target.buffer;
-                  self.postMessage({ type: 'done', ok: true, buffer: buf, chunks }, [buf]);
+                  const buffers = useStreamTarget ? takeBuffers() : [target.buffer];
+                  muxer = null;
+                  target = null;
+                  self.postMessage({ type: 'done', ok: true, buffers, chunks }, buffers);
                 } catch (err) {
+                  blocks = [];
+                  totalSize = 0;
+                  encoder = null;
+                  muxer = null;
+                  target = null;
                   self.postMessage({ type: 'done', ok: false, message: String(err) });
                 }
               }
@@ -18109,11 +18249,21 @@ transformed = vec3(
       } else {
         let mod;
         try { mod = await import(MP4_MUXER_URL); } catch (e) { console.warn('mp4-muxer gagal dimuat', e); return false; }
-        rec.target = new mod.ArrayBufferTarget();
+        if (typeof mod.StreamTarget === 'function') {
+          rec.chunkStorage = createChunkedMp4Storage(8 * 1024 * 1024);
+          rec.target = new mod.StreamTarget({
+            onData: (data, position) => rec.chunkStorage.write(data, position),
+            chunked: true,
+            chunkSize: 8 * 1024 * 1024,
+          });
+        } else {
+          rec.chunkStorage = null;
+          rec.target = new mod.ArrayBufferTarget();
+        }
         rec.muxer = new mod.Muxer({
           target: rec.target,
           video: { codec: 'avc', width: w, height: h, frameRate: fps },
-          fastStart: 'in-memory',
+          fastStart: rec.chunkStorage ? false : 'in-memory',
           firstTimestampBehavior: 'offset',
         });
         rec.encoder = new VideoEncoder({
@@ -18146,8 +18296,8 @@ transformed = vec3(
       const r = wcRec;
       if (!r || r.stopping || r.fatalError) return;
       if (r.worker) {
-        if (r.pendingFrames > 5 || r.workerQueue > 5) return;
-      } else if (!r.encoder || r.encoder.state !== 'configured' || r.encoder.encodeQueueSize > 5) {
+        if (r.pendingFrames > 3 || r.workerQueue > 3) return;
+      } else if (!r.encoder || r.encoder.state !== 'configured' || r.encoder.encodeQueueSize > 3) {
         return;
       }
 
@@ -18227,9 +18377,9 @@ transformed = vec3(
       setRecordingUI(false);
       recBtnText.textContent = uiStr('recSaving');
       try {
-        let outBuffer = null;
+        let outBuffers = null;
         if (r.worker) {
-          outBuffer = await new Promise((resolve, reject) => {
+          outBuffers = await new Promise((resolve, reject) => {
             let settled = false;
             const cleanup = () => {
               clearTimeout(stopTimer);
@@ -18240,7 +18390,8 @@ transformed = vec3(
               if (!e.data || e.data.type !== 'done' || settled) return;
               settled = true;
               cleanup();
-              if (e.data.ok && e.data.buffer) resolve(e.data.buffer);
+              if (e.data.ok && Array.isArray(e.data.buffers) && e.data.buffers.length > 0) resolve(e.data.buffers);
+              else if (e.data.ok && e.data.buffer) resolve([e.data.buffer]);
               else reject(new Error(e.data.message || 'Gagal menyelesaikan rekaman Worker'));
             };
             const onErr = (err) => {
@@ -18254,7 +18405,7 @@ transformed = vec3(
               settled = true;
               cleanup();
               reject(new Error('Timeout menyelesaikan rekaman Worker'));
-            }, 12000);
+            }, 30000);
             r.worker.addEventListener('message', onDone);
             r.worker.addEventListener('error', onErr);
             r.worker.postMessage({ type: 'stop' });
@@ -18266,16 +18417,21 @@ transformed = vec3(
           if (r.encoder.state !== 'closed') r.encoder.close();
           if (r.chunks === 0) throw new Error(r.fatalError || 'Tidak ada frame yang berhasil dienkode');
           r.muxer.finalize();
-          outBuffer = r.target.buffer;
+          outBuffers = r.chunkStorage ? r.chunkStorage.takeBuffers() : [r.target.buffer];
+          r.encoder = null;
+          r.muxer = null;
+          r.target = null;
+          r.chunkStorage = null;
         }
-        const blob = new Blob([outBuffer], { type: 'video/mp4' });
+        const blob = new Blob(outBuffers, { type: 'video/mp4' });
+        outBuffers = null;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
         a.href = url;
         a.download = `tata-surya-3d-${r.label}-${r.fps}fps-${stamp}.mp4`;
         a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
       } catch (e) {
         console.error('Gagal menyimpan rekaman', e);
         if (r.worker) { try { r.worker.terminate(); } catch (_) {} }
@@ -18284,7 +18440,12 @@ transformed = vec3(
       }
       wcRec = null;
       recBtnText.textContent = uiStr('recStart');
-      resetRecordingFrameToFull();
+      // Beri jeda singkat agar driver GPU melepas surface D3D11/encoder sebelum realokasi RenderTarget layar penuh
+      setTimeout(() => {
+        if (!wcRec && !(mediaRecorder && mediaRecorder.state === 'recording')) {
+          resetRecordingFrameToFull();
+        }
+      }, 180);
     }
 
     function toggleVideoRecording() {
@@ -19788,8 +19949,8 @@ transformed = vec3(
         const encReady = wcRec.worker || (wcRec.encoder && wcRec.encoder.state === 'configured');
         if (encReady) {
           const encFull = wcRec.worker
-            ? (wcRec.pendingFrames > 5 || wcRec.workerQueue > 5)
-            : (wcRec.encoder.encodeQueueSize > 5);
+            ? (wcRec.pendingFrames > 3 || wcRec.workerQueue > 3)
+            : (wcRec.encoder.encodeQueueSize > 3);
           if (encFull) return;
           if (wcRec.count > 0 && performance.now() + wcRec.frameMs * 0.28 < wcRec.nextCaptureMs) return;
         }
@@ -21505,8 +21666,10 @@ transformed = vec3(
         }
       }
 
-      composer.render();
-      captureRecordingFrame();
+      if (!isWebglContextLost && !renderer.getContext().isContextLost()) {
+        composer.render();
+        captureRecordingFrame();
+      }
     }
 
     // =========================================================================
