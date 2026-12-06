@@ -27,7 +27,7 @@ An interactive WebGL (**Three.js**) astronomy simulation that visualizes Kepleri
 
 | Heliocentric (`0°`) | Galactic Helical (`60.2°`) | Milky Way (`SBbc`) |
 | :---: | :---: | :---: |
-| ![Heliocentric Mode](assets/helio.png) | ![Galactic Helical Mode](assets/helix.png) | ![Milky Way Mode](assets/milky%20way.png) |
+| ![Heliocentric Mode](assets/helio.png) | ![Galactic Helical Mode](assets/helical.png) | ![Milky Way Mode](assets/milkyway.png) |
 
 ---
 
