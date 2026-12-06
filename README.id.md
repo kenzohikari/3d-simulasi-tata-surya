@@ -25,6 +25,10 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 
 > Transisi antar mode menggunakan **Spherical Log-Zoom**, kurva *sine-Hermite* yang sinkron dengan skala eksponensial, serta redaman kecepatan otomatis saat `Time Speed` tinggi agar perpindahan tetap mulus tanpa sentakan.
 
+| Mode Heliosentris (`0°`) | Mode Heliks Galaktik (`60,2°`) | Peta Bima Sakti (`SBbc`) |
+| :---: | :---: | :---: |
+| ![Mode Heliosentris](assets/helio.png) | ![Mode Heliks Galaktik](assets/helix.png) | ![Mode Bima Sakti](assets/milky%20way.png) |
+
 ---
 
 ## ✨ Fitur Utama

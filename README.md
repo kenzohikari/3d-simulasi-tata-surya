@@ -25,6 +25,10 @@ An interactive WebGL (**Three.js**) astronomy simulation that visualizes Kepleri
 
 > Mode transitions use **Spherical Log-Zoom** and a *sine-Hermite* easing curve synced to exponential scale shifts, with automatic speed damping during high `Time Speed` for smooth, jerk-free camera motion.
 
+| Heliocentric (`0°`) | Galactic Helical (`60.2°`) | Milky Way (`SBbc`) |
+| :---: | :---: | :---: |
+| ![Heliocentric Mode](assets/helio.png) | ![Galactic Helical Mode](assets/helix.png) | ![Milky Way Mode](assets/milky%20way.png) |
+
 ---
 
 ## ✨ Key Features
