@@ -8,6 +8,15 @@
 ![Bilingual](https://img.shields.io/badge/Language-ID%20%2F%20EN-10b981?style=flat-square)
 ![Video Recorder](https://img.shields.io/badge/Recorder-WebCodecs%20MP4-f43f5e?style=flat-square)
 
+![Mode Heliosentris (0°)](assets/helio.png)
+*Mode Heliosentris (`0°`) — Tata Surya klasik dengan bidang ekliptika datar*
+
+![Mode Heliks Galaktik (60,2°)](assets/helical.png)
+*Mode Heliks Galaktik (`60,2°`) — Lintasan pusaran heliks 3D melintasi ruang antarbintang*
+
+![Peta Galaksi Bima Sakti (SBbc)](assets/milkyway.png)
+*Peta Galaksi Bima Sakti (`SBbc`) — Hingga 75.000 bintang & 7 galaksi satelit*
+
 Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasikan mekanika orbit Keplerian dari skala Tata Surya hingga struktur Galaksi Bima Sakti secara *real-time* dalam dua bahasa (**Indonesia / English**). Dilengkapi tekstur permukaan dan *shader* atmosfer prosedural, Bumi hybrid vektor dengan awan siklon & aurora, 8 planet utama, 10 planet katai, 35 satelit alami, 4 komet berekor ganda, **11 wahana antariksa ikonik**, ribuan objek sabuk asteroid & TNO dengan zona bebas tabrakan, **mode Perbandingan Ukuran (*Size Lineup*) interaktif**, serta peta 3D Galaksi Bima Sakti.
 
 🔗 **Live Demo:** https://kenzohikari.github.io/3d-simulasi-tata-surya/
@@ -24,10 +33,6 @@ Simulasi astronomi interaktif berbasis WebGL (**Three.js**) yang memvisualisasik
 3. **🌌 Mode Peta Galaksi Bima Sakti (SBbc):** Simulasi hingga 75.000 bintang yang berotasi diferensial seperti pusaran air dengan gelombang kepadatan 4 lengan spiral utama (*Perseus, Scutum-Centaurus, Sagittarius-Carina, Norma*), *Orion-Cygnus Spur*, lubang hitam supermasif *Sagittarius A\**, gugus bola *Omega Centauri*, serta 7 galaksi satelit (*LMC, SMC, Sagitarius, Sculptor, Draco, Ursa Minor, Fornax*) dengan kontrol tampil/sembunyi terpisah.
 
 > Transisi antar mode menggunakan **Spherical Log-Zoom**, kurva *sine-Hermite* yang sinkron dengan skala eksponensial, serta redaman kecepatan otomatis saat `Time Speed` tinggi agar perpindahan tetap mulus tanpa sentakan.
-
-| Mode Heliosentris (`0°`) | Mode Heliks Galaktik (`60,2°`) | Peta Bima Sakti (`SBbc`) |
-| :---: | :---: | :---: |
-| ![Mode Heliosentris](assets/helio.png) | ![Mode Heliks Galaktik](assets/helical.png) | ![Mode Bima Sakti](assets/milkyway.png) |
 
 ---
 
@@ -110,3 +115,16 @@ Proyek ini berbentuk **single-file HTML** tanpa proses *build* atau instalasi de
 * **TopoJSON (`world-atlas@2/countries-110m`)**: Data batas negara & garis pantai Bumi dengan decoder *zero-dependency* dan *fallback* prosedural
 * **Tailwind CSS**: Tata letak antarmuka HUD responsif bergaya **iOS Liquid Glass** (*UISlider*, *UISwitch*, *segmented control*, *inset cards*) memakai **SF Pro / SF Mono** native di Apple dan *fallback* **Inter / JetBrains Mono** di Desktop, Mobile Portrait & Landscape
 * **WebCodecs (`VideoEncoder` + `mp4-muxer`) & `MediaRecorder`**: Perekaman video MP4 langsung dari kanvas WebGL beresolusi Full HD
+
+---
+
+## 📚 Referensi Ilmiah
+
+* **NASA JPL Solar System Dynamics (SSD) & Horizons:** Elemen orbit J2000, periode rotasi, kemiringan sumbu, serta parameter fisik planet, satelit alami, asteroid utama, dan komet.
+* **IAU Minor Planet Center (MPC):** Klasifikasi planet katai/TNO (termasuk grup Plutino, Cubewano, Scattered Disc, dan Sednoid) serta pembaruan jumlah satelit resmi (Saturnus `274`, Uranus `29`, Jupiter `95`).
+* **NASA / ESA / JAXA Mission Archives:** Data teknis wahana, lintasan, dan status misi terkini (*Parker Solar Probe, BepiColombo MPO & Mio, JWST, ISS, MRO, Juno, Cassini–Huygens, New Horizons, Voyager 1 & 2*).
+* **GRAVITY Collaboration, Event Horizon Telescope (EHT) & ESA Gaia:** Parameter massa dan horizon peristiwa *Sagittarius A\**, struktur spiral *SBbc* Bima Sakti, serta kinematika orbit Matahari di *Orion–Cygnus Spur*.
+* **IAU & Katalog Hipparcos–Gaia:** Proyeksi koordinat langit (RA/Dec) dan magnitudo tampak bintang-bintang utama pada 12 rasi bintang.
+
+> [!NOTE]
+> **Catatan Skala Visual:** Demi keterbacaan di satu kanvas 3D, jarak orbit luar serta eksentrisitas ekstrem (seperti komet, Sedna, dan wahana antar-bintang) dikompresi secara visual, sedangkan seluruh angka pada panel telemetri dan rasio diameter di mode **Perbandingan Ukuran (*Size Lineup*)** merujuk pada data astrofisika sebenarnya.

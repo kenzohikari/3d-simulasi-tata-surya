@@ -8,6 +8,15 @@
 ![Bilingual](https://img.shields.io/badge/Language-EN%20%2F%20ID-10b981?style=flat-square)
 ![Video Recorder](https://img.shields.io/badge/Recorder-WebCodecs%20MP4-f43f5e?style=flat-square)
 
+![Heliocentric Mode (0°)](assets/helio.png)
+*Heliocentric Mode (`0°`) — Classic Solar System on a flat ecliptic plane*
+
+![Galactic Helical Mode (60.2°)](assets/helical.png)
+*Galactic Helical Mode (`60.2°`) — 3D helical trajectories through interstellar space*
+
+![Milky Way Galaxy Map (SBbc)](assets/milkyway.png)
+*Milky Way Galaxy Map (`SBbc`) — Up to 75,000 stars & 7 satellite dwarf galaxies*
+
 An interactive WebGL (**Three.js**) astronomy simulation that visualizes Keplerian orbital mechanics from the Solar System scale up to the Milky Way Galaxy in real time, with full bilingual support (**English / Indonesian**). Features procedural surface textures and atmospheric shaders, a hybrid vector Earth with cyclone clouds and auroras, 8 major planets, 10 dwarf planets, 35 natural satellites, 4 double-tailed comets, **11 iconic spacecraft**, thousands of Asteroid Belt and TNO bodies with collision-free clearance zones, an **interactive Size Lineup comparison mode**, and a 3D Milky Way Galaxy map.
 
 🔗 **Live Demo:** https://kenzohikari.github.io/3d-simulasi-tata-surya/
@@ -24,10 +33,6 @@ An interactive WebGL (**Three.js**) astronomy simulation that visualizes Kepleri
 3. **🌌 Milky Way Galaxy Map Mode (SBbc):** Simulates up to 75,000 stars in differential rotation with density-wave shading across 4 main spiral arms (*Perseus, Scutum-Centaurus, Sagittarius-Carina, Norma*), the *Orion-Cygnus Spur*, the supermassive black hole *Sagittarius A\**, the *Omega Centauri* globular cluster, and 7 satellite dwarf galaxies (*LMC, SMC, Sagittarius dSph, Sculptor, Draco, Ursa Minor, Fornax*) with independent visibility toggles.
 
 > Mode transitions use **Spherical Log-Zoom** and a *sine-Hermite* easing curve synced to exponential scale shifts, with automatic speed damping during high `Time Speed` for smooth, jerk-free camera motion.
-
-| Heliocentric (`0°`) | Galactic Helical (`60.2°`) | Milky Way (`SBbc`) |
-| :---: | :---: | :---: |
-| ![Heliocentric Mode](assets/helio.png) | ![Galactic Helical Mode](assets/helical.png) | ![Milky Way Mode](assets/milkyway.png) |
 
 ---
 
@@ -110,3 +115,16 @@ This project is a **single-file HTML** application with no build step or local p
 * **TopoJSON (`world-atlas@2/countries-110m`)**: Earth borders & coastlines with a zero-dependency decoder and procedural fallback
 * **Tailwind CSS**: Responsive **iOS Liquid Glass** HUD layout (*UISlider*, *UISwitch*, *segmented controls*, *inset cards*) with native **SF Pro / SF Mono** on Apple devices and **Inter / JetBrains Mono** fallback across Desktop, Mobile Portrait & Landscape
 * **WebCodecs (`VideoEncoder` + `mp4-muxer`) & `MediaRecorder`**: Full HD MP4 video recording directly from the WebGL canvas
+
+---
+
+## 📚 Scientific References
+
+* **NASA JPL Solar System Dynamics (SSD) & Horizons:** J2000 orbital elements, rotation periods, axial tilts, and physical parameters for planets, natural satellites, major asteroids, and comets.
+* **IAU Minor Planet Center (MPC):** Dwarf planet and TNO classifications (Plutinos, Cubewanos, Scattered Disc, Sednoids) and confirmed natural satellite counts (Saturn `274`, Uranus `29`, Jupiter `95`).
+* **NASA / ESA / JAXA Mission Archives:** Spacecraft geometry specs, trajectories, and current mission status (*Parker Solar Probe, BepiColombo MPO & Mio, JWST, ISS, MRO, Juno, Cassini–Huygens, New Horizons, Voyager 1 & 2*).
+* **GRAVITY Collaboration, Event Horizon Telescope (EHT) & ESA Gaia:** *Sagittarius A\** mass and event horizon parameters, *SBbc* Milky Way spiral structure, and Solar kinematics in the *Orion–Cygnus Spur*.
+* **IAU & Hipparcos–Gaia Star Catalog:** Real sky coordinates (RA/Dec) and apparent magnitudes for the primary stars across all 12 constellations.
+
+> [!NOTE]
+> **Visual Scale Note:** For readability within a single 3D viewport, outer orbital distances and extreme eccentricities (such as comets, Sedna, and interstellar probes) are visually compressed, while all telemetry panel figures and diameter ratios in **Size Lineup** mode reflect real astrophysical measurements.
