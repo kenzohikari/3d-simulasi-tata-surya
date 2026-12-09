@@ -2576,6 +2576,24 @@
         <span>Mulai Rekam</span>
       </button>
     </div>
+    <div id="rec-orbits-row" class="pt-1 border-t border-white/[0.08]">
+      <button
+        id="btn-toggle-rec-orbits"
+        type="button"
+        title="Ikut rekam garis orbit yang sedang aktif di Lapisan &amp; Tampilan"
+        class="ios-switch-row w-full font-medium flex items-center justify-between gap-2 cursor-pointer"
+      >
+        <span class="flex items-center gap-1.5 min-w-0">
+          <svg class="w-3.5 h-3.5 aura-ink shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-24 12 12)" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="rec-orbits-label" class="truncate">Garis Orbit</span>
+        </span>
+        <span id="rec-orbits-pill" role="switch" aria-checked="false" class="shrink-0"></span>
+      </button>
+      <p id="rec-orbits-hint" class="mt-1 px-0.5 text-[9.5px] leading-tight text-slate-400">Ikut rekam garis orbit yang aktif di lapisan.</p>
+    </div>
     <div id="rec-locked-row" class="pt-1 border-t border-white/[0.08]">
       <button
         id="btn-toggle-rec-locked"
@@ -8506,6 +8524,9 @@
         recLockedLbl: 'Anti-Drop (Kunci FPS)',
         recLockedTitle: 'Anti-Drop (Kunci FPS): paksa 0 frame drop & tempo stabil 100% di video MP4 (preview melambat sedikit saat GPU padat)',
         recLockedHint: 'Preview sedikit melambat saat GPU berat agar MP4 bebas patah.',
+        recOrbitsLbl: 'Garis Orbit',
+        recOrbitsTitle: 'Ikut rekam garis orbit yang sedang aktif di Lapisan & Tampilan',
+        recOrbitsHint: 'Ikut rekam garis orbit yang aktif di lapisan.',
         recUnsupported: 'Browser ini belum mendukung perekaman kanvas WebGL secara langsung.',
         recFailed: 'Gagal menyimpan rekaman. Coba FPS 30 atau mode Layar.',
         ctrlPanelTitle: 'Kontrol Simulasi',
@@ -8768,6 +8789,9 @@
         recLockedLbl: 'Anti-Drop (Lock FPS)',
         recLockedTitle: 'Anti-Drop (Lock FPS): forces 0 dropped frames & exact playback pace in MP4 (live preview slows slightly under heavy GPU load)',
         recLockedHint: 'Preview may slow under heavy GPU load so MP4 stays stutter-free.',
+        recOrbitsLbl: 'Orbit Lines',
+        recOrbitsTitle: 'Include active orbit lines from Layers & Display in the recording',
+        recOrbitsHint: 'Include active orbit lines from layers in the video.',
         recUnsupported: 'This browser does not support direct WebGL canvas recording.',
         recFailed: 'Failed to save recording. Try 30 FPS or Screen aspect mode.',
         ctrlPanelTitle: 'Simulation Controls',
@@ -18713,16 +18737,17 @@ transformed = vec3(
 
     function syncAllOrbitLinesVisibility() {
       const recHide = isRecording || state.lineupMode;
+      const recHideOrbits = (isRecording && !recordShowOrbits) || state.lineupMode;
       const astVis = syncAsteroidLayerVisibility();
-      majorOrbitLines.forEach((line) => (line.visible = !recHide && state.layers.planets && state.layers.orbits));
-      tnoOrbitLines.forEach((line) => (line.visible = !recHide && state.layers.dwarfPlanets && state.layers.tnoOrbits));
-      moonOrbitLines.forEach((line) => (line.visible = !recHide && state.layers.moons && state.layers.moonOrbits));
-      asteroidOrbitLines.forEach((line) => (line.visible = !recHide && astVis && state.layers.asteroidOrbits));
-      kuiperNamedOrbitLines.forEach((line) => (line.visible = !recHide && astVis && state.layers.asteroidOrbits));
-      cometOrbitLines.forEach((line) => (line.visible = !recHide && state.layers.comets && state.layers.cometOrbits));
-      spacecraftOrbitLines.forEach((line) => (line.visible = !recHide && state.layers.spacecraft && state.layers.spacecraftOrbits));
-      if (galacticOrbitLine) galacticOrbitLine.visible = !recHide && state.showGalacticOrbit;
-      satelliteOrbitLines.forEach((l) => (l.visible = !recHide && state.showSatGalaxyOrbits));
+      majorOrbitLines.forEach((line) => (line.visible = !recHideOrbits && state.layers.planets && state.layers.orbits));
+      tnoOrbitLines.forEach((line) => (line.visible = !recHideOrbits && state.layers.dwarfPlanets && state.layers.tnoOrbits));
+      moonOrbitLines.forEach((line) => (line.visible = !recHideOrbits && state.layers.moons && state.layers.moonOrbits));
+      asteroidOrbitLines.forEach((line) => (line.visible = !recHideOrbits && astVis && state.layers.asteroidOrbits));
+      kuiperNamedOrbitLines.forEach((line) => (line.visible = !recHideOrbits && astVis && state.layers.asteroidOrbits));
+      cometOrbitLines.forEach((line) => (line.visible = !recHideOrbits && state.layers.comets && state.layers.cometOrbits));
+      spacecraftOrbitLines.forEach((line) => (line.visible = !recHideOrbits && state.layers.spacecraft && state.layers.spacecraftOrbits));
+      if (galacticOrbitLine) galacticOrbitLine.visible = !recHideOrbits && state.showGalacticOrbit;
+      satelliteOrbitLines.forEach((l) => (l.visible = !recHideOrbits && state.showSatGalaxyOrbits));
       if (constellationsGroup) {
         const showC = !recHide && state.layers.constellations && state.mode !== 'galaxy';
         constellationsGroup.visible = showC;
@@ -19604,6 +19629,7 @@ transformed = vec3(
     let recordFps = 60;
     let recordAspect = 'full'; // 'full' | '16:9' | '9:16'
     let recordLockedStep = false; // Anti-Drop (Locked-Step WebCodecs): tiap 1 frame render memajukan simulasi tepat 1/recordFps detik
+    let recordShowOrbits = false; // Opsi A: ikut tampilkan garis orbit yang sedang aktif di lapisan saat merekam video
     let mediaRecorder = null;
     let isRecording = false;
     let recordedChunks = [];
@@ -19935,6 +19961,22 @@ transformed = vec3(
         });
       });
     });
+
+    const btnToggleRecOrbits = document.getElementById('btn-toggle-rec-orbits');
+    const recOrbitsPill = document.getElementById('rec-orbits-pill');
+    function syncRecOrbitsToggleUI() {
+      const on = !!recordShowOrbits;
+      if (btnToggleRecOrbits) btnToggleRecOrbits.classList.toggle('active', on);
+      if (recOrbitsPill) recOrbitsPill.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    if (btnToggleRecOrbits) {
+      btnToggleRecOrbits.addEventListener('click', () => {
+        recordShowOrbits = !recordShowOrbits;
+        syncRecOrbitsToggleUI();
+        if (typeof syncAllOrbitLinesVisibility === 'function') syncAllOrbitLinesVisibility();
+      });
+    }
+    syncRecOrbitsToggleUI();
 
     const recLockedRow = document.getElementById('rec-locked-row');
     const btnToggleRecLocked = document.getElementById('btn-toggle-rec-locked');
@@ -20723,6 +20765,8 @@ transformed = vec3(
           const isSelected = b.dataset.fps === '60';
           b.classList.toggle('active', isSelected);
         });
+        recordShowOrbits = false;
+        syncRecOrbitsToggleUI();
         recordLockedStep = false;
         syncRecLockedToggleUI();
       }
@@ -23088,7 +23132,7 @@ transformed = vec3(
         if (!lineupExit.moonsRevealed && xt >= 0.45) {
           lineupExit.moonsRevealed = true;
           moonGroups.forEach((g) => (g.visible = !!state.layers.moons));
-          moonOrbitLines.forEach((l) => (l.visible = !isRecording && !!state.layers.moons && !!state.layers.moonOrbits));
+          moonOrbitLines.forEach((l) => (l.visible = !(isRecording && !recordShowOrbits) && !!state.layers.moons && !!state.layers.moonOrbits));
         }
 
         if (xt >= 1) {
@@ -23097,7 +23141,7 @@ transformed = vec3(
           if (!lineupExit.moonsRevealed) {
             lineupExit.moonsRevealed = true;
             moonGroups.forEach((g) => (g.visible = !!state.layers.moons));
-            moonOrbitLines.forEach((l) => (l.visible = !isRecording && !!state.layers.moons && !!state.layers.moonOrbits));
+            moonOrbitLines.forEach((l) => (l.visible = !(isRecording && !recordShowOrbits) && !!state.layers.moons && !!state.layers.moonOrbits));
           }
           if (sunTiltGroup) {
             sunTiltGroup.position.set(0, 0, 0);
@@ -25013,6 +25057,12 @@ transformed = vec3(
       const quickRecStartSpan = document.querySelector('#btn-quick-rec-start span:last-child');
       if (quickRecStartSpan) quickRecStartSpan.textContent = uiStr('recStart');
       if (recBtnText && !isRecording) recBtnText.textContent = uiStr('recStart');
+      const recOrbitsLblEl = document.getElementById('rec-orbits-label');
+      if (recOrbitsLblEl) recOrbitsLblEl.textContent = uiStr('recOrbitsLbl');
+      const recOrbitsHintEl = document.getElementById('rec-orbits-hint');
+      if (recOrbitsHintEl) recOrbitsHintEl.textContent = uiStr('recOrbitsHint');
+      if (btnToggleRecOrbits) btnToggleRecOrbits.title = uiStr('recOrbitsTitle');
+      if (typeof syncRecOrbitsToggleUI === 'function') syncRecOrbitsToggleUI();
       const recLockedLblEl = document.getElementById('rec-locked-label');
       if (recLockedLblEl) recLockedLblEl.textContent = uiStr('recLockedLbl');
       const recLockedHintEl = document.getElementById('rec-locked-hint');
