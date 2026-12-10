@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#03050a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23111319'/%3E%3Cstop offset='100%25' stop-color='%23020305'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='55%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='url(%23bg)' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cg fill='none'%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.6' stroke='%23f1f5f9' stroke-opacity='0.90' stroke-width='1.75' transform='rotate(-24 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.6' stroke='%23cbd5e1' stroke-opacity='0.50' stroke-width='1.45' transform='rotate(34 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='6.5' fill='url(%23sun)' opacity='0.55'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23fde68a'/%3E%3Ccircle cx='26.4' cy='11.4' r='2.1' fill='%23f8fafc' stroke='%23cbd5e1' stroke-width='0.6'/%3E%3C/svg%3E" />
-  <title>Simulasi Interaktif Tata Surya & Galaksi</title>
-  <meta name="description" content="Eksplorasi 3D Tata Surya & Galaksi Bima Sakti secara real-time: 8 planet, 10 planet katai, 35 satelit, 11 wahana antariksa, 9.800 objek sabuk asteroid GPU, serta mode Heliosentris, Heliks 60°, & Bima Sakti." />
+  <title>Interactive 3D Solar System & Milky Way Simulation</title>
+  <meta name="description" content="Explore the Solar System & Milky Way in 3D, in real time: 8 planets, 10 dwarf planets, 35 moons, 11 spacecraft, and a 9,800-object asteroid belt. Jelajahi Tata Surya & Bima Sakti dalam 3D." />
   <link rel="canonical" href="https://kenzohikari.github.io/3d-simulasi-tata-surya/" />
 
   <!-- Meta tag pratinjau tautan (Threads, WhatsApp, X/Twitter, Discord & Open Graph) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Simulasi Interaktif Tata Surya & Galaksi" />
-  <meta property="og:title" content="Simulasi Interaktif Tata Surya & Bima Sakti 3D" />
-  <meta property="og:description" content="Eksplorasi 3D Tata Surya & Galaksi Bima Sakti secara real-time: 8 planet, 10 planet katai, 35 satelit, 11 wahana antariksa, 9.800 sabuk asteroid GPU, serta mode Heliosentris, Heliks 60°, & Bima Sakti." />
+  <meta property="og:site_name" content="Interactive 3D Solar System & Milky Way Simulation" />
+  <meta property="og:title" content="Interactive 3D Solar System & Milky Way Simulation" />
+  <meta property="og:description" content="Explore the Solar System & Milky Way in 3D, in real time: 8 planets, 10 dwarf planets, 35 moons, 11 spacecraft, and a 9,800-object asteroid belt. Jelajahi Tata Surya & Bima Sakti dalam 3D." />
   <meta property="og:url" content="https://kenzohikari.github.io/3d-simulasi-tata-surya/" />
   <meta property="og:image" content="https://kenzohikari.github.io/3d-simulasi-tata-surya/og-preview.png" />
   <meta property="og:image:secure_url" content="https://kenzohikari.github.io/3d-simulasi-tata-surya/og-preview.png" />
@@ -25,8 +25,8 @@
   <meta property="og:locale:alternate" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Simulasi Interaktif Tata Surya & Bima Sakti 3D" />
-  <meta name="twitter:description" content="Eksplorasi 3D Tata Surya & Galaksi Bima Sakti secara real-time: 8 planet, 10 planet katai, 35 satelit, 11 wahana antariksa, 9.800 sabuk asteroid GPU, serta mode Heliosentris, Heliks 60°, & Bima Sakti." />
+  <meta name="twitter:title" content="Interactive 3D Solar System & Milky Way Simulation" />
+  <meta name="twitter:description" content="Explore the Solar System & Milky Way in 3D, in real time: 8 planets, 10 dwarf planets, 35 moons, 11 spacecraft, and a 9,800-object asteroid belt. Jelajahi Tata Surya & Bima Sakti dalam 3D." />
   <meta name="twitter:image" content="https://kenzohikari.github.io/3d-simulasi-tata-surya/og-preview.png" />
   <meta name="twitter:image:alt" content="Tampilan 3D Saturnus, cincin es, wahana Cassini, dan Neptunus pada Simulasi Interaktif Tata Surya & Bima Sakti" />
 
@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
 
+  <!-- ===== BAGIAN: HEAD_TAILWIND_CDN ===== -->
   <!-- Tailwind CSS untuk tata letak HUD responsif -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
@@ -52,6 +53,7 @@
     };
   </script>
 
+  <!-- ===== BAGIAN: CSS_HUD_STYLE ===== -->
   <style>
     * {
       box-sizing: border-box;
@@ -107,6 +109,7 @@
       --aura-ink-rgb: var(--aura-light-ink-rgb);
     }
 
+    /* ===== BAGIAN: CSS_KACA_OBSIDIAN_DASAR ===== */
     /* Clear Obsidian Crystal Glass (Jernih + Hitam Pekat) */
     .glass-panel {
       background:
@@ -236,6 +239,29 @@
       body.dock-hidden #aa-badge {
         right: 0.75rem;
       }
+    }
+
+    /* Selama Tur Sinematik (semua ukuran layar): semua HUD disembunyikan kecuali banner tur + tombol stop
+       (badge rekam #floating-rec-badge sengaja tidak disentuh agar rekaman tetap bisa dihentikan) */
+    #top-hud, #left-control-panel, #telemetry-drawer, #quick-rec-panel, #follow-cam-popup {
+      transition: opacity 0.22s ease, visibility 0s linear 0s;
+    }
+    body.tour-active :is(#top-hud, #left-control-panel, #telemetry-drawer, #quick-rec-panel, #follow-cam-popup) {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s !important;
+    }
+    body.tour-active :is(#bottom-status-row, #fps-badge, #aa-badge, #bottom-dock-panel, #follow-cam-bar,
+      #nasa-time-bar, #ruler-bar, #lineup-nav-bar, #constellation-nav-bar) {
+      display: none !important;
+    }
+    /* Banner tur tetap tampil walau panel sempat terbuka di HP (menang atas body.dock-hidden #tour-banner) */
+    html body.tour-active #tour-banner {
+      transform: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
     }
 
     /* Auto-hide dock bawah di HP saat panel Kontrol / Telemetri terbuka */
@@ -411,6 +437,7 @@
       background: rgba(255, 255, 255, 0.38);
     }
 
+    /* ===== BAGIAN: CSS_SLIDER_RANGE ===== */
     /* Range Sliders (Balanced Circular Thumb + Centered/Filled Track & Stop Dots) */
     input[type="range"].space-slider {
       -webkit-appearance: none;
@@ -491,6 +518,7 @@
       box-shadow: 0 0 0 2px rgba(8, 10, 15, 0.86), 0 0 14px rgba(var(--aura-border-rgb), 0.72);
     }
 
+    /* ===== BAGIAN: CSS_LABEL_3D_PROYEKSI ===== */
     /* 3D Projected HTML Labels */
     #labels-layer {
       position: fixed;
@@ -847,6 +875,7 @@
     #search-modal .search-row:active {
       transform: scale(0.975) !important;
     }
+    /* ===== BAGIAN: CSS_PILL_KAMERA ===== */
     /* Expandable Floating Circular Camera Pill (SMBH-inspired icon-only capsule) */
     @keyframes followPopUpIn {
       from { opacity: 0; transform: translateX(-50%) scale(0.90) translateY(8px); }
@@ -988,6 +1017,7 @@
         0 12px 18px -13px rgba(0, 0, 0, 0.72) !important;
     }
 
+    /* ===== BAGIAN: CSS_KONTROL_WAKTU_NASA ===== */
     /* Kontrol Waktu Gaya NASA Eyes (Arc Jog-Shuttle + LIVE + Rewind) */
     @keyframes nasaTimePopIn {
       from { opacity: 0; transform: scale(0.94) translateY(8px); }
@@ -1320,6 +1350,7 @@
     }
     #btn-auto-tour svg { color: rgb(var(--aura-ink-rgb)) !important; }
 
+    /* ===== BAGIAN: CSS_TOKEN_CRYSTAL_TERPADU ===== */
     /* Token Crystal Terpadu untuk Seluruh Tombol, Ikon, Badge & Sorotan HUD */
     .aura-ink { color: rgb(var(--aura-ink-rgb)) !important; }
     .aura-dot { background-color: rgb(var(--aura-rgb)) !important; }
@@ -1516,6 +1547,7 @@
       transform: translateX(12px);
     }
 
+    /* ===== BAGIAN: CSS_PERFORMA_BLUR_PERANGKAT ===== */
     /* Perangkat sentuh: blur dibuat lebih ringan */
     @media (hover: none) and (pointer: coarse) {
       .glass-panel,
@@ -1594,6 +1626,7 @@
       background: linear-gradient(155deg, rgba(7, 9, 13, 0.84) 0%, rgba(2, 3, 5, 0.92) 100%) !important;
     }
   
+    /* ===== BAGIAN: CSS_ANIMASI_PANEL_MODAL ===== */
     /* Animasi panel navigasi atas (konsisten dengan Search/Help: cepat, halus tanpa overshoot; tetap pertahankan blur kaca) */
     #left-control-panel, #telemetry-drawer, #quick-rec-panel {
       transition:
@@ -1782,6 +1815,21 @@
     html[data-theme="light"] #bottom-dock-panel.sheet-collapsed #ctrl-sheet-toggle-bar {
       border-bottom-color: rgba(15, 23, 42, 0.12) !important;
     }
+    /* Bar dock: mode aktif saat panel tertutup, judul "Kontrol Simulasi" saat panel terbuka */
+    #bottom-dock-panel:not(.sheet-collapsed) #header-mode-badge {
+      display: none;
+    }
+    #bottom-dock-panel.sheet-collapsed #ctrl-sheet-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     #bottom-dock-panel:not(.sheet-collapsed) #btn-sheet-quick-play {
       display: none !important;
     }
@@ -1855,6 +1903,7 @@
       #search-modal.hidden > div, #help-modal.hidden > div { transform: none; }
     }
 
+    /* ===== BAGIAN: CSS_MODE_LINEUP_DAN_LIGHT_HUD ===== */
     /* Mode Perbandingan Ukuran (Size Lineup) */
     .lineup-ratio-tag {
       font-family: "SF Mono", SFMono-Regular, Menlo, "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -2319,6 +2368,7 @@
     }
   </style>
 
+  <!-- ===== BAGIAN: IMPORTMAP_THREEJS ===== -->
   <!-- ES Module Import Map untuk Three.js dan Addons -->
   <script type="importmap">
     {
@@ -2330,6 +2380,7 @@
   </script>
 </head>
 <body>
+  <!-- ===== BAGIAN: HTML_LOADING_CANVAS_LABEL ===== -->
   <!-- Layar Pemuatan Awal -->
   <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#03050a] transition-opacity duration-700">
     <div class="relative w-20 h-20 mb-5 flex items-center justify-center">
@@ -2376,6 +2427,7 @@
     <span>Tampilkan HUD (H)</span>
   </button>
 
+  <!-- ===== BAGIAN: HTML_HEADER_ATAS ===== -->
   <!-- HEADER ATAS -->
   <header id="top-hud" class="hud-element fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 pointer-events-none flex items-start justify-between gap-2">
     <div id="top-hud-left" class="flex flex-col items-center sm:items-start gap-2 shrink-0 sm:min-w-0 sm:shrink">
@@ -2410,7 +2462,6 @@
       <div class="hidden sm:block min-w-0">
         <div class="flex items-center gap-2 min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none truncate">Simulasi Interaktif Tata Surya &amp; Galaksi</h1>
-          <button id="header-mode-badge" title="Ganti Mode Simulasi (M)" class="hidden sm:inline-block shrink-0 whitespace-nowrap text-[10px] font-mono px-2 py-0.5 rounded-full aura-badge border transition cursor-pointer">HELIOSENTRIS</button>
         </div>
         <p id="header-subtitle" class="text-[11px] text-slate-400 mt-0.5 hidden lg:block max-w-[385px] 2xl:max-w-none truncate">8 Planet • 10 Planet Katai • 35 Satelit • Sabuk Kuiper &amp; Scattered Disc</p>
       </div>
@@ -2613,6 +2664,7 @@
     </div>
   </div>
 
+  <!-- ===== BAGIAN: HTML_PANEL_NAVIGASI_KIRI ===== -->
   <!-- PANEL NAVIGASI OBJEK KIRI: Kategori, Daftar Benda Langit & Satelit Alami -->
   <aside
     id="left-control-panel"
@@ -2678,6 +2730,7 @@
     </div>
   </aside>
 
+  <!-- ===== BAGIAN: HTML_PANEL_TELEMETRI_KANAN ===== -->
   <!-- PANEL TELEMETRI & INFORMASI KANAN -->
   <aside
     id="telemetry-drawer"
@@ -2824,6 +2877,7 @@
     </div>
   </aside>
 
+  <!-- ===== BAGIAN: HTML_DOCK_BAWAH ===== -->
   <!-- DOCK BAWAH: Indikator FPS + Banner Tur + Bilah Sudut Kamera + Navigasi Kategori & Satelit -->
   <footer id="bottom-hud" class="hud-element fixed bottom-0 left-0 right-0 z-20 p-2.5 sm:p-3.5 sm:pb-[70px] pointer-events-none flex flex-col items-center gap-2">
     <!-- Baris Status Kinerja (FPS & Anti-Aliasing): kiri/kanan di atas dock pada mobile, pojok kiri & kanan bawah pada desktop -->
@@ -2860,15 +2914,25 @@
     <!-- BANNER CAPTION TUR SINEMATIK OTOMATIS -->
     <div
       id="tour-banner"
-      class="hidden w-[92vw] max-w-xl glass-panel aura-panel-ring px-4 py-2 text-center pointer-events-auto"
+      class="hidden relative w-[92vw] max-w-xl glass-panel aura-panel-ring px-4 py-3 text-center pointer-events-auto"
     >
-      <div class="flex items-center justify-center gap-2 text-[10px] font-mono uppercase tracking-widest aura-ink">
-        <span class="w-2 h-2 rounded-full aura-dot animate-ping"></span>
-        <span id="tour-step-label">TUR SINEMATIK • BAB 1/14</span>
+      <div class="flex items-center justify-center gap-2 text-[10px] font-mono uppercase tracking-wider aura-ink">
+        <span id="tour-step-label" class="text-balance">TUR SINEMATIK • BAB 1/14</span>
       </div>
-      <p id="tour-caption" class="text-xs sm:text-sm font-medium text-slate-100 mt-0.5">
+      <p id="tour-caption" class="text-xs sm:text-sm font-medium text-slate-100 mt-0.5 text-balance">
         Menjelajahi keindahan mekanika langit Tata Surya kita...
       </p>
+      <button
+        id="btn-tour-stop"
+        type="button"
+        title="Hentikan Tur"
+        aria-label="Hentikan Tur"
+        class="absolute bottom-full right-0 mb-2 w-11 h-11 rounded-full bg-rose-500/20 hover:bg-rose-500/38 border border-rose-400/45 text-rose-100 flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </div>
 
     <!-- BILAH FLOATING NAVIGASI RASI BINTANG (PREV / NEXT / EXIT) -->
@@ -3248,6 +3312,7 @@
             <span id="ctrl-sheet-title-full" class="hidden min-[440px]:inline">Kontrol Simulasi</span>
             <span id="ctrl-sheet-title-short" class="min-[440px]:hidden">Kontrol</span>
           </span>
+          <button id="header-mode-badge" type="button" title="Ganti Mode Simulasi (M)" class="inline-block min-w-0 max-w-full truncate whitespace-nowrap h-6 sm:h-7 px-2.5 leading-[22px] sm:leading-[26px] text-[10px] sm:text-[11px] font-mono rounded-full aura-badge border transition cursor-pointer">HELIOSENTRIS</button>
         </div>
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
@@ -3341,36 +3406,8 @@
                     <span id="helical-width-value" class="font-mono font-semibold aura-ink">1.0x</span>
                   </div>
                   <input id="helical-width-slider" type="range" min="0.6" max="4.5" step="0.1" value="1.0" class="space-slider w-full" />
-                  <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-                    <button id="btn-toggle-trails" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
-                      <span>Jejak Heliks</span>
-                      <span></span>
-                    </button>
-                    <button id="btn-toggle-bobbing" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
-                      <span>Osilasi Galaksi</span>
-                      <span></span>
-                    </button>
-                  </div>
                   <!-- Kontrol Khusus Mode Peta Galaksi Bima Sakti -->
                   <div id="galaxy-only-controls" class="hidden space-y-1.5 pt-1">
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <button id="btn-toggle-sat-galaxies" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
-                        <span>Galaksi Katai</span>
-                        <span></span>
-                      </button>
-                      <button id="btn-toggle-sat-orbits" class="switch-toggle text-left flex items-center justify-between cursor-pointer">
-                        <span>Orbit Gal. Sat.</span>
-                        <span></span>
-                      </button>
-                      <button id="btn-toggle-gal-orbit" class="switch-toggle text-left flex items-center justify-between cursor-pointer">
-                        <span>Orbit Surya</span>
-                        <span></span>
-                      </button>
-                      <button id="btn-toggle-fermi-bubbles" class="switch-toggle text-left flex items-center justify-between cursor-pointer" style="opacity: 0.42">
-                        <span>Fermi/eROSITA</span>
-                        <span></span>
-                      </button>
-                    </div>
                     <button
                       id="btn-follow-solar"
                       title="Ikuti atau lepaskan pelacakan kamera pada Tata Surya di Bima Sakti (Pintasan: F)"
@@ -3418,7 +3455,7 @@
               <!-- Slider Skala Ukuran Benda Langit -->
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-400">Skala Ukuran Planet &amp; Katai</span>
+                  <span class="text-slate-400">Skala Ukuran Objek</span>
                   <span id="scale-value" class="font-mono font-semibold aura-ink">1.0x</span>
                 </div>
                 <input id="scale-slider" type="range" min="1" max="3.5" step="0.1" value="1" class="space-slider w-full" />
@@ -3505,6 +3542,42 @@
                   </button>
                   <button data-layer="constellations" class="layer-toggle active text-left flex items-center justify-between cursor-pointer">
                     <span>Rasi Bintang</span>
+                    <span></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Lapisan khusus Mode Heliks Galaktik & Peta Bima Sakti (dipindah dari pane Simulasi) -->
+              <div id="layers-helical-group" class="hidden space-y-1.5">
+                <div id="layers-helical-title" class="text-[11px] font-semibold text-slate-400 mb-1">Lapisan Heliks</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="btn-toggle-trails" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
+                    <span>Jejak Heliks</span>
+                    <span></span>
+                  </button>
+                  <button id="btn-toggle-bobbing" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
+                    <span>Osilasi Galaksi</span>
+                    <span></span>
+                  </button>
+                </div>
+              </div>
+              <div id="layers-galaxy-group" class="hidden space-y-1.5">
+                <div id="layers-galaxy-title" class="text-[11px] font-semibold text-slate-400 mb-1">Lapisan Galaksi</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="btn-toggle-sat-galaxies" class="switch-toggle active text-left flex items-center justify-between cursor-pointer">
+                    <span>Galaksi Katai</span>
+                    <span></span>
+                  </button>
+                  <button id="btn-toggle-sat-orbits" class="switch-toggle text-left flex items-center justify-between cursor-pointer">
+                    <span>Orbit Gal. Sat.</span>
+                    <span></span>
+                  </button>
+                  <button id="btn-toggle-gal-orbit" class="switch-toggle text-left flex items-center justify-between cursor-pointer">
+                    <span>Orbit Surya</span>
+                    <span></span>
+                  </button>
+                  <button id="btn-toggle-fermi-bubbles" class="switch-toggle text-left flex items-center justify-between cursor-pointer" style="opacity: 0.42">
+                    <span>Fermi/eROSITA</span>
                     <span></span>
                   </button>
                 </div>
@@ -3771,6 +3844,7 @@
     </div>
   </div>
 
+  <!-- ===== BAGIAN: SCRIPT_MODULE_IMPOR ===== -->
   <!-- LOGIKA SIMULASI 3D TATA SURYA & TRANS-NEPTUNIAN OBJECTS -->
   <script type="module">
     import * as THREE from 'three';
@@ -3782,6 +3856,7 @@
     import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
     import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
+    // ===== BAGIAN: JS_01_NOISE_TEKSTUR_PROSEDURAL =====
     // =========================================================================
     // 1. UTILITAS NOISE & GENERATOR TEKSTUR PROSEDURAL
     // =========================================================================
@@ -3964,6 +4039,7 @@
       return mCtx.getImageData(0, 0, width, height).data;
     }
 
+    // ===== BAGIAN: JS_01_FUNGSI_CREATE_PLANET_TEXTURE =====
     function createPlanetTexture(type, seed = 42, width = 512, height = 256, customEarthMask = null) {
       const canvas = document.createElement('canvas');
       canvas.width = width;
@@ -5390,12 +5466,8 @@
 
     function createGalaxyCoreGlowTexture() {
       const size = 256;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const imgData = ctx.createImageData(size, size);
-      const d = imgData.data;
+      // Piksel RGBA langsung ke DataTexture (tanpa canvas 2D) agar hasil identik di semua browser/GPU
+      const d = new Uint8Array(size * size * 4);
       const half = size * 0.5;
 
       // Kurva Gaussian bertingkat ultra-halus + pudar tepi kuintik hingga r=0.95 agar pendar Sagittarius A* selalu bulat organik tanpa efek kotak bloom
@@ -5428,19 +5500,21 @@
           }
         }
       }
-      ctx.putImageData(imgData, 0, 0);
-      const tex = new THREE.CanvasTexture(canvas);
+      const tex = new THREE.DataTexture(d, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
       return tex;
     }
 
+    // ===== BAGIAN: JS_02_DATA_ASTROFISIKA =====
     // =========================================================================
     // 2. BASIS DATA ASTROFISIKA: MATAHARI, 8 PLANET UTAMA & 10 PLANET KATAI
     // =========================================================================
     const SOLAR_SYSTEM_DATA = [
+      // ===== BAGIAN: JS_02_DATA_SURYA =====
       // ---------------- BINTANG PUSAT ----------------
       {
         id: 'sun',
@@ -5472,6 +5546,7 @@
         moons: [],
       },
 
+      // ===== BAGIAN: JS_02_DATA_PLANET_DALAM =====
       // ---------------- 8 PLANET UTAMA ----------------
       {
         id: 'mercury',
@@ -5689,6 +5764,7 @@
         ],
       },
 
+      // ===== BAGIAN: JS_02_DATA_ASTEROID_DAN_KATAI_DALAM =====
       // ---------------- PLANET KATAI #1: CERES (SABUK ASTEROID) ----------------
       {
         id: 'ceres',
@@ -5944,6 +6020,7 @@
         moons: [],
       },
 
+      // ===== BAGIAN: JS_02_DATA_JUPITER_TROJAN =====
       // ---------------- JUPITER & TROJAN L4/L5 ----------------
       {
         id: 'jupiter',
@@ -6133,6 +6210,7 @@
         moons: [],
       },
 
+      // ===== BAGIAN: JS_02_DATA_SATURNUS_URANUS_NEPTUNUS =====
       // ---------------- SATURNUS ----------------
       {
         id: 'saturn',
@@ -6638,6 +6716,7 @@
         ],
       },
 
+      // ===== BAGIAN: JS_02_DATA_KATAI_DAN_TNO =====
       // =======================================================================
       // 9 PLANET KATAI TRANS-NEPTUNIAN OBJECTS (TNO) BESERTA SATELIT & CINCIN
       // =======================================================================
@@ -7341,6 +7420,7 @@
         moons: [],
       },
 
+      // ===== BAGIAN: JS_02_DATA_KOMET =====
       // =======================================================================
       // 4 KOMET IKONIK DENGAN KOMA & EKOR GANDA DINAMIS (ION BIRU + DEBU EMAS)
       // =======================================================================
@@ -7498,6 +7578,7 @@
         moons: [],
       },
 
+      // ===== BAGIAN: JS_02_DATA_WAHANA =====
       // =======================================================================
       // 11 WAHANA ANTARIKSA IKONIK (TERDEKAT HINGGA TERJAUH: PARKER, BEPICOLOMBO MPO, MIO, JWST, ISS, MRO, JUNO, CASSINI, NEW HORIZONS, VOYAGER 2 & 1)
       // =======================================================================
@@ -7871,6 +7952,7 @@
       },
     ];
 
+    // ===== BAGIAN: JS_02_DATA_CINEMATIC_TOUR_STOPS =====
     // Daftar Bab Tur Sinematik Otomatis (Matahari -> 8 Planet Utama + Bulannya -> 10 Planet Katai + Bulannya -> Asteroid & Komet -> Wahana Antariksa -> Panorama)
     const CINEMATIC_TOUR_STOPS = [
       {
@@ -8414,6 +8496,7 @@
     ];
 
 
+    // ===== BAGIAN: JS_02B_DWIBAHASA_ID_EN =====
     // =========================================================================
     // 2B. DUKUNGAN DWIBAHASA LENGKAP (INDONESIA / ENGLISH)
     // =========================================================================
@@ -8462,6 +8545,7 @@
       return g.defaultLabel || g.name;
     }
 
+    // ===== BAGIAN: JS_02B_DATA_UI_STRINGS =====
     const UI_STRINGS = {
       id: {
         docTitle: 'Simulasi Interaktif Tata Surya & Galaksi',
@@ -8564,8 +8648,10 @@
         timeSpeedLbl: 'Kecepatan Waktu',
         resetSpeedTitle: 'Reset Kecepatan Waktu ke 0.0x',
         playPauseTitle: 'Jeda / Putar Simulasi (Spasi)',
-        bodyScaleLbl: 'Skala Ukuran Planet & Katai',
+        bodyScaleLbl: 'Skala Ukuran Objek',
         layersHeader: 'Lapisan Orbit & Populasi',
+        layersHelicalHeader: 'Lapisan Heliks',
+        layersGalaxyHeader: 'Lapisan Galaksi',
         layerPlanets: 'Planet Utama',
         layerOrbits: 'Orbit Planet',
         layerDwarfPlanets: 'Planet Katai',
@@ -8729,12 +8815,12 @@
         ]
       },
       en: {
-        docTitle: 'Interactive 3D Solar System & Galaxy Simulation',
-        loadTitle: 'INTERACTIVE 3D SOLAR SYSTEM & GALAXY',
+        docTitle: 'Interactive 3D Solar System & Milky Way Simulation',
+        loadTitle: 'INTERACTIVE 3D SOLAR SYSTEM & MILKY WAY',
         restoreHud: 'Show HUD (H)',
         restoreHudTitle: 'Show Interface (H)',
         floatingRecTitle: 'Drag to reposition recording indicator',
-        headerTitle: 'Interactive Solar System & Galaxy Simulation',
+        headerTitle: 'Interactive Solar System & Milky Way Simulation',
         headerModeBadgeTitle: 'Switch Simulation Mode (M)',
         controlsBtn: 'Objects',
         controlsBtnTitle: 'Open/Close Celestial Object Navigator',
@@ -8829,8 +8915,10 @@
         timeSpeedLbl: 'Time Speed',
         resetSpeedTitle: 'Reset Time Speed to 0.0x',
         playPauseTitle: 'Pause / Play Simulation (Space)',
-        bodyScaleLbl: 'Planet & Dwarf Scale',
+        bodyScaleLbl: 'Object Scale',
         layersHeader: 'Orbit & Population Layers',
+        layersHelicalHeader: 'Helix Layers',
+        layersGalaxyHeader: 'Galaxy Layers',
         layerPlanets: 'Major Planets',
         layerOrbits: 'Planet Orbits',
         layerDwarfPlanets: 'Dwarf Planets',
@@ -9004,6 +9092,7 @@
       return isEn() ? numStr.replace(',', '.') : numStr.replace('.', ',');
     }
 
+    // ===== BAGIAN: JS_03_STATE_SCENE_THREEJS =====
     // =========================================================================
     // 3. STATE APLIKASI & INISIALISASI SCENE THREE.JS
     // =========================================================================
@@ -9333,7 +9422,7 @@
 
     const initBloomScale = isMobileDevice
       ? Math.max(initDpr, Math.min(1.8, 520 / Math.max(1, Math.min(window.innerWidth, window.innerHeight))))
-      : Math.max(0.5, initDpr * 0.5);
+      : Math.max(0.75, initDpr * 0.75);
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(
         Math.max(1, Math.floor(window.innerWidth * initBloomScale)),
@@ -9496,6 +9585,7 @@
       if (typeof requestRenderFrames === 'function') requestRenderFrames(30);
     }, false);
 
+    // ===== BAGIAN: JS_04_BINTANG_BIMA_SAKTI =====
     // =========================================================================
     // 4. LATAR BELAKANG BINTANG & PITA GALAKSI BIMA SAKTI
     // =========================================================================
@@ -9735,6 +9825,7 @@
       return v;
     }
 
+    // ===== BAGIAN: JS_04_FUNGSI_BUILD_CONSTELLATIONS =====
     function buildConstellations() {
       const CONSTELLATIONS = [
         {
@@ -10208,6 +10299,7 @@
       scene.add(constellationsGroup);
     }
 
+    // ===== BAGIAN: JS_05_MATAHARI_SHADER =====
     // =========================================================================
     // 5. MATAHARI DENGAN SHADER PLASMA ANIMASI & KORONA
     // =========================================================================
@@ -10548,6 +10640,7 @@
       solarSystemGroup.add(sunCoronaSprite);
     }
 
+    // ===== BAGIAN: JS_06_ORBIT_KEPLER_PLANET_SATELIT =====
     // =========================================================================
     // 6. MEKANIKA ORBIT KEPLER & PEMBANGUNAN PLANET, PLANET KATAI & SATELIT
     // =========================================================================
@@ -10590,6 +10683,7 @@
       return targetVec;
     }
 
+    // ===== BAGIAN: JS_06_SUB_ORBIT_ATMOSFER =====
     function createOrbitLine(a, e, incDeg, omegaDeg, colorHex, opacity = 0.28, ascNodeDeg = 0) {
       const segments = (e > 0.3 || a > 200) ? 360 : 256;
       const b = a * Math.sqrt(1 - e * e);
@@ -10749,6 +10843,7 @@
       norm.needsUpdate = true;
     }
 
+    // ===== BAGIAN: JS_06_SUB_BATUAN_KOMET =====
     function createIrregularRockGeometry(radius, seed = 1, wSegs = null, hSegs = null) {
       const ws = wSegs || (isMobileDevice ? 36 : 48);
       const hs = hSegs || (isMobileDevice ? 28 : 36);
@@ -11000,6 +11095,7 @@
       return mat;
     }
 
+    // ===== BAGIAN: JS_06_SUB_WAHANA_ANTARIKSA =====
     // Tekstur & material prosedural bersama untuk 9 wahana antariksa (mengacu proporsi & palet NASA/ESA)
     let _scSharedMats = null;
     function getSpacecraftMaterials() {
@@ -11252,6 +11348,7 @@
       return _scSharedMats;
     }
 
+    // ===== BAGIAN: JS_06_SUB_WAHANA_FUNGSI_CREATE_SPACECRAFT_MODEL =====
     // Generator model 3D prosedural detail untuk 9 wahana antariksa ikonik (mengacu rasio & komponen NASA/ESA)
     function createSpacecraftModel(type, bodyId) {
       const root = new THREE.Group();
@@ -12393,6 +12490,7 @@
       return tex;
     }
 
+    // ===== BAGIAN: JS_06_SUB_BANGUN_PLANET_SATELIT =====
     async function buildPlanetsAndMoons(onProgress) {
       for (let idx = 0; idx < SOLAR_SYSTEM_DATA.length; idx++) {
         const data = SOLAR_SYSTEM_DATA[idx];
@@ -13639,6 +13737,7 @@
       }
     }
 
+    // ===== BAGIAN: JS_07_SABUK_ASTEROID_KUIPER =====
     // =========================================================================
     // 7. SABUK ASTEROID, TROJAN JUPITER, SABUK KUIPER & PIRINGAN TERSEBAR
     // =========================================================================
@@ -13919,6 +14018,7 @@ transformed = vec3(
     }
 
 
+    // ===== BAGIAN: JS_07B_HELIKS_GALAKTIK =====
     // =========================================================================
     // 7B. MODEL HELIKS GALAKTIK (JEJAK VORTEX ANALITIK 60,2° & ARUS BINTANG)
     //     SERTA PETA 3D GALAKSI BIMA SAKTI (BARRED SPIRAL SBbc)
@@ -14001,6 +14101,7 @@ transformed = vec3(
       tr.line.geometry.attributes.aNext.needsUpdate = true;
     }
 
+    // ===== BAGIAN: JS_07B_FUNGSI_BUILD_HELICAL_TRAILS =====
     function buildHelicalTrailsAndFlow() {
       // Objek yang digambar jejak heliksnya: Matahari + seluruh 8 Planet Utama (Merkurius s/d Neptunus)
       const trailIds = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
@@ -14457,6 +14558,7 @@ transformed = vec3(
     const galaxyClickableMeshes = [];
     const GALAXY_SUN_ORBIT_R = 540; // ~26.670 Tahun Cahaya dari Sagittarius A*
 
+    // ===== BAGIAN: JS_07B_DATA_GALAXY_OBJECTS =====
     const GALAXY_OBJECTS_DATA = {
       sgr_a: {
         id: 'sgr_a',
@@ -14820,6 +14922,7 @@ transformed = vec3(
       MILKY_WAY_TELEMETRY.data.en = I18N_DATA_EN.galaxy.milky_way;
     }
 
+    // ===== BAGIAN: JS_07B_SUB_BANGUN_GALAKSI_BIMA_SAKTI =====
     function createGalaxyStarTexture() {
       const size = 64;
       const canvas = document.createElement('canvas');
@@ -14900,6 +15003,7 @@ transformed = vec3(
       return tex;
     }
 
+    // ===== BAGIAN: JS_07B_SUB_FUNGSI_BUILD_MILKY_WAY_GALAXY =====
     function buildMilkyWayGalaxy() {
       const TOTAL_STARS = isMobileDevice ? 45000 : 75000;
       const sBulgeEnd = Math.floor(TOTAL_STARS * (12500 / 75000));
@@ -15800,6 +15904,7 @@ transformed = vec3(
       get: (_, prop) => (uiStr('camViews')[prop] || prop)
     });
 
+    // ===== BAGIAN: JS_07B_SUB_FOLLOWCAM_GALAKSI_UI =====
     function setFollowCamPopup(open) {
       if (!followCamPopup) return;
       followCamPopup.classList.toggle('hidden', !open);
@@ -16328,6 +16433,8 @@ transformed = vec3(
     }
     const helicalSubcontrols = document.getElementById('helical-subcontrols');
     const galaxyOnlyControls = document.getElementById('galaxy-only-controls');
+    const layersHelicalGroup = document.getElementById('layers-helical-group');
+    const layersGalaxyGroup = document.getElementById('layers-galaxy-group');
     const btnFollowSolar = document.getElementById('btn-follow-solar');
     const followSolarDot = document.getElementById('follow-solar-dot');
     const followSolarText = document.getElementById('follow-solar-text');
@@ -16620,6 +16727,7 @@ transformed = vec3(
       salacia: 846,
     };
     const LINEUP_MAJOR_IDS = ['jupiter', 'saturn', 'uranus', 'neptune', 'earth', 'venus', 'mars', 'mercury'];
+    // ===== BAGIAN: JS_07B_SUB_MODE_LINEUP =====
     const LINEUP_DWARF_IDS = ['pluto', 'eris', 'haumea', 'makemake', 'gonggong', 'quaoar', 'sedna', 'ceres', 'orcus', 'salacia'];
     const LINEUP_BASE_EARTH_R = 1.6;
 
@@ -17434,6 +17542,8 @@ transformed = vec3(
         modeTiltBadge.textContent = uiStr('tiltHelio');
         helicalSubcontrols.classList.add('hidden');
         galaxyOnlyControls.classList.add('hidden');
+        layersHelicalGroup.classList.add('hidden');
+        layersGalaxyGroup.classList.add('hidden');
         controls.maxDistance = 1850;
         galaxyLabels.forEach((g) => (g.el.style.display = 'none'));
 
@@ -17456,6 +17566,8 @@ transformed = vec3(
         modeTiltBadge.textContent = uiStr('tiltHelical');
         helicalSubcontrols.classList.remove('hidden');
         galaxyOnlyControls.classList.add('hidden');
+        layersHelicalGroup.classList.remove('hidden');
+        layersGalaxyGroup.classList.add('hidden');
         controls.maxDistance = 1850;
         galaxyLabels.forEach((g) => (g.el.style.display = 'none'));
 
@@ -17479,6 +17591,8 @@ transformed = vec3(
         modeTiltBadge.textContent = uiStr('tiltGalaxy');
         helicalSubcontrols.classList.remove('hidden');
         galaxyOnlyControls.classList.remove('hidden');
+        layersHelicalGroup.classList.remove('hidden');
+        layersGalaxyGroup.classList.remove('hidden');
         labelElements.forEach((lbl) => { lbl.el.style.display = 'none'; lbl._vis = false; });
 
         controls.minDistance = 12;
@@ -17498,6 +17612,7 @@ transformed = vec3(
       if (typeof updateCosmicClockUI === 'function') updateCosmicClockUI(performance.now());
     }
 
+    // ===== BAGIAN: JS_08_KAMERA_TUR =====
     // =========================================================================
     // 8. KONTROL KAMERA, PELACAKAN REAL-TIME & TUR SINEMATIK
     // =========================================================================
@@ -17762,8 +17877,16 @@ transformed = vec3(
       state.tourIndex = 0;
       state.tourElapsed = 0;
       btnAutoTour.classList.add('is-touring');
+      document.body.classList.add('tour-active');
+      if (btnTourStop) {
+        btnTourStop.title = uiStr('tourStop');
+        btnTourStop.setAttribute('aria-label', uiStr('tourStop'));
+      }
       tourBtnText.textContent = uiStr('tourStop');
       tourBanner.classList.remove('hidden');
+      // Tutup panel Kontrol Simulasi (HP: panel kiri; desktop: bottom sheet) agar tur tidak tertutup panel
+      if (window.innerWidth < 640 && typeof leftControlPanel !== 'undefined' && leftControlPanel) leftControlPanel.classList.add('hidden');
+      if (typeof setControlSheetExpanded === 'function') setControlSheetExpanded(false);
       applyTourStop(0);
     }
 
@@ -17771,9 +17894,13 @@ transformed = vec3(
       if (!state.autoTour) return;
       state.autoTour = false;
       btnAutoTour.classList.remove('is-touring');
+      document.body.classList.remove('tour-active');
       tourBtnText.textContent = uiStr('tourStart');
       tourBanner.classList.add('hidden');
     }
+
+    const btnTourStop = document.getElementById('btn-tour-stop');
+    if (btnTourStop) btnTourStop.addEventListener('click', stopAutoTour);
 
     function getActiveTourStops() {
       return state.mode === 'galaxy' ? GALAXY_TOUR_STOPS : CINEMATIC_TOUR_STOPS;
@@ -17786,7 +17913,10 @@ transformed = vec3(
       const prefix = state.mode === 'galaxy' ? uiStr('tourPrefixGalaxy') : uiStr('tourPrefixCinematic');
       const title = tData(stop, 'title');
       const caption = tData(stop, 'caption');
-      tourStepLabel.textContent = `${prefix} • ${uiStr('tourChapter')} ${idx + 1}/${stops.length} • ${title}`;
+      const tourPrefixEl = document.createElement('span');
+      tourPrefixEl.className = 'hidden sm:inline';
+      tourPrefixEl.textContent = `${prefix} • `;
+      tourStepLabel.replaceChildren(tourPrefixEl, `${uiStr('tourChapter')} ${idx + 1}/${stops.length} • ${title}`);
       tourCaption.textContent = caption;
     }
 
@@ -17806,6 +17936,7 @@ transformed = vec3(
       }
     }
 
+    // ===== BAGIAN: JS_09_TELEMETRI_NAVIGASI =====
     // =========================================================================
     // 9. PEMBARUAN PANEL TELEMETRI & TAB KATEGORI NAVIGASI BAWAH
     // =========================================================================
@@ -18083,6 +18214,7 @@ transformed = vec3(
       });
     });
 
+    // ===== BAGIAN: JS_10_RAYCASTING_KLIK =====
     // =========================================================================
     // 10. INTERAKSI RAYCASTING (KLIK LANGSUNG PADA OBJEK DI 3D)
     // =========================================================================
@@ -18596,6 +18728,7 @@ transformed = vec3(
       }
     });
 
+    // ===== BAGIAN: JS_11_EVENT_HUD_KEYBOARD =====
     // =========================================================================
     // 11. EVENT LISTENER KONTROL HUD & PINTASAN KEYBOARD
     // =========================================================================
@@ -18646,7 +18779,8 @@ transformed = vec3(
       setSimulationMode(order[(order.indexOf(state.mode) + 1) % order.length]);
     });
 
-    headerModeBadge.addEventListener('click', () => {
+    headerModeBadge.addEventListener('click', (e) => {
+      e.stopPropagation();
       const order = ['heliocentric', 'helical', 'galaxy'];
       const next = order[(order.indexOf(state.mode) + 1) % order.length];
       setSimulationMode(next);
@@ -18886,6 +19020,7 @@ transformed = vec3(
       });
     }
 
+    // ===== BAGIAN: JS_11_SUB_ATLAS_VEKTOR_BUMI =====
     // Loader TopoJSON zero-dependency (world-atlas@2/countries-110m.json):
     // 1) Membangun garis batas negara & pantai vektor tajam (1 draw call)
     // 2) Mempertajam peta benua, roughness samudra, bump & lampu kota Bumi secara hybrid (fallback aman saat offline)
@@ -19880,7 +20015,7 @@ transformed = vec3(
       }
       const bloomScale = isMobileDevice
         ? Math.max(dpr, Math.min(1.8, 520 / Math.max(1, Math.min(renderW, renderH))))
-        : Math.max(0.5, dpr * 0.5);
+        : Math.max(0.75, dpr * 0.75);
       const bloomW = Math.max(1, Math.floor(renderW * bloomScale));
       const bloomH = Math.max(1, Math.floor(renderH * bloomScale));
 
@@ -19962,6 +20097,7 @@ transformed = vec3(
       });
     });
 
+    // ===== BAGIAN: JS_11_SUB_REKAM_VIDEO =====
     const btnToggleRecOrbits = document.getElementById('btn-toggle-rec-orbits');
     const recOrbitsPill = document.getElementById('rec-orbits-pill');
     function syncRecOrbitsToggleUI() {
@@ -20745,6 +20881,7 @@ transformed = vec3(
     }
     syncUltraSsaaToggleUI();
 
+    // ===== BAGIAN: JS_11_SUB_RESET_SETELAN =====
     function resetAllSettings() {
       stopAutoTour();
       if (state.lineupMode) setLineupMode(false, { skipRestoreMode: true });
@@ -21006,6 +21143,7 @@ transformed = vec3(
       }
     }
 
+    // ===== BAGIAN: JS_11_SUB_PENCARIAN =====
     function renderSearchResults(query = '') {
       const q = query.trim().toLowerCase();
       currentFilteredSearch = q
@@ -21152,6 +21290,7 @@ transformed = vec3(
     const DEFAULT_DAYS_PER_SEC = 2.0;
     const DEFAULT_EFF_TIME_SCALE = DEFAULT_DAYS_PER_SEC / DAYS_PER_SEC_AT_1X;
 
+    // ===== BAGIAN: JS_11_SUB_KONTROL_WAKTU_NASA =====
     // Tangga kecepatan terpadu untuk tombol << & >> (dari -40x -> slow rewind -> slow forward -> default 2,0 hari/dtk -> +40x)
     const NASA_RATE_LADDER = [
       { slider: -40 },
@@ -21937,6 +22076,7 @@ transformed = vec3(
       window.visualViewport.addEventListener('resize', scheduleDebouncedResizeUpdate);
     }
 
+    // ===== BAGIAN: JS_12_LOOP_ANIMASI =====
     // =========================================================================
     // 12. LOOP ANIMASI UTAMA (60 FPS)
     // =========================================================================
@@ -22043,6 +22183,7 @@ transformed = vec3(
       return Math.max(25, Math.min(8975, rawZ));
     }
 
+    // ===== BAGIAN: JS_12_SUB_LABEL_OCCLUDER =====
     // Ray–Sphere Occlusion analitik zero-allocation agar label di belakang bola planet/Matahari/bulan otomatis tertutup
     const _labelOccluders = [];
     let _activeLabelOccluderCount = 0;
@@ -22173,6 +22314,7 @@ transformed = vec3(
     let _labelsHiddenForTransition = false;
     labelsLayer.style.transition = 'opacity 0.22s ease';
 
+    // ===== BAGIAN: JS_12_SUB_PENGGARIS_RULER =====
     // =========================================================================
     // PENGGARIS JARAK & WAKTU CAHAYA 3D (REAL-SPACE KEPLERIAN + RTT WAHANA)
     // =========================================================================
@@ -22714,8 +22856,10 @@ transformed = vec3(
     if (btnRulerClose) btnRulerClose.addEventListener('click', closeRuler);
     syncRulerButtonsVisibility();
 
+    // ===== BAGIAN: JS_12_SUB_ANIMATE_LOOP =====
     function animate() {
       requestAnimationFrame(animate);
+      // ===== BAGIAN: JS_12_ANIMATE_01_WAKTU_RITME_FRAME =====
       const rawDt = Math.min(clock.getDelta(), 0.05);
 
       // Mode Anti-Drop (Locked-Step): sinkronkan ritme ke 1 frame simulasi per 1 frame video MP4 (aman di monitor 120Hz+ & GPU berat)
@@ -22844,6 +22988,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_02_TRANSISI_MODE_LIVE =====
       // 0B. Transisi mulus (quintic smootherstep) ke Mode LIVE: sinkronkan 28 objek Tata Surya, rotasi UTC Bumi, Bulan & posisi Galaksi (Orion Spur, t = 0)
       let liveEarthSyncedThisFrame = false;
       if (liveSyncTransition.active) {
@@ -22874,6 +23019,7 @@ transformed = vec3(
       }
       if (!modeTransition.active) updateCosmicClockUI(nowFpsMs);
 
+      // ===== BAGIAN: JS_12_ANIMATE_03_TRANSISI_POSISI_TATA_SURYA =====
       // Transisi mulus & posisi/orientasi Tata Surya sesuai mode aktif
       let deltaGalAng = 0;
       const galaxyVisibleNow = state.mode === 'galaxy' || (modeTransition.active && modeTransition.fromMode === 'galaxy');
@@ -23220,6 +23366,7 @@ transformed = vec3(
         sunMesh.getWorldPosition(globalSunPosUniform.value);
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_04_MATAHARI =====
       // 1. Animasi Matahari (Fotosfer, Prominence Loops 3D & Korona) — ikut membeku saat Pause
       if (state.isPlaying) {
         if (sunUniforms) {
@@ -23252,6 +23399,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_05_PLANET_ROTASI_LOD =====
       // 2. Perbarui Posisi & Rotasi 8 Planet Utama + 10 Planet Katai + Asteroid + Komet
       const lineupSmoothK = state.lineupMode ? (1.0 - Math.exp(-6.8 * Math.min(dt, 1 / 30))) : 0;
       const lineupExitEase = lineupExit.active ? evalModeEase(lineupExit.progress) : 1.0;
@@ -23370,6 +23518,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_06_KOMET_DAN_WAHANA =====
       // 2B. Perbarui Koma & Ekor Ganda Dinamis 4 Komet (Reaktif terhadap jarak Matahari)
       if (!state.lineupMode && state.layers.comets && cometEntities.length > 0) {
         const upAxis = axisY;
@@ -23532,6 +23681,7 @@ transformed = vec3(
         saturnShadowUniforms.uPlanetRadius.value = saturnEntity.data.radius * totalSatScale;
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_07_SATELIT_ALAMI =====
       // 3. Perbarui Posisi & Rotasi Semua 35 Satelit Alami (skip saat Size Lineup karena seluruh satelit disembunyikan)
       if (!state.lineupMode) {
         for (let i = 0; i < moonEntities.length; i++) {
@@ -23613,6 +23763,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_08_SABUK_ASTEROID_KUIPER =====
       // 4–6. Sinkronkan Uniform Sabuk Asteroid, Trojan, Sabuk Kuiper & Piringan Tersebar ke GPU (0 loop CPU & 0 upload buffer/frame)
       beltShaderUniforms.uBeltTime.value = state.planetSimTime;
       beltShaderUniforms.uSpinTime.value = state.simTime;
@@ -23673,6 +23824,7 @@ transformed = vec3(
         beltShaderUniforms.uHasFocusExcl.value = 0;
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_09_JEJAK_HELIKS =====
       // 6B. Perbarui Jejak Heliks 3D & Arus Bintang (real-time juga saat transisi mode & keluar Size Lineup agar bebas snap)
       if (state.lineupMode) {
         // Dinonaktifkan sementara selama Mode Perbandingan Ukuran
@@ -23749,6 +23901,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_10_TUR_SINEMATIK =====
       // 7. Kemajuan Tur Sinematik Otomatis (Tata Surya maupun Galaksi Bima Sakti)
       if (state.autoTour) {
         state.tourElapsed += dt;
@@ -23761,6 +23914,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_11_KAMERA_TRACKING =====
       // 8. Pelacakan Kamera Real-Time & Transisi Halus (Tata Surya maupun Objek Galaksi)
       const activeItem =
         state.mode === 'galaxy' && state.selectedGalaxyId
@@ -24083,6 +24237,7 @@ transformed = vec3(
         }
       }
 
+      // ===== BAGIAN: JS_12_ANIMATE_12_PROYEKSI_LABEL =====
       // 9. Proyeksi Label 2D di Layar (presisi mengikuti bingkai kanvas 16:9 / 9:16 / Penuh)
       // Selama transisi antar mode / masuk-keluar Size Lineup, pudarkan 1 kontainer #labels-layer & lewati 85+ mutasi DOM/frame agar tetap 60 FPS mulus
       if (lineupState._rearranging && !cameraTransition.active) {
@@ -24517,6 +24672,7 @@ transformed = vec3(
       }
     }
 
+    // ===== BAGIAN: JS_13A_INISIALISASI_PELUNCURAN =====
     // =========================================================================
     // 13. INISIALISASI & PELUNCURAN SIMULASI
     // =========================================================================
@@ -24989,6 +25145,14 @@ transformed = vec3(
       };
       const followObs = new MutationObserver(syncFollowBarFlag);
       followObs.observe(followCamBar, { attributes: true, attributeFilter: ['class'] });
+      // dock-hidden (HP: panel Kontrol/Telemetri terbuka) mengubah statusH; hitung ulang saat kelas itu berubah
+      let _lastDockHidden = document.body.classList.contains('dock-hidden');
+      new MutationObserver(() => {
+        const dh = document.body.classList.contains('dock-hidden');
+        if (dh === _lastDockHidden) return;
+        _lastDockHidden = dh;
+        syncFollowBarFlag();
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
       [rulerBarEl, document.getElementById('nasa-time-bar'), document.getElementById('tour-banner')].forEach((el) => {
         if (el) followObs.observe(el, { attributes: true, attributeFilter: ['class'] });
       });
@@ -24999,6 +25163,7 @@ transformed = vec3(
         followResizeObs.observe(followCamBar);
         if (dockPanelEl) followResizeObs.observe(dockPanelEl);
         if (rulerBarEl) followResizeObs.observe(rulerBarEl);
+        if (bottomStatusRowEl) followResizeObs.observe(bottomStatusRowEl);
         const nasaEl = document.getElementById('nasa-time-bar');
         if (nasaEl) followResizeObs.observe(nasaEl);
       }
@@ -25007,6 +25172,7 @@ transformed = vec3(
     }
 
 
+    // ===== BAGIAN: JS_13B_PENGALIH_BAHASA =====
     // =========================================================================
     // 13. PENGALIH BAHASA REAL-TIME (ID / EN)
     // =========================================================================
@@ -25150,6 +25316,10 @@ transformed = vec3(
       // Layers Header & 14 Layer Toggles
       const layersHdr = document.querySelector('.layer-toggle[data-layer="planets"]')?.parentElement?.previousElementSibling;
       if (layersHdr) layersHdr.textContent = uiStr('layersHeader');
+      const layersHelicalTitle = document.getElementById('layers-helical-title');
+      if (layersHelicalTitle) layersHelicalTitle.textContent = uiStr('layersHelicalHeader');
+      const layersGalaxyTitle = document.getElementById('layers-galaxy-title');
+      if (layersGalaxyTitle) layersGalaxyTitle.textContent = uiStr('layersGalaxyHeader');
       const layerMap = {
         planets: 'layerPlanets',
         orbits: 'layerOrbits',
@@ -25187,6 +25357,10 @@ transformed = vec3(
       if (typeof syncLineupUI === 'function') syncLineupUI();
       if (state.lineupMode && typeof computeLineupLayout === 'function') computeLineupLayout();
       if (tourBtnText) tourBtnText.textContent = state.autoTour ? uiStr('tourStop') : uiStr('tourStart');
+      if (btnTourStop) {
+        btnTourStop.title = uiStr('tourStop');
+        btnTourStop.setAttribute('aria-label', uiStr('tourStop'));
+      }
       if (state.autoTour) updateTourBannerText(state.tourIndex);
 
       // Telemetry Drawer static labels
