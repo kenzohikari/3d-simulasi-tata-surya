@@ -9184,8 +9184,8 @@
     const isFirefox = /Firefox/i.test(navigator.userAgent);
     if (isFirefox) document.documentElement.classList.add('is-firefox');
     if (isMobileDevice) document.documentElement.classList.add('is-touch-mobile');
-    // Default Ultra SSAA (2x) ON khusus True Desktop (bukan HP/tablet/Desktop Site) — lebih tajam & lebih ringan dari MSAA 8x
-    state.ultraSsaa = !isMobileDevice;
+    // Default Ultra SSAA (2x) ON khusus True Desktop non-Firefox (bukan HP/tablet/Desktop Site); Firefox default SMAA (ringan), SSAA tetap bisa diaktifkan manual
+    state.ultraSsaa = !isMobileDevice && !isFirefox;
     const MAX_DPR = (isMobileDevice || isFirefox) ? 1.5 : 2.0;
     // Batas anggaran piksel untuk GPU mobile agar mode Desktop Site (viewport 980x2000+) tidak meledakkan resolusi buffer
     const MOBILE_MAX_PIXELS = 1250000;
@@ -14362,7 +14362,7 @@ transformed = vec3(
       return outVec.set(
         Math.cos(ang) * GALAXY_SUN_ORBIT_R,
         bobY,
-        Math.sin(ang) * GALAXY_SUN_ORBIT_R
+        -Math.sin(ang) * GALAXY_SUN_ORBIT_R
       );
     }
 
@@ -14398,7 +14398,7 @@ transformed = vec3(
             const sinAng = Math.sin(pastAng);
             const sunX = cosAng * GALAXY_SUN_ORBIT_R;
             const sunY = bobOn ? Math.sin(pastAng * GALAXY_BOB_CYCLES) * 16.0 : 0;
-            const sunZ = sinAng * GALAXY_SUN_ORBIT_R;
+            const sunZ = -sinAng * GALAXY_SUN_ORBIT_R;
 
             if (tr.isSunTrail || !ob) {
               pos[i * 3] = sunX;
@@ -14420,13 +14420,13 @@ transformed = vec3(
               const ly = (xOrb * ob.py + zOrb * ob.qy) * GALAXY_SOLAR_SCALE;
               const lz = (xOrb * ob.pz + zOrb * ob.qz) * GALAXY_SOLAR_SCALE;
 
-              // Rotasi YXZ(ECLIPTIC_GALACTIC_TILT, PI - pastAng, 0):
-              // 1) Rotasi X oleh +60.2°
-              const y1 = ly * COS_TILT - lz * SIN_TILT;
-              const z1 = ly * SIN_TILT + lz * COS_TILT;
-              // 2) Rotasi Y oleh (PI - pastAng): cos(PI-a) = -cos(a), sin(PI-a) = sin(a)
-              const rx = -lx * cosAng + z1 * sinAng;
-              const rz = -lx * sinAng - z1 * cosAng;
+              // Rotasi YXZ(-ECLIPTIC_GALACTIC_TILT, PI + pastAng, 0):
+              // 1) Rotasi X oleh -60.2°
+              const y1 = ly * COS_TILT + lz * SIN_TILT;
+              const z1 = -ly * SIN_TILT + lz * COS_TILT;
+              // 2) Rotasi Y oleh (PI + pastAng): cos(PI+a) = -cos(a), sin(PI+a) = -sin(a)
+              const rx = -lx * cosAng - z1 * sinAng;
+              const rz = lx * sinAng - z1 * cosAng;
 
               pos[i * 3] = sunX + rx;
               pos[i * 3 + 1] = sunY + y1;
@@ -15254,7 +15254,7 @@ transformed = vec3(
               alpha = 0.44 * (1.0 - smoothstep(680.0, 1060.0, r));
             }
 
-            vec3 newPos = vec3(cos(theta) * r, yPos, sin(theta) * r);
+            vec3 newPos = vec3(cos(theta) * r, yPos, -sin(theta) * r); // Z dicerminkan: galaksi CW dari Kutub Utara Galaksi
             vec4 mvPosition = modelViewMatrix * vec4(newPos, 1.0);
             gl_Position = projectionMatrix * mvPosition;
 
@@ -15360,8 +15360,8 @@ transformed = vec3(
           }
 
           void main() {
-            // Plane diputar -PI/2 pada sumbu X -> local (x, y) memetakan ke world (x, -z)
-            vec2 xz = vec2(vLocalPos.x, -vLocalPos.y);
+            // Plane diputar -PI/2 pada sumbu X -> local (x, y) = world (x, -z); Z dicerminkan agar searah dengan shader bintang
+            vec2 xz = vec2(vLocalPos.x, vLocalPos.y);
             float r = length(xz);
             if (r > 1120.0) discard;
 
@@ -15434,7 +15434,7 @@ transformed = vec3(
         const r = 185 + Math.pow(Math.random(), 0.85) * 780;
         const theta = barAngle + armBaseAngles[armIdx] + 2.25 * Math.log(r / 155) + (Math.random() - 0.5) * 0.22;
         const nx = Math.cos(theta) * r;
-        const nz = Math.sin(theta) * r;
+        const nz = -Math.sin(theta) * r;
         const ny = (Math.random() - 0.5) * 16;
 
         const isPinkH2 = Math.random() < 0.48;
@@ -15699,7 +15699,7 @@ transformed = vec3(
       for (let i = 0; i <= segs; i++) {
         const ang = (i / segs) * Math.PI * 2;
         const ox = Math.cos(ang) * GALAXY_SUN_ORBIT_R;
-        const oz = Math.sin(ang) * GALAXY_SUN_ORBIT_R;
+        const oz = -Math.sin(ang) * GALAXY_SUN_ORBIT_R;
         const oy = Math.sin(ang * GALAXY_BOB_CYCLES) * 16.0;
         orbitPts.push(new THREE.Vector3(ox, oy, oz));
       }
@@ -15869,10 +15869,10 @@ transformed = vec3(
       const baseLabTheta = barAngle + 2.25 * Math.log(rLab / 155);
       addGalAnchor('sgr_a', milkyWayGroup, 0, 0, 0, 'Sagittarius A* (Pusat Galaksi)', 30);
       addGalAnchor('orion_spur', galacticSunMarker, 0, 0, 0, 'Tata Surya • Orion Spur', 48, true);
-      addGalAnchor('perseus_arm', milkyWayDisk, Math.cos(baseLabTheta) * rLab, 0, Math.sin(baseLabTheta) * rLab, 'Lengan Perseus', 20);
-      addGalAnchor('scutum_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI) * rLab, 0, Math.sin(baseLabTheta + Math.PI) * rLab, 'Lengan Scutum–Centaurus', 20);
-      addGalAnchor('sagittarius_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI * 0.5) * (rLab * 0.85), 0, Math.sin(baseLabTheta + Math.PI * 0.5) * (rLab * 0.85), 'Lengan Sagittarius–Carina', 20);
-      addGalAnchor('norma_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI * 1.5) * (rLab * 0.85), 0, Math.sin(baseLabTheta + Math.PI * 1.5) * (rLab * 0.85), 'Lengan Norma', 20);
+      addGalAnchor('perseus_arm', milkyWayDisk, Math.cos(baseLabTheta) * rLab, 0, -Math.sin(baseLabTheta) * rLab, 'Lengan Perseus', 20);
+      addGalAnchor('scutum_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI) * rLab, 0, -Math.sin(baseLabTheta + Math.PI) * rLab, 'Lengan Scutum–Centaurus', 20);
+      addGalAnchor('sagittarius_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI * 0.5) * (rLab * 0.85), 0, -Math.sin(baseLabTheta + Math.PI * 0.5) * (rLab * 0.85), 'Lengan Sagittarius–Carina', 20);
+      addGalAnchor('norma_arm', milkyWayDisk, Math.cos(baseLabTheta + Math.PI * 1.5) * (rLab * 0.85), 0, -Math.sin(baseLabTheta + Math.PI * 1.5) * (rLab * 0.85), 'Lengan Norma', 20);
       addGalAnchor('omega_centauri', omegaCentauriGroup, 0, 0, 0, 'Omega Centauri (Gugus Bola)', 30);
       addGalAnchor('lmc', lmcEntity.group, 0, 0, 0, 'Awan Magellan Besar (LMC)', 62);
       addGalAnchor('smc', smcEntity.group, 0, 0, 0, 'Awan Magellan Kecil (SMC)', 48);
@@ -16194,8 +16194,8 @@ transformed = vec3(
 
       if (isGalaxy && isOrion) {
         const ang = state.galacticOrbitAngle;
-        const behind = new THREE.Vector3(-Math.sin(ang), 0, Math.cos(ang));
-        const radial = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
+        const behind = new THREE.Vector3(-Math.sin(ang), 0, -Math.cos(ang));
+        const radial = new THREE.Vector3(Math.cos(ang), 0, -Math.sin(ang));
         const up = new THREE.Vector3(0, 1, 0);
 
         if (viewType === 'chase') {
@@ -16451,7 +16451,7 @@ transformed = vec3(
       const ang = state.galacticOrbitAngle;
       getGalacticSunPos(ang, solarSystemGroup.position);
       solarSystemGroup.rotation.order = 'YXZ';
-      solarSystemGroup.rotation.set(ECLIPTIC_GALACTIC_TILT, Math.PI - ang, 0);
+      solarSystemGroup.rotation.set(-ECLIPTIC_GALACTIC_TILT, Math.PI + ang, 0);
       solarSystemGroup.scale.setScalar(GALAXY_SOLAR_SCALE);
       solarSystemGroup.updateMatrixWorld(true);
 
@@ -16677,7 +16677,7 @@ transformed = vec3(
       if (mode === 'galaxy') {
         const ang = state.galacticOrbitAngle;
         getGalacticSunPos(ang, outPos);
-        _targetSolarEuler.set(ECLIPTIC_GALACTIC_TILT, Math.PI - ang, 0, 'YXZ');
+        _targetSolarEuler.set(-ECLIPTIC_GALACTIC_TILT, Math.PI + ang, 0, 'YXZ');
         outQuat.setFromEuler(_targetSolarEuler);
         return GALAXY_SOLAR_SCALE;
       } else if (mode === 'helical') {
@@ -23034,7 +23034,7 @@ transformed = vec3(
         if (galaxyDiskGlowUniforms) galaxyDiskGlowUniforms.uTime.value = state.galaxyTime;
         if (fermiBubblesUniforms && state.showFermiBubbles) fermiBubblesUniforms.uTime.value = state.galaxyTime;
         if (erositaLobesUniforms && state.showFermiBubbles) erositaLobesUniforms.uTime.value = state.galaxyTime;
-        milkyWayDisk.rotation.y = GALAXY_PATTERN_SPEED * state.galaxyTime;
+        milkyWayDisk.rotation.y = -GALAXY_PATTERN_SPEED * state.galaxyTime;
 
         // Animasi Orbit 3D 42 Gugus Bola di Halo Bima Sakti (termasuk Omega Centauri retrograde)
         for (let i = 0; i < globularEntities.length; i++) {
